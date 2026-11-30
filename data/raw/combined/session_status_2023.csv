@@ -1,0 +1,123 @@
+year,round,session,session_folder,event,country,location,event_date,Status,Time_s
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,Inactive,5.361
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,Started,3756.652
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,Finished,9393.581
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,Finalised,9662.17
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,Ends,9710.826
+2023,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2023-03-19,Inactive,5.794
+2023,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2023-03-19,Started,3770.632
+2023,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2023-03-19,Finished,8645.716
+2023,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2023-03-19,Finalised,8883.227
+2023,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2023-03-19,Ends,9847.819
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Inactive,4.906
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Started,3736.863
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Aborted,4560.697
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Started,5518.608
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Aborted,9605.748
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Started,10498.598
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Aborted,10764.751
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Started,12718.635
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Finished,12895.492
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Finalised,13300.487
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,Ends,14046.995
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,Inactive,4.092
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,Started,3781.758
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,Finished,9344.392
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,Finalised,9583.763
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,Ends,9946.256
+2023,5,Race,05_Race,Miami Grand Prix,United States,Miami,2023-05-07,Inactive,5.749
+2023,5,Race,05_Race,Miami Grand Prix,United States,Miami,2023-05-07,Started,3766.3
+2023,5,Race,05_Race,Miami Grand Prix,United States,Miami,2023-05-07,Finished,9024.741
+2023,5,Race,05_Race,Miami Grand Prix,United States,Miami,2023-05-07,Finalised,9299.316
+2023,5,Race,05_Race,Miami Grand Prix,United States,Miami,2023-05-07,Ends,9300.363
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,Inactive,4.407
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,Started,3722.95
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,Finished,10255.13
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,Finalised,10569.422
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,Ends,10569.609
+2023,7,Race,07_Race,Spanish Grand Prix,Spain,Barcelona,2023-06-04,Inactive,4.045
+2023,7,Race,07_Race,Spanish Grand Prix,Spain,Barcelona,2023-06-04,Started,3735.963
+2023,7,Race,07_Race,Spanish Grand Prix,Spain,Barcelona,2023-06-04,Finished,9014.149
+2023,7,Race,07_Race,Spanish Grand Prix,Spain,Barcelona,2023-06-04,Finalised,9260.395
+2023,7,Race,07_Race,Spanish Grand Prix,Spain,Barcelona,2023-06-04,Ends,9260.832
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,Inactive,5.482
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,Started,3725.478
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,Finished,9364.051
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,Finalised,9744.341
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,Ends,9744.341
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,Inactive,7.535
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,Started,3707.219
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,Finished,8841.05
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,Finalised,9133.607
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,Ends,9133.607
+2023,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2023-07-09,Inactive,5.719
+2023,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2023-07-09,Started,3728.731
+2023,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2023-07-09,Finished,8845.847
+2023,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2023-07-09,Finalised,9041.531
+2023,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2023-07-09,Ends,9041.531
+2023,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2023-07-23,Inactive,4.125
+2023,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2023-07-23,Started,3724.106
+2023,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2023-07-23,Finished,9612.976
+2023,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2023-07-23,Finalised,9867.143
+2023,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2023-07-23,Ends,11087.439
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,Inactive,3.828
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,Started,3764.614
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,Finished,8715.263
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,Finalised,9013.525
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,Ends,9089.618
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,Inactive,6.135
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,Started,3724.96
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,Aborted,9015.522
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,Started,11579.758
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,Finished,12369.619
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,Finalised,12578.553
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,Ends,13090.903
+2023,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2023-09-03,Inactive,5.422
+2023,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2023-09-03,Started,4941.726
+2023,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2023-09-03,Finished,9748.906
+2023,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2023-09-03,Finalised,9800.578
+2023,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2023-09-03,Ends,9801.312
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,Inactive,4.081
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,Started,3764.148
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,Finished,10161.809
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,Finalised,10568.492
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,Ends,10621.132
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,Inactive,7.099
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,Started,3783.844
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,Finished,9242.482
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,Finalised,9481.806
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,Ends,9481.806
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,Inactive,9.875
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,Started,3753.771
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,Finished,9013.134
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,Finalised,9532.519
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,Ends,9533.706
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,Inactive,2.659
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,Started,3759.217
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,Finished,9480.802
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,Finalised,10120.088
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,Ends,10120.088
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,Inactive,2.807
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,Started,3738.241
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,Aborted,6652.502
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,Started,7920.23
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,Finished,11089.284
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,Finalised,11420.778
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,Ends,11421.45
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,Inactive,4.539
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,Started,3742.839
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,Aborted,3935.193
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,Started,5400.364
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,Finished,10751.943
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,Finalised,10992.846
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,Ends,10992.846
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,Inactive,4.089
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,Started,842.793
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,Finished,6191.292
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,Finalised,6470.552
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,Ends,6721.282
+2023,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2023-11-26,Inactive,5.14
+2023,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2023-11-26,Started,3744.519
+2023,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2023-11-26,Finished,8967.382
+2023,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2023-11-26,Finalised,9335.487
+2023,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2023-11-26,Ends,9581.203

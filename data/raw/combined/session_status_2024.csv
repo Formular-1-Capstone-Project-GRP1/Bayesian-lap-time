@@ -1,0 +1,127 @@
+year,round,session,session_folder,event,country,location,event_date,Status,Time_s
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,Inactive,9.193
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,Started,3599.911
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,Finished,9104.878
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,Finalised,9375.245
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,Ends,9375.245
+2024,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2024-03-09,Inactive,11.745
+2024,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2024-03-09,Started,3583.836
+2024,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2024-03-09,Finished,8427.332
+2024,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2024-03-09,Finalised,8711.339
+2024,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2024-03-09,Ends,8711.339
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,Inactive,11.132
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,Started,3509.232
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,Finished,8336.262
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,Finalised,8599.503
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,Ends,9497.18
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,Inactive,4.725
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,Started,3760.422
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,Aborted,3802.84
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,Started,5458.774
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,Finished,10624.188
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,Finalised,10881.531
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,Ends,10881.531
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,Inactive,4.052
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,Started,3318.169
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,Finished,9379.29
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,Finalised,9928.894
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,Ends,9928.894
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,Inactive,10.188
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,Started,3343.028
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,Finished,8793.124
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,Finalised,8981.516
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,Ends,8981.914
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,Inactive,4.358
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,Started,3336.608
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,Finished,8462.066
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,Finalised,8602.329
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,Ends,8603.79
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,Inactive,10.67
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,Started,3305.68
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,Aborted,3362.173
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,Started,5754.733
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,Finished,11901.496
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,Finalised,12013.452
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,Ends,12014.171
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,Inactive,4.503
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,Started,245.608
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,Finished,6593.765
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,Finalised,6729.956
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,Ends,6730.516
+2024,10,Race,10_Race,Spanish Grand Prix,Spain,Barcelona,2024-06-23,Inactive,4.966
+2024,10,Race,10_Race,Spanish Grand Prix,Spain,Barcelona,2024-06-23,Started,3417.095
+2024,10,Race,10_Race,Spanish Grand Prix,Spain,Barcelona,2024-06-23,Finished,8717.563
+2024,10,Race,10_Race,Spanish Grand Prix,Spain,Barcelona,2024-06-23,Finalised,9220.49
+2024,10,Race,10_Race,Spanish Grand Prix,Spain,Barcelona,2024-06-23,Ends,9221.969
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,Inactive,8.517
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,Started,3331.047
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,Finished,8394.058
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,Finalised,8637.033
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,Ends,8638.151
+2024,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2024-07-07,Inactive,8.468
+2024,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2024-07-07,Started,3495.512
+2024,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2024-07-07,Finished,8442.761
+2024,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2024-07-07,Finalised,8793.209
+2024,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2024-07-07,Ends,8793.38
+2024,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2024-07-21,Inactive,10.465
+2024,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2024-07-21,Started,3304.938
+2024,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2024-07-21,Finished,9187.163
+2024,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2024-07-21,Finalised,9344.25
+2024,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2024-07-21,Ends,9345.595
+2024,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2024-07-28,Inactive,5.156
+2024,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2024-07-28,Started,3314.764
+2024,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2024-07-28,Finished,8112.042
+2024,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2024-07-28,Finalised,8227.716
+2024,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2024-07-28,Ends,8227.716
+2024,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2024-08-25,Inactive,7.915
+2024,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2024-08-25,Started,3455.434
+2024,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2024-08-25,Finished,8901.209
+2024,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2024-08-25,Finalised,9166.284
+2024,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2024-08-25,Ends,9166.579
+2024,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2024-09-01,Inactive,5.174
+2024,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2024-09-01,Started,3350.494
+2024,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2024-09-01,Finished,7831.456
+2024,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2024-09-01,Finalised,7970.731
+2024,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2024-09-01,Ends,7970.731
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,Inactive,9.625
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,Started,3375.07
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,Finished,8953.298
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,Finalised,9141.118
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,Ends,10327.86
+2024,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2024-09-22,Inactive,6.987
+2024,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2024-09-22,Started,3421.006
+2024,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2024-09-22,Finished,9473.761
+2024,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2024-09-22,Finalised,9630.334
+2024,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2024-09-22,Ends,9631.731
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,Inactive,5.726
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,Started,3430.953
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,Finished,9140.795
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,Finalised,9327.57
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,Ends,9328.947
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,Inactive,5.99
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,Started,3361.523
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,Finished,9417.507
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,Finalised,9554.115
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,Ends,10029.852
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,Inactive,10.022
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,Started,4314.77
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,Aborted,7159.007
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,Started,8637.645
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,Finished,11929.427
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,Finalised,12053.149
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,Ends,12053.607
+2024,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2024-11-23,Inactive,10.475
+2024,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2024-11-23,Started,3386.961
+2024,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2024-11-23,Finished,8313.174
+2024,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2024-11-23,Finalised,8592.195
+2024,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2024-11-23,Ends,8602.53
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,Inactive,8.79
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,Started,3289.896
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,Finished,8755.462
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,Finalised,9067.84
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,Ends,9288.211
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,Inactive,5.333
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,Started,3407.817
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,Finished,8601.333
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,Finalised,8923.245
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,Ends,9907.435
