@@ -1,0 +1,247 @@
+year,round,session,session_folder,event,country,location,event_date,Status,Message,Time_s
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,1,AllClear,0.0
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,2,Yellow,1659.918
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,1,AllClear,1661.288
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,2,Yellow,2254.997
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,4,SCDeployed,2292.198
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,1,AllClear,2628.936
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,2,Yellow,2687.777
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,1,AllClear,2701.019
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,6,VSCDeployed,2733.063
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,7,VSCEnding,2776.419
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,1,AllClear,2789.986
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,2,Yellow,6613.169
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,1,AllClear,6620.738
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,1,AllClear,0.0
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,2,Yellow,213.085
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,1,AllClear,576.333
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,2,Yellow,2072.243
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,1,AllClear,2076.76
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,2,Yellow,2085.778
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,4,SCDeployed,2095.943
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,1,AllClear,2804.41
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,2,Yellow,3156.021
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,1,AllClear,3161.451
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,2,Yellow,3436.023
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,1,AllClear,3438.095
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,2,Yellow,5010.732
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,4,SCDeployed,5084.242
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,5,Red,5260.736
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,1,AllClear,6588.562
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,2,Yellow,7089.632
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,1,AllClear,7109.648
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,2,Yellow,7344.487
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,1,AllClear,7360.089
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,2,Yellow,9204.703
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,1,AllClear,9212.7
+2021,3,Race,03_Race,Portuguese Grand Prix,Portugal,Portimão,2021-05-02,1,AllClear,0.0
+2021,3,Race,03_Race,Portuguese Grand Prix,Portugal,Portimão,2021-05-02,4,SCDeployed,2104.391
+2021,3,Race,03_Race,Portuguese Grand Prix,Portugal,Portimão,2021-05-02,1,AllClear,2693.571
+2021,4,Race,04_Race,Spanish Grand Prix,Spain,Barcelona,2021-05-09,1,AllClear,818.039
+2021,4,Race,04_Race,Spanish Grand Prix,Spain,Barcelona,2021-05-09,2,Yellow,2602.754
+2021,4,Race,04_Race,Spanish Grand Prix,Spain,Barcelona,2021-05-09,4,SCDeployed,2662.323
+2021,4,Race,04_Race,Spanish Grand Prix,Spain,Barcelona,2021-05-09,1,AllClear,2927.89
+2021,5,Race,05_Race,Monaco Grand Prix,Monaco,Monte Carlo,2021-05-23,1,AllClear,0.0
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,169.68
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,1659.207
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,1668.096
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,1706.329
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,1710.945
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,1937.953
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,1939.329
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,2007.961
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,2012.467
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,2464.172
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,2468.798
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,3207.543
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,3231.158
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,4529.316
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,4531.501
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,4644.211
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,4654.62
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,5277.646
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,4,SCDeployed,5312.488
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,6102.267
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,7297.754
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,4,SCDeployed,7366.814
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,5,Red,7563.265
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,7716.346
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,7824.36
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,7837.354
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,9850.459
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,9856.002
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,2,Yellow,10119.043
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,1,AllClear,10242.346
+2021,7,Race,07_Race,French Grand Prix,France,Le Castellet,2021-06-20,1,AllClear,82.354
+2021,8,Race,08_Race,Styrian Grand Prix,Austria,Spielberg,2021-06-27,1,AllClear,0.0
+2021,8,Race,08_Race,Styrian Grand Prix,Austria,Spielberg,2021-06-27,2,Yellow,2014.794
+2021,8,Race,08_Race,Styrian Grand Prix,Austria,Spielberg,2021-06-27,1,AllClear,2018.604
+2021,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2021-07-04,1,AllClear,874.915
+2021,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2021-07-04,4,SCDeployed,3774.246
+2021,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2021-07-04,1,AllClear,4017.843
+2021,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2021-07-04,2,Yellow,8740.52
+2021,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2021-07-04,1,AllClear,8802.654
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,1,AllClear,171.8
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,2,Yellow,171.8
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,1,AllClear,447.496
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,2,Yellow,1287.13
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,1,AllClear,1293.982
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,2,Yellow,3797.629
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,4,SCDeployed,3811.052
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,5,Red,3938.849
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,1,AllClear,5442.127
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,2,Yellow,6366.806
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,1,AllClear,6375.709
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,2,Yellow,10374.926
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,1,AllClear,10384.718
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,1,AllClear,420.122
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,2,Yellow,3749.505
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,4,SCDeployed,3803.239
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,5,Red,3975.187
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,1,AllClear,4895.973
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,2,Yellow,10637.504
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,1,AllClear,10643.516
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,2,Yellow,11311.789
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,1,AllClear,0.0
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,2,Yellow,1525.432
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,1,AllClear,1937.778
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,5,Red,5380.939
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,1,AllClear,15020.221
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,5,Red,15875.144
+2021,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2021-09-05,1,AllClear,0.0
+2021,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2021-09-05,2,Yellow,6493.346
+2021,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2021-09-05,1,AllClear,6500.519
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,2,Yellow,0.0
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,1,AllClear,477.07
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,2,Yellow,3781.414
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,1,AllClear,3790.01
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,6,VSCDeployed,3801.515
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,7,VSCEnding,3840.484
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,1,AllClear,3850.726
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,2,Yellow,5966.397
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,4,SCDeployed,5980.973
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,1,AllClear,6652.042
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,2,Yellow,6787.94
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,1,AllClear,6797.838
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,2,Yellow,7566.05
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,1,AllClear,7592.398
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,2,Yellow,7765.958
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,6,VSCDeployed,7803.983
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,7,VSCEnding,7859.312
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,1,AllClear,7870.949
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,1,AllClear,0.0
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,2,Yellow,3920.56
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,1,AllClear,3938.804
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,2,Yellow,8539.389
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,1,AllClear,8540.695
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,2,Yellow,8543.311
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,1,AllClear,8548.703
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,2,Yellow,8628.889
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,1,AllClear,8636.244
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,2,Yellow,8643.459
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,1,AllClear,8647.039
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,2,Yellow,8914.381
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,1,AllClear,8919.19
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,2,Yellow,8932.985
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,1,AllClear,8956.753
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,2,Yellow,8980.179
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,1,AllClear,9001.08
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,2,Yellow,0.0
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,1,AllClear,389.703
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,2,Yellow,2010.711
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,1,AllClear,2020.018
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,2,Yellow,3754.6
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,1,AllClear,3758.755
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,2,Yellow,3821.022
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,1,AllClear,3833.827
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,2,Yellow,3875.505
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,1,AllClear,3880.746
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,2,Yellow,5829.369
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,1,AllClear,5835.408
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,2,Yellow,7243.862
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,1,AllClear,7247.732
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,2,Yellow,7274.067
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,1,AllClear,7275.601
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,1,AllClear,0.0
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,2,Yellow,3772.943
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,1,AllClear,3795.704
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,6,VSCDeployed,6513.645
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,7,VSCEnding,6533.725
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,1,AllClear,6546.486
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,2,Yellow,9091.754
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,1,AllClear,9095.851
+2021,18,Race,18_Race,Mexico City Grand Prix,Mexico,Mexico City,2021-11-07,2,Yellow,0.0
+2021,18,Race,18_Race,Mexico City Grand Prix,Mexico,Mexico City,2021-11-07,1,AllClear,425.555
+2021,18,Race,18_Race,Mexico City Grand Prix,Mexico,Mexico City,2021-11-07,2,Yellow,3745.133
+2021,18,Race,18_Race,Mexico City Grand Prix,Mexico,Mexico City,2021-11-07,4,SCDeployed,3782.255
+2021,18,Race,18_Race,Mexico City Grand Prix,Mexico,Mexico City,2021-11-07,1,AllClear,4207.807
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,1,AllClear,836.358
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,4,SCDeployed,4133.051
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,1,AllClear,4555.042
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,6,VSCDeployed,4750.057
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,7,VSCEnding,4948.753
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,1,AllClear,4960.247
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,6,VSCDeployed,6189.876
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,7,VSCEnding,6237.781
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,1,AllClear,6251.332
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,3.111
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,232.277
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,239.214
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,241.194
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,245.123
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,247.302
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,255.014
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,256.35
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,258.118
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,260.445
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,272.642
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,274.814
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,3655.06
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,3656.4
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,6689.252
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,6711.29
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,6723.476
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,6734.727
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,8204.912
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,8212.398
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,8213.692
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,8220.909
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,2,Yellow,8359.105
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,8361.483
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,6,VSCDeployed,8589.971
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,7,VSCEnding,8747.258
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,1,AllClear,8759.667
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,1,AllClear,0.0
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,2,Yellow,1853.856
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,1,AllClear,1872.451
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,2,Yellow,3013.042
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,1,AllClear,3014.845
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,2,Yellow,4558.449
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,4,SCDeployed,4570.264
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,5,Red,5092.688
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,1,AllClear,5661.474
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,2,Yellow,6467.276
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,5,Red,6502.569
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,1,AllClear,7234.203
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,2,Yellow,8543.419
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,6,VSCDeployed,8590.025
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,7,VSCEnding,8698.871
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,1,AllClear,8709.931
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,6,VSCDeployed,9007.808
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,7,VSCEnding,9043.353
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,1,AllClear,9058.271
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,6,VSCDeployed,9182.53
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,7,VSCEnding,9612.66
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,1,AllClear,9623.767
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,6,VSCDeployed,9892.318
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,7,VSCEnding,9926.606
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,1,AllClear,9939.453
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,1,AllClear,0.0
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,2,Yellow,6006.247
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,1,AllClear,6047.317
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,6,VSCDeployed,6903.019
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,7,VSCEnding,7073.608
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,1,AllClear,7086.176
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,2,Yellow,8438.379
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,4,SCDeployed,8454.313
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,1,AllClear,9062.298

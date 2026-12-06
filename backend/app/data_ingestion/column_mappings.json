@@ -1,0 +1,76 @@
+{
+  "common": {
+    "season": ["season", "year"],
+    "round": ["round"],
+    "event_name": ["event", "event_name"],
+    "circuit_name": ["circuit_name", "circuit", "location"],
+    "session_type": ["session_type", "session"],
+    "event_date": ["event_date"]
+  },
+  "entities": {
+    "laps": {
+      "driver_code": ["Driver", "Abbreviation"],
+      "driver_number": ["DriverNumber", "RacingNumber"],
+      "lap_number": ["LapNumber", "Lap"],
+      "lap_time_seconds": ["LapTime_s", "LapTime"],
+      "elapsed_seconds": ["Time_s"],
+      "tyre_compound": ["Compound"],
+      "tyre_age_laps": ["TyreLife"],
+      "fresh_tyre": ["FreshTyre"],
+      "stint": ["Stint"],
+      "pit_in_time_seconds": ["PitInTime_s", "PitInTime"],
+      "pit_out_time_seconds": ["PitOutTime_s", "PitOutTime"],
+      "team_name": ["Team"]
+    },
+    "results": {
+      "driver_id": ["DriverId", "driver_id"],
+      "driver_number": ["DriverNumber", "RacingNumber"],
+      "driver_code": ["Abbreviation"],
+      "driver_name": ["FullName"],
+      "constructor_id": ["TeamId", "ConstructorId"],
+      "constructor_name": ["TeamName", "ConstructorName"],
+      "finish_position": ["Position"],
+      "starting_grid_position": ["GridPosition"],
+      "status": ["Status"],
+      "points": ["Points"],
+      "race_time_seconds": ["Time_s", "Time"]
+    },
+    "race_control": {
+      "driver_number": ["RacingNumber", "DriverNumber"],
+      "lap_number": ["Lap"],
+      "event_timestamp": ["Time"],
+      "category": ["Category"],
+      "message": ["Message"],
+      "flag": ["Flag"],
+      "status": ["Status"],
+      "sector": ["Sector"],
+      "scope": ["Scope"]
+    },
+    "session_status": {
+      "status": ["Status"],
+      "elapsed_seconds": ["Time_s", "Time"]
+    },
+    "track_status": {
+      "status": ["Status"],
+      "message": ["Message"],
+      "elapsed_seconds": ["Time_s", "Time"]
+    },
+    "weather": {
+      "elapsed_seconds": ["Time_s", "Time"],
+      "air_temperature_c": ["AirTemp"],
+      "track_temperature_c": ["TrackTemp"],
+      "humidity_pct": ["Humidity"],
+      "pressure_hpa": ["Pressure"],
+      "rainfall": ["Rainfall"],
+      "wind_direction_deg": ["WindDirection"],
+      "wind_speed_mps": ["WindSpeed"]
+    }
+  },
+  "time_fields_seconds": [
+    "lap_time_seconds",
+    "elapsed_seconds",
+    "pit_in_time_seconds",
+    "pit_out_time_seconds",
+    "race_time_seconds"
+  ]
+}

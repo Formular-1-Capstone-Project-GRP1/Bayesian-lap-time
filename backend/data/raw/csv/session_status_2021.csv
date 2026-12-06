@@ -1,0 +1,123 @@
+year,round,session,session_folder,event,country,location,event_date,Status,Time_s
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,Inactive,7.233
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,Started,2229.97
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,Finished,7754.114
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,Finalised,7985.458
+2021,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2021-03-28,Ends,7985.458
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,Inactive,9.437
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,Started,1995.688
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,Aborted,5260.602
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,Started,6900.107
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,Finished,9350.505
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,Finalised,9678.243
+2021,2,Race,02_Race,Emilia Romagna Grand Prix,Italy,Imola,2021-04-18,Ends,9678.243
+2021,3,Race,03_Race,Portuguese Grand Prix,Portugal,Portimão,2021-05-02,Inactive,7.328
+2021,3,Race,03_Race,Portuguese Grand Prix,Portugal,Portimão,2021-05-02,Started,1982.841
+2021,3,Race,03_Race,Portuguese Grand Prix,Portugal,Portimão,2021-05-02,Finished,7654.461
+2021,3,Race,03_Race,Portuguese Grand Prix,Portugal,Portimão,2021-05-02,Finalised,8012.962
+2021,3,Race,03_Race,Portuguese Grand Prix,Portugal,Portimão,2021-05-02,Ends,8013.744
+2021,4,Race,04_Race,Spanish Grand Prix,Spain,Barcelona,2021-05-09,Inactive,8.664
+2021,4,Race,04_Race,Spanish Grand Prix,Spain,Barcelona,2021-05-09,Started,1998.087
+2021,4,Race,04_Race,Spanish Grand Prix,Spain,Barcelona,2021-05-09,Finished,7586.001
+2021,4,Race,04_Race,Spanish Grand Prix,Spain,Barcelona,2021-05-09,Finalised,7777.914
+2021,4,Race,04_Race,Spanish Grand Prix,Spain,Barcelona,2021-05-09,Ends,7778.695
+2021,5,Race,05_Race,Monaco Grand Prix,Monaco,Monte Carlo,2021-05-23,Inactive,4.149
+2021,5,Race,05_Race,Monaco Grand Prix,Monaco,Monte Carlo,2021-05-23,Started,1974.677
+2021,5,Race,05_Race,Monaco Grand Prix,Monaco,Monte Carlo,2021-05-23,Finished,7911.692
+2021,5,Race,05_Race,Monaco Grand Prix,Monaco,Monte Carlo,2021-05-23,Finalised,8110.695
+2021,5,Race,05_Race,Monaco Grand Prix,Monaco,Monte Carlo,2021-05-23,Ends,8110.695
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,Inactive,7.778
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,Started,2039.522
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,Aborted,7563.087
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,Started,9600.166
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,Finished,10056.144
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,Finalised,10289.361
+2021,6,Race,06_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2021-06-06,Ends,10361.67
+2021,7,Race,07_Race,French Grand Prix,France,Le Castellet,2021-06-20,Inactive,7.661
+2021,7,Race,07_Race,French Grand Prix,France,Le Castellet,2021-06-20,Started,2006.312
+2021,7,Race,07_Race,French Grand Prix,France,Le Castellet,2021-06-20,Finished,7252.283
+2021,7,Race,07_Race,French Grand Prix,France,Le Castellet,2021-06-20,Finalised,7502.114
+2021,7,Race,07_Race,French Grand Prix,France,Le Castellet,2021-06-20,Ends,7503.639
+2021,8,Race,08_Race,Styrian Grand Prix,Austria,Spielberg,2021-06-27,Inactive,6.219
+2021,8,Race,08_Race,Styrian Grand Prix,Austria,Spielberg,2021-06-27,Started,1985.677
+2021,8,Race,08_Race,Styrian Grand Prix,Austria,Spielberg,2021-06-27,Finished,6924.909
+2021,8,Race,08_Race,Styrian Grand Prix,Austria,Spielberg,2021-06-27,Finalised,7112.167
+2021,8,Race,08_Race,Styrian Grand Prix,Austria,Spielberg,2021-06-27,Ends,7112.167
+2021,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2021-07-04,Inactive,6.394
+2021,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2021-07-04,Started,3715.477
+2021,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2021-07-04,Finished,8750.22
+2021,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2021-07-04,Finalised,9377.524
+2021,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2021-07-04,Ends,9377.524
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,Inactive,4.427
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,Started,3742.559
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,Aborted,3938.712
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,Started,6060.104
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,Finished,10846.058
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,Finalised,11043.484
+2021,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2021-07-18,Ends,11043.484
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,Inactive,9.073
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,Started,3732.824
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,Aborted,3974.981
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,Started,5460.096
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,Finished,11216.23
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,Finalised,11449.843
+2021,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2021-08-01,Ends,12051.986
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,Inactive,4.677
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,Started,15359.115
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,Aborted,15878.553
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,Finalised,17376.887
+2021,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2021-08-29,Ends,17633.567
+2021,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2021-09-05,Inactive,5.587
+2021,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2021-09-05,Started,3728.438
+2021,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2021-09-05,Finished,9134.049
+2021,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2021-09-05,Finalised,9464.421
+2021,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2021-09-05,Ends,9464.966
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,Inactive,6.874
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,Started,3734.632
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,Finished,8649.217
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,Finalised,8900.428
+2021,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2021-09-12,Ends,8900.428
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,Inactive,2.196
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,Started,3761.933
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,Finished,9203.16
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,Finalised,9481.087
+2021,15,Race,15_Race,Russian Grand Prix,Russia,Sochi,2021-09-26,Ends,9515.588
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,Inactive,5.63
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,Started,3741.737
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,Finished,9206.072
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,Finalised,9408.668
+2021,16,Race,16_Race,Turkish Grand Prix,Turkey,Istanbul,2021-10-10,Ends,9410.145
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,Inactive,5.719
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,Started,3759.103
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,Finished,9435.863
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,Finalised,9701.417
+2021,17,Race,17_Race,United States Grand Prix,United States,Austin,2021-10-24,Ends,9703.082
+2021,18,Race,18_Race,Mexico City Grand Prix,Mexico,Mexico City,2021-11-07,Inactive,6.232
+2021,18,Race,18_Race,Mexico City Grand Prix,Mexico,Mexico City,2021-11-07,Started,3723.441
+2021,18,Race,18_Race,Mexico City Grand Prix,Mexico,Mexico City,2021-11-07,Finished,9642.728
+2021,18,Race,18_Race,Mexico City Grand Prix,Mexico,Mexico City,2021-11-07,Finalised,9838.701
+2021,18,Race,18_Race,Mexico City Grand Prix,Mexico,Mexico City,2021-11-07,Ends,9838.701
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,Inactive,7.211
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,Started,3711.781
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,Finished,9254.855
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,Finalised,9454.59
+2021,19,Race,19_Race,São Paulo Grand Prix,Brazil,São Paulo,2021-11-14,Ends,9454.59
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,Inactive,10.594
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,Started,3768.573
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,Finished,8837.277
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,Finalised,9143.725
+2021,20,Race,20_Race,Qatar Grand Prix,Qatar,Lusail,2021-11-21,Ends,9143.884
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,Inactive,6.686
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,Started,3697.514
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,Aborted,5092.404
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,Started,6172.932
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,Aborted,6502.411
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,Started,7672.937
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,Finished,11272.946
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,Finalised,11559.707
+2021,21,Race,21_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2021-12-05,Ends,11794.872
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,Inactive,6.45
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,Started,3741.871
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,Finished,9159.422
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,Finalised,9374.788
+2021,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2021-12-12,Ends,9374.788

@@ -1,0 +1,304 @@
+year,round,session,session_folder,event,country,location,event_date,Status,Message,Time_s
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,1,AllClear,24.491
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,2,Yellow,1060.825
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,1,AllClear,1065.814
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,2,Yellow,2060.843
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,1,AllClear,2154.306
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,2,Yellow,2497.243
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,1,AllClear,2544.684
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,2,Yellow,3216.416
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,1,AllClear,3474.535
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,2,Yellow,4325.12
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,4,SCDeployed,4328.954
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,1,AllClear,5270.163
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,2,Yellow,7646.655
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,4,SCDeployed,7667.268
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,1,AllClear,8702.727
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,2,Yellow,8965.516
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,1,AllClear,9051.142
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,2,Yellow,9194.868
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,4,SCDeployed,9223.734
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,1,AllClear,9835.069
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,2,Yellow,0.0
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,1,AllClear,264.487
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,2,Yellow,1683.697
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,1,AllClear,1823.766
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,2,Yellow,3594.203
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,1,AllClear,3606.116
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,2,Yellow,3607.114
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,1,AllClear,3610.638
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,2,Yellow,3613.33
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,1,AllClear,3615.411
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,2,Yellow,3744.512
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,1,AllClear,3770.712
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,2,Yellow,4107.286
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,1,AllClear,4113.507
+2025,3,Race,03_Race,Japanese Grand Prix,Japan,Suzuka,2025-04-06,1,AllClear,0.0
+2025,4,Race,04_Race,Bahrain Grand Prix,Bahrain,Sakhir,2025-04-13,1,AllClear,0.0
+2025,4,Race,04_Race,Bahrain Grand Prix,Bahrain,Sakhir,2025-04-13,4,SCDeployed,6475.16
+2025,4,Race,04_Race,Bahrain Grand Prix,Bahrain,Sakhir,2025-04-13,1,AllClear,6940.811
+2025,5,Race,05_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2025-04-20,1,AllClear,8.569
+2025,5,Race,05_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2025-04-20,2,Yellow,3446.539
+2025,5,Race,05_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2025-04-20,4,SCDeployed,3483.483
+2025,5,Race,05_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2025-04-20,1,AllClear,3847.987
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,2,Yellow,0.0
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,1,AllClear,571.034
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,2,Yellow,1479.95
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,1,AllClear,1520.127
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,2,Yellow,1523.138
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,1,AllClear,2304.94
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,2,Yellow,3449.271
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,1,AllClear,3456.935
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,2,Yellow,3461.471
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,1,AllClear,3466.655
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,2,Yellow,3478.833
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,1,AllClear,3524.838
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,2,Yellow,3573.272
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,6,VSCDeployed,3576.613
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,7,VSCEnding,3748.176
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,1,AllClear,3761.221
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,6,VSCDeployed,6098.098
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,7,VSCEnding,6224.835
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,1,AllClear,6238.162
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,6,VSCDeployed,6521.954
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,7,VSCEnding,6604.478
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,1,AllClear,6616.929
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,1,AllClear,0.0
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,2,Yellow,5677.627
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,6,VSCDeployed,5700.471
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,7,VSCEnding,5908.757
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,1,AllClear,5920.212
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,2,Yellow,7113.346
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,4,SCDeployed,7132.94
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,1,AllClear,8048.275
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,1,AllClear,0.0
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,2,Yellow,1466.032
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,1,AllClear,1475.108
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,2,Yellow,3420.403
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,1,AllClear,3438.05
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,6,VSCDeployed,3462.459
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,7,VSCEnding,3734.891
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,1,AllClear,3747.658
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,2,Yellow,4075.851
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,1,AllClear,4298.677
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,2,Yellow,6354.608
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,1,AllClear,6361.311
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,2,Yellow,0.0
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,1,AllClear,263.616
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,2,Yellow,277.623
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,1,AllClear,281.932
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,2,Yellow,417.821
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,1,AllClear,458.85
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,2,Yellow,590.327
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,1,AllClear,712.805
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,2,Yellow,7962.315
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,4,SCDeployed,7977.105
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,1,AllClear,8657.036
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,1,AllClear,0.0
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,2,Yellow,388.909
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,1,AllClear,389.909
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,2,Yellow,391.394
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,1,AllClear,392.909
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,2,Yellow,7158.892
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,1,AllClear,7176.095
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,2,Yellow,8519.6
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,4,SCDeployed,8547.115
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,1,AllClear,9279.834
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,1,AllClear,0.0
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,2,Yellow,812.755
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,1,AllClear,822.942
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,2,Yellow,825.567
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,1,AllClear,832.255
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,2,Yellow,3277.953
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,1,AllClear,3288.254
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,2,Yellow,4296.126
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,4,SCDeployed,4322.849
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,1,AllClear,4569.488
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,2,Yellow,6509.248
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,1,AllClear,6512.967
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,2,Yellow,9502.527
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,1,AllClear,9679.506
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,0.0
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,390.062
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,1422.51
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,2590.428
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,3402.108
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,3418.107
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,3422.7
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,6,VSCDeployed,3487.014
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,7,VSCEnding,3757.206
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,3770.16
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,3802.008
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,3821.088
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,3895.334
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,6,VSCDeployed,3958.175
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,7,VSCEnding,4162.963
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,4176.809
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,4878.098
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,4880.598
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,4,SCDeployed,4893.748
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,5491.469
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,5600.525
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,4,SCDeployed,5614.741
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,6107.464
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,6177.697
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,6180.324
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,7995.635
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,8005.454
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,8307.504
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,8309.505
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,8380.697
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,8390.537
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,2,Yellow,8430.581
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,1,AllClear,8441.958
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,2,Yellow,0.0
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,1,AllClear,202.262
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,2,Yellow,307.967
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,1,AllClear,393.358
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,5,Red,3390.244
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,1,AllClear,6562.639
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,2,Yellow,6617.767
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,1,AllClear,6648.524
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,2,Yellow,6649.447
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,1,AllClear,6657.658
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,2,Yellow,6666.322
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,1,AllClear,7732.652
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,4,SCDeployed,8182.768
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,1,AllClear,8765.268
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,2,Yellow,0.0
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,1,AllClear,90.044
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,2,Yellow,95.044
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,1,AllClear,154.547
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,2,Yellow,158.047
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,1,AllClear,177.804
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,2,Yellow,223.523
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,1,AllClear,633.222
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,2,Yellow,1579.321
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,1,AllClear,1630.209
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,2,Yellow,2522.772
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,1,AllClear,2547.92
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,1,AllClear,0.0
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,2,Yellow,111.509
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,1,AllClear,130.275
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,2,Yellow,503.726
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,1,AllClear,2669.238
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,2,Yellow,5099.711
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,4,SCDeployed,5115.021
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,1,AllClear,5500.313
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,6,VSCDeployed,5867.801
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,7,VSCEnding,5937.644
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,1,AllClear,5950.44
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,2,Yellow,6151.359
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,1,AllClear,6166.459
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,2,Yellow,7524.431
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,4,SCDeployed,7531.753
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,1,AllClear,8044.089
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,2,Yellow,8604.862
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,4,SCDeployed,8620.609
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,1,AllClear,9001.136
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,2,Yellow,9527.095
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,2,Yellow,0.0
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,1,AllClear,265.233
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,2,Yellow,1499.126
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,1,AllClear,2003.394
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,2,Yellow,6813.012
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,1,AllClear,6824.95
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,1,AllClear,0.0
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,2,Yellow,239.854
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,1,AllClear,257.862
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,2,Yellow,1441.889
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,1,AllClear,1911.697
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,2,Yellow,2458.51
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,1,AllClear,2541.09
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,2,Yellow,2543.094
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,1,AllClear,2571.608
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,2,Yellow,3501.318
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,4,SCDeployed,3530.517
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,1,AllClear,4050.553
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,2,Yellow,4404.493
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,1,AllClear,4406.013
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,2,Yellow,5462.791
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,1,AllClear,5472.819
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,2,Yellow,5583.83
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,1,AllClear,5593.805
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,2,Yellow,9315.387
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,1,AllClear,9332.892
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,2,Yellow,2.064
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,1,AllClear,293.525
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,2,Yellow,414.637
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,1,AllClear,443.523
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,2,Yellow,485.545
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,1,AllClear,500.733
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,2,Yellow,805.834
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,1,AllClear,815.144
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,2,Yellow,1876.427
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,1,AllClear,2065.885
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,2,Yellow,3964.422
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,1,AllClear,3982.255
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,2,Yellow,7613.749
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,1,AllClear,7623.301
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,1,AllClear,0.0
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,2,Yellow,458.581
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,1,AllClear,478.436
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,2,Yellow,531.745
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,1,AllClear,554.062
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,2,Yellow,1462.385
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,1,AllClear,1483.27
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,2,Yellow,1548.43
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,1,AllClear,2050.741
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,2,Yellow,3479.804
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,1,AllClear,3488.476
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,2,Yellow,3994.483
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,1,AllClear,4023.394
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,2,Yellow,4024.956
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,6,VSCDeployed,4059.687
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,7,VSCEnding,4259.989
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,1,AllClear,4272.616
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,2,Yellow,6888.902
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,1,AllClear,6898.675
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,1,AllClear,0.0
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,2,Yellow,3639.516
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,1,AllClear,3671.438
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,2,Yellow,3881.755
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,1,AllClear,3884.818
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,2,Yellow,9125.543
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,6,VSCDeployed,9187.478
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,7,VSCEnding,9275.729
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,1,AllClear,9287.646
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,1,AllClear,0.0
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,2,Yellow,2792.143
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,1,AllClear,2795.717
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,2,Yellow,3476.247
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,4,SCDeployed,3518.234
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,1,AllClear,3922.922
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,2,Yellow,3979.217
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,6,VSCDeployed,4032.049
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,7,VSCEnding,4206.866
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,1,AllClear,4219.151
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,1,AllClear,0.0
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,2,Yellow,178.728
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,1,AllClear,470.117
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,2,Yellow,1554.532
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,1,AllClear,1661.743
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,2,Yellow,3474.644
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,1,AllClear,3487.113
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,2,Yellow,3546.7
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,1,AllClear,3564.745
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,2,Yellow,3573.457
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,6,VSCDeployed,3641.129
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,7,VSCEnding,3806.725
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,1,AllClear,3819.511
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,6,VSCDeployed,4992.954
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,7,VSCEnding,5056.31
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,1,AllClear,5069.67
+2025,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2025-11-30,1,AllClear,0.0
+2025,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2025-11-30,2,Yellow,4079.807
+2025,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2025-11-30,4,SCDeployed,4096.036
+2025,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2025-11-30,1,AllClear,4563.334
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,1,AllClear,0.0
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,2,Yellow,62.202
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,1,AllClear,104.386
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,2,Yellow,345.128
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,1,AllClear,376.112
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,2,Yellow,2799.231
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,1,AllClear,2812.088

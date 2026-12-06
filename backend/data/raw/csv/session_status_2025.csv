@@ -1,0 +1,121 @@
+year,round,session,session_folder,event,country,location,event_date,Status,Time_s
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,Inactive,6.89
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,Started,4260.355
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,Finished,10386.869
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,Finalised,10632.748
+2025,1,Race,01_Race,Australian Grand Prix,Australia,Melbourne,2025-03-16,Ends,10632.748
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,Inactive,6.203
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,Started,3542.863
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,Finished,8998.114
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,Finalised,9241.493
+2025,2,Race,02_Race,Chinese Grand Prix,China,Shanghai,2025-03-23,Ends,9243.467
+2025,3,Race,03_Race,Japanese Grand Prix,Japan,Suzuka,2025-04-06,Inactive,7.187
+2025,3,Race,03_Race,Japanese Grand Prix,Japan,Suzuka,2025-04-06,Started,3366.651
+2025,3,Race,03_Race,Japanese Grand Prix,Japan,Suzuka,2025-04-06,Finished,8293.86
+2025,3,Race,03_Race,Japanese Grand Prix,Japan,Suzuka,2025-04-06,Finalised,8403.924
+2025,3,Race,03_Race,Japanese Grand Prix,Japan,Suzuka,2025-04-06,Ends,8495.802
+2025,4,Race,04_Race,Bahrain Grand Prix,Bahrain,Sakhir,2025-04-13,Inactive,6.398
+2025,4,Race,04_Race,Bahrain Grand Prix,Bahrain,Sakhir,2025-04-13,Started,3334.907
+2025,4,Race,04_Race,Bahrain Grand Prix,Bahrain,Sakhir,2025-04-13,Finished,9074.574
+2025,4,Race,04_Race,Bahrain Grand Prix,Bahrain,Sakhir,2025-04-13,Finalised,9479.928
+2025,4,Race,04_Race,Bahrain Grand Prix,Bahrain,Sakhir,2025-04-13,Ends,9913.997
+2025,5,Race,05_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2025-04-20,Inactive,9.802
+2025,5,Race,05_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2025-04-20,Started,3417.036
+2025,5,Race,05_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2025-04-20,Finished,8283.997
+2025,5,Race,05_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2025-04-20,Finalised,8490.361
+2025,5,Race,05_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2025-04-20,Ends,8490.361
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,Inactive,10.292
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,Started,3435.384
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,Finished,8767.211
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,Finalised,8956.227
+2025,6,Race,06_Race,Miami Grand Prix,United States,Miami Gardens,2025-05-04,Ends,8957.99
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,Inactive,7.013
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,Started,3359.147
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,Finished,8852.516
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,Finalised,9001.103
+2025,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2025-05-18,Ends,9001.103
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,Inactive,6.127
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,Started,3368.809
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,Finished,9402.884
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,Finalised,9560.014
+2025,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2025-05-25,Ends,9560.014
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,Inactive,12.231
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,Started,3553.393
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,Finished,9131.013
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,Finalised,9265.73
+2025,9,Race,09_Race,Spanish Grand Prix,Spain,Barcelona,2025-06-01,Ends,9494.399
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,Inactive,10.781
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,Started,3479.581
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,Finished,8992.503
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,Finalised,10018.497
+2025,10,Race,10_Race,Canadian Grand Prix,Canada,Montréal,2025-06-15,Ends,10394.423
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,Inactive,4.376
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,Started,4268.287
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,Finished,9296.194
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,Finalised,9679.74
+2025,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2025-06-29,Ends,9680.006
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,Inactive,8.247
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,Started,3369.003
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,Finished,9204.958
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,Finalised,9313.442
+2025,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2025-07-06,Ends,9434.243
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,Inactive,2.547
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,Started,8072.096
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,Finished,13194.858
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,Finalised,13406.302
+2025,13,Race,13_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2025-07-27,Ends,13458.265
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,Inactive,7.359
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,Started,3467.946
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,Finished,9189.385
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,Finalised,9412.94
+2025,14,Race,14_Race,Hungarian Grand Prix,Hungary,Budapest,2025-08-03,Ends,9412.94
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,Inactive,5.062
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,Started,3394.052
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,Finished,9304.059
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,Finalised,9554.2
+2025,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2025-08-31,Ends,10002.761
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,Inactive,7.141
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,Started,3469.893
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,Finished,7874.389
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,Finalised,8652.942
+2025,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2025-09-07,Ends,8652.942
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,Inactive,6.173
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,Started,3447.534
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,Finished,9054.138
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,Finalised,9363.455
+2025,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2025-09-21,Ends,9389.504
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,Inactive,8.064
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,Started,3297.735
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,Finished,9320.249
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,Finalised,9640.947
+2025,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2025-10-05,Ends,9642.852
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,Inactive,9.84
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,Started,3404.299
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,Finished,9044.698
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,Finalised,9226.467
+2025,19,Race,19_Race,United States Grand Prix,United States,Austin,2025-10-19,Ends,9289.288
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,Inactive,9.754
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,Started,3427.107
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,Finished,9305.869
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,Finalised,9707.743
+2025,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2025-10-26,Ends,9707.743
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,Inactive,7.034
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,Started,3414.48
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,Finished,8936.278
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,Finalised,9158.888
+2025,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2025-11-09,Ends,9158.888
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,Inactive,9.365
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,Started,3461.627
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,Finished,8330.324
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,Finalised,8459.8
+2025,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2025-11-22,Ends,8571.06
+2025,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2025-11-30,Inactive,7.491
+2025,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2025-11-30,Started,3521.498
+2025,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2025-11-30,Finished,8599.918
+2025,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2025-11-30,Finalised,8985.803
+2025,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2025-11-30,Ends,8985.803
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,Inactive,11.502
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,Started,3500.522
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,Finished,8668.174
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,Finalised,9280.2
+2025,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2025-12-07,Ends,9280.2
