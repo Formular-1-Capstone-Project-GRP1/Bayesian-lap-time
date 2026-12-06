@@ -1,0 +1,234 @@
+{
+  "lap_time": {
+    "artifact": "backend/models/artifacts/lap_time.joblib",
+    "metadata": {
+      "feature_names": [
+        "Driver",
+        "Team",
+        "circuit",
+        "Compound",
+        "year",
+        "LapNumber",
+        "laps_remaining",
+        "race_progress",
+        "TyreLife",
+        "FreshTyre",
+        "AirTemp",
+        "TrackTemp",
+        "Humidity",
+        "Pressure",
+        "WindSpeed",
+        "WindDirection",
+        "Rainfall",
+        "gap_ahead_s",
+        "min_since_neutral",
+        "grid_pos",
+        "team_grid_mean",
+        "drs_enabled",
+        "slippery_recent",
+        "rain_risk_pct",
+        "reference_lap_s"
+      ],
+      "lightgbm": "4.7.0",
+      "model_id": "lap_time",
+      "model_version": "1.0.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "python": "3.12.10",
+      "scikit_learn": "1.9.1",
+      "target": "LapTime_s / reference_lap_s",
+      "training_data": [
+        "backend/data/processed/integrated/laps.csv",
+        "backend/data/processed/integrated/results.csv",
+        "backend/data/processed/analysis/weather_clean.csv",
+        "backend/data/processed/analysis/track_status_clean.csv",
+        "backend/data/processed/integrated/race_control.csv"
+      ],
+      "training_date": "2026-12-06T19:00:21.933699+00:00"
+    },
+    "metrics": {
+      "cqr_adjustment": 0.006082061656678617,
+      "test_mae_seconds": 1.0009781077773263,
+      "test_r2_pace_ratio": 0.5665794727553053,
+      "test_rmse_seconds": 1.6409616919809107,
+      "test_rows": 21864,
+      "train_rows": 57066,
+      "validation_rows": 22712
+    },
+    "sha256": "03c8dd46483b5431a40891bf99ae17500742361f704c607e609e7917a3654d7f"
+  },
+  "pit_lane_elapsed": {
+    "artifact": "backend/models/artifacts/pit_lane_elapsed.joblib",
+    "metadata": {
+      "feature_names": [
+        "LapNumber",
+        "TyreLife",
+        "Position",
+        "TrackStatus",
+        "Compound",
+        "Team"
+      ],
+      "lightgbm": "4.7.0",
+      "model_id": "pit_lane_elapsed",
+      "model_version": "1.0.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "python": "3.12.10",
+      "scikit_learn": "1.9.1",
+      "target": "PitLane_Elapsed_s",
+      "training_data": [
+        "backend/data/processed/integrated/laps.csv",
+        "backend/data/processed/integrated/results.csv"
+      ],
+      "training_date": "2026-12-06T19:00:35.866809+00:00"
+    },
+    "metrics": {
+      "test_mae_seconds": 3.7229795688879888,
+      "test_r2": -0.18181598929361176,
+      "test_rmse_seconds": 5.1489181820831265,
+      "test_rows": 820,
+      "train_rows": 3031
+    },
+    "sha256": "885d82197b9e3994b13d88eb0db2040b7e6fe442d60a54af8419bd577f4639e6"
+  },
+  "retirement_risk": {
+    "artifact": "backend/models/artifacts/retirement_risk.joblib",
+    "metadata": {
+      "feature_names": [
+        "grid_position",
+        "EarlyRaceTimedLaps",
+        "EarlyRaceAvgLapTime",
+        "EarlyRaceAvgTyreLife",
+        "EarlyRaceAvgPosition",
+        "Team"
+      ],
+      "lightgbm": "4.7.0",
+      "model_id": "retirement_risk",
+      "model_version": "1.0.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "python": "3.12.10",
+      "scikit_learn": "1.9.1",
+      "target": "Retired",
+      "training_data": [
+        "backend/data/processed/integrated/laps.csv",
+        "backend/data/processed/integrated/results.csv"
+      ],
+      "training_date": "2026-12-06T19:00:37.005571+00:00"
+    },
+    "metrics": {
+      "test_pr_auc": 0.40145115783312074,
+      "test_roc_auc": 0.6993776030698676,
+      "test_rows": 470,
+      "train_rows": 1784
+    },
+    "sha256": "aec7cf6433eab11a44b0792c2b1a121e1a6ed9927843973e2ec1a2c418ff8dc5"
+  },
+  "safety_car": {
+    "artifact": "backend/models/artifacts/safety_car.joblib",
+    "metadata": {
+      "feature_names": [
+        "LapNumber",
+        "PrevLap_Avg_TyreLife",
+        "Prev_Yellow_Flag",
+        "Prev_Safety_Car",
+        "Prev_Red_Flag",
+        "Prev_VSC",
+        "Prev_VSC_Ending",
+        "Prev_VSC_Cooldown"
+      ],
+      "lightgbm": "4.7.0",
+      "model_id": "safety_car",
+      "model_version": "1.0.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "python": "3.12.10",
+      "scikit_learn": "1.9.1",
+      "target": "SC_Deployment",
+      "training_data": [
+        "backend/data/processed/integrated/laps.csv",
+        "backend/data/processed/integrated/results.csv"
+      ],
+      "training_date": "2026-12-06T19:00:32.865691+00:00"
+    },
+    "metrics": {
+      "test_brier_score": 0.009121542774518442,
+      "test_log_loss": 0.04653255487733367,
+      "test_rows": 1420,
+      "train_rows": 5273
+    },
+    "sha256": "0bf4b5a551a66a10ab048d5b10b8d5b55a85cd496deab5dd05380392e6f13a53"
+  },
+  "tyre_degradation": {
+    "artifact": "backend/models/artifacts/tyre_degradation.joblib",
+    "metadata": {
+      "feature_names": [
+        "TyreLife",
+        "TyreLifeSquared",
+        "LapNumber",
+        "LapNumberSquared",
+        "Compound",
+        "FreshTyre",
+        "location",
+        "driver_code",
+        "team_name"
+      ],
+      "lightgbm": "4.7.0",
+      "model_id": "tyre_degradation",
+      "model_version": "1.0.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "python": "3.12.10",
+      "scikit_learn": "1.9.1",
+      "target": "LapTimeSeconds",
+      "training_data": [
+        "backend/data/processed/integrated/laps.csv",
+        "backend/data/processed/integrated/results.csv"
+      ],
+      "training_date": "2026-12-06T19:00:31.031233+00:00"
+    },
+    "metrics": {
+      "test_mae_seconds": 3.0015431295421524,
+      "test_r2": 0.8677672357622694,
+      "test_rmse_seconds": 3.67251571912997,
+      "test_rows": 20924,
+      "train_rows": 76294
+    },
+    "sha256": "e4ec00b9fff5b004a72877de390055e54e79d3bb377ebcdd984a484a09b91164"
+  },
+  "vsc": {
+    "artifact": "backend/models/artifacts/vsc.joblib",
+    "metadata": {
+      "feature_names": [
+        "LapNumber",
+        "PrevLap_Avg_TyreLife",
+        "Prev_Yellow_Flag",
+        "Prev_Safety_Car",
+        "Prev_Red_Flag",
+        "Prev_VSC",
+        "Prev_VSC_Ending",
+        "Prev_VSC_Cooldown"
+      ],
+      "lightgbm": "4.7.0",
+      "model_id": "vsc",
+      "model_version": "1.0.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "python": "3.12.10",
+      "scikit_learn": "1.9.1",
+      "target": "VSC_Deployment",
+      "training_data": [
+        "backend/data/processed/integrated/laps.csv",
+        "backend/data/processed/integrated/results.csv"
+      ],
+      "training_date": "2026-12-06T19:00:34.574799+00:00"
+    },
+    "metrics": {
+      "test_brier_score": 0.00926384445474757,
+      "test_log_loss": 0.04490190745882298,
+      "test_rows": 1420,
+      "train_rows": 5273
+    },
+    "sha256": "9cb985a6fc17e3efee6971d8f5553991aec73404d69c2214db951d901cb43cbd"
+  }
+}

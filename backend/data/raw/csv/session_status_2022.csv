@@ -1,0 +1,117 @@
+year,round,session,session_folder,event,country,location,event_date,Status,Time_s
+2022,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2022-03-20,Inactive,11.406
+2022,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2022-03-20,Started,3754.872
+2022,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2022-03-20,Finished,9608.714
+2022,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2022-03-20,Finalised,9788.491
+2022,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2022-03-20,Ends,9811.107
+2022,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2022-03-27,Inactive,5.93
+2022,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2022-03-27,Started,3747.563
+2022,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2022-03-27,Finished,8807.055
+2022,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2022-03-27,Finalised,9154.14
+2022,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2022-03-27,Ends,9303.127
+2022,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2022-04-10,Inactive,9.477
+2022,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2022-04-10,Started,3733.396
+2022,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2022-04-10,Finished,9000.317
+2022,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2022-04-10,Finalised,9384.895
+2022,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2022-04-10,Ends,9972.088
+2022,4,Race,04_Race,Emilia Romagna Grand Prix,Italy,Imola,2022-04-24,Inactive,4.032
+2022,4,Race,04_Race,Emilia Romagna Grand Prix,Italy,Imola,2022-04-24,Started,3723.225
+2022,4,Race,04_Race,Emilia Romagna Grand Prix,Italy,Imola,2022-04-24,Finished,9251.406
+2022,4,Race,04_Race,Emilia Romagna Grand Prix,Italy,Imola,2022-04-24,Finalised,9513.128
+2022,4,Race,04_Race,Emilia Romagna Grand Prix,Italy,Imola,2022-04-24,Ends,9513.128
+2022,5,Race,05_Race,Miami Grand Prix,United States,Miami,2022-05-08,Inactive,5.158
+2022,5,Race,05_Race,Miami Grand Prix,United States,Miami,2022-05-08,Started,3736.435
+2022,5,Race,05_Race,Miami Grand Prix,United States,Miami,2022-05-08,Finished,9400.098
+2022,5,Race,05_Race,Miami Grand Prix,United States,Miami,2022-05-08,Finalised,9740.502
+2022,5,Race,05_Race,Miami Grand Prix,United States,Miami,2022-05-08,Ends,10412.42
+2022,6,Race,06_Race,Spanish Grand Prix,Spain,Barcelona,2022-05-22,Inactive,4.954
+2022,6,Race,06_Race,Spanish Grand Prix,Spain,Barcelona,2022-05-22,Started,3732.915
+2022,6,Race,06_Race,Spanish Grand Prix,Spain,Barcelona,2022-05-22,Finished,9573.573
+2022,6,Race,06_Race,Spanish Grand Prix,Spain,Barcelona,2022-05-22,Finalised,9838.726
+2022,6,Race,06_Race,Spanish Grand Prix,Spain,Barcelona,2022-05-22,Ends,10461.627
+2022,7,Race,07_Race,Monaco Grand Prix,Monaco,Monaco,2022-05-29,Inactive,13.842
+2022,7,Race,07_Race,Monaco Grand Prix,Monaco,Monaco,2022-05-29,Started,7440.206
+2022,7,Race,07_Race,Monaco Grand Prix,Monaco,Monaco,2022-05-29,Aborted,10442.558
+2022,7,Race,07_Race,Monaco Grand Prix,Monaco,Monaco,2022-05-29,Started,11640.322
+2022,7,Race,07_Race,Monaco Grand Prix,Monaco,Monaco,2022-05-29,Finished,14430.722
+2022,7,Race,07_Race,Monaco Grand Prix,Monaco,Monaco,2022-05-29,Finalised,14662.266
+2022,7,Race,07_Race,Monaco Grand Prix,Monaco,Monaco,2022-05-29,Ends,14662.91
+2022,8,Race,08_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2022-06-12,Inactive,5.964
+2022,8,Race,08_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2022-06-12,Started,3776.466
+2022,8,Race,08_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2022-06-12,Finished,9422.649
+2022,8,Race,08_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2022-06-12,Finalised,9675.947
+2022,8,Race,08_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2022-06-12,Ends,10070.504
+2022,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2022-06-19,Inactive,12.396
+2022,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2022-06-19,Started,3733.737
+2022,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2022-06-19,Finished,9515.733
+2022,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2022-06-19,Finalised,9745.095
+2022,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2022-06-19,Ends,9924.027
+2022,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2022-07-03,Inactive,8.822
+2022,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2022-07-03,Started,3736.093
+2022,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2022-07-03,Aborted,3757.857
+2022,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2022-07-03,Started,6900.091
+2022,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2022-07-03,Finished,12006.587
+2022,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2022-07-03,Finalised,12199.14
+2022,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2022-07-03,Ends,12505.525
+2022,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2022-07-10,Inactive,8.046
+2022,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2022-07-10,Started,3733.798
+2022,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2022-07-10,Finished,8798.367
+2022,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2022-07-10,Finalised,9087.396
+2022,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2022-07-10,Ends,9087.396
+2022,12,Race,12_Race,French Grand Prix,France,Le Castellet,2022-07-24,Inactive,508.271
+2022,12,Race,12_Race,French Grand Prix,France,Le Castellet,2022-07-24,Started,2560.279
+2022,12,Race,12_Race,French Grand Prix,France,Le Castellet,2022-07-24,Finished,7962.644
+2022,12,Race,12_Race,French Grand Prix,France,Le Castellet,2022-07-24,Finalised,8195.261
+2022,12,Race,12_Race,French Grand Prix,France,Le Castellet,2022-07-24,Ends,8709.159
+2022,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2022-07-31,Inactive,5.059
+2022,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2022-07-31,Started,3725.807
+2022,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2022-07-31,Finished,9701.941
+2022,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2022-07-31,Finalised,10002.467
+2022,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2022-07-31,Ends,10282.728
+2022,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2022-08-28,Inactive,5.327
+2022,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2022-08-28,Started,3764.5
+2022,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2022-08-28,Finished,8917.591
+2022,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2022-08-28,Finalised,9356.383
+2022,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2022-08-28,Ends,9951.194
+2022,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2022-09-04,Inactive,3.47
+2022,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2022-09-04,Started,3716.649
+2022,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2022-09-04,Finished,9519.627
+2022,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2022-09-04,Finalised,9751.569
+2022,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2022-09-04,Ends,9751.569
+2022,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2022-09-11,Inactive,5.393
+2022,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2022-09-11,Started,3748.137
+2022,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2022-09-11,Finished,8575.859
+2022,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2022-09-11,Finalised,8802.98
+2022,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2022-09-11,Ends,8805.148
+2022,17,Race,17_Race,Singapore Grand Prix,Singapore,Marina Bay,2022-10-02,Inactive,9.283
+2022,17,Race,17_Race,Singapore Grand Prix,Singapore,Marina Bay,2022-10-02,Started,7676.483
+2022,17,Race,17_Race,Singapore Grand Prix,Singapore,Marina Bay,2022-10-02,Finished,15011.95
+2022,17,Race,17_Race,Singapore Grand Prix,Singapore,Marina Bay,2022-10-02,Finalised,15273.985
+2022,17,Race,17_Race,Singapore Grand Prix,Singapore,Marina Bay,2022-10-02,Ends,16418.173
+2022,18,Race,18_Race,Japanese Grand Prix,Japan,Suzuka,2022-10-09,Inactive,1.983
+2022,18,Race,18_Race,Japanese Grand Prix,Japan,Suzuka,2022-10-09,Started,3755.625
+2022,18,Race,18_Race,Japanese Grand Prix,Japan,Suzuka,2022-10-09,Aborted,4032.481
+2022,18,Race,18_Race,Japanese Grand Prix,Japan,Suzuka,2022-10-09,Started,11640.147
+2022,18,Race,18_Race,Japanese Grand Prix,Japan,Suzuka,2022-10-09,Finished,14659.984
+2022,18,Race,18_Race,Japanese Grand Prix,Japan,Suzuka,2022-10-09,Finalised,15306.423
+2022,18,Race,18_Race,Japanese Grand Prix,Japan,Suzuka,2022-10-09,Ends,15306.423
+2022,19,Race,19_Race,United States Grand Prix,United States,Austin,2022-10-23,Inactive,6.036
+2022,19,Race,19_Race,United States Grand Prix,United States,Austin,2022-10-23,Started,3760.17
+2022,19,Race,19_Race,United States Grand Prix,United States,Austin,2022-10-23,Finished,9892.078
+2022,19,Race,19_Race,United States Grand Prix,United States,Austin,2022-10-23,Finalised,10202.713
+2022,19,Race,19_Race,United States Grand Prix,United States,Austin,2022-10-23,Ends,11263.637
+2022,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2022-10-30,Inactive,5.422
+2022,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2022-10-30,Started,3726.736
+2022,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2022-10-30,Finished,9643.657
+2022,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2022-10-30,Finalised,9880.899
+2022,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2022-10-30,Ends,9880.899
+2022,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2022-11-13,Inactive,6.821
+2022,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2022-11-13,Started,3706.277
+2022,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2022-11-13,Finished,9620.535
+2022,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2022-11-13,Finalised,10017.193
+2022,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2022-11-13,Ends,10017.193
+2022,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2022-11-20,Inactive,2.635
+2022,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2022-11-20,Started,3730.161
+2022,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2022-11-20,Finished,8996.245
+2022,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2022-11-20,Finalised,9272.429
+2022,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2022-11-20,Ends,9272.429
