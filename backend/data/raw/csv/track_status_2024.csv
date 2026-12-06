@@ -1,0 +1,221 @@
+year,round,session,session_folder,event,country,location,event_date,Status,Message,Time_s
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,1,AllClear,606.01
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,2,Yellow,3616.4
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,1,AllClear,3620.89
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,2,Yellow,3646.461
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,1,AllClear,3653.481
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,2,Yellow,4524.819
+2024,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2024-03-02,1,AllClear,4575.962
+2024,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2024-03-09,2,Yellow,0.0
+2024,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2024-03-09,1,AllClear,525.692
+2024,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2024-03-09,2,Yellow,4155.917
+2024,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2024-03-09,4,SCDeployed,4189.924
+2024,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2024-03-09,1,AllClear,4595.527
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,1,AllClear,0.0
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,2,Yellow,13.56
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,1,AllClear,352.01
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,2,Yellow,4884.717
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,6,VSCDeployed,4901.517
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,7,VSCEnding,4965.787
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,1,AllClear,4980.69
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,2,Yellow,8228.699
+2024,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2024-03-24,6,VSCDeployed,8239.578
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,1,AllClear,130.211
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,2,Yellow,3784.009
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,5,Red,3803.324
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,1,AllClear,4889.956
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,2,Yellow,9524.466
+2024,4,Race,04_Race,Japanese Grand Prix,Japan,Suzuka,2024-04-07,1,AllClear,9566.728
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,2,Yellow,0.0
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,1,AllClear,223.861
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,2,Yellow,5361.06
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,6,VSCDeployed,5457.31
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,4,SCDeployed,5702.945
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,1,AllClear,6166.489
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,2,Yellow,6248.986
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,4,SCDeployed,6283.584
+2024,5,Race,05_Race,Chinese Grand Prix,China,Shanghai,2024-04-21,1,AllClear,6869.62
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,1,AllClear,0.0
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,6,VSCDeployed,5416.624
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,7,VSCEnding,5457.133
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,1,AllClear,5468.221
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,2,Yellow,5939.677
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,4,SCDeployed,5965.207
+2024,6,Race,06_Race,Miami Grand Prix,United States,Miami,2024-05-05,1,AllClear,6500.615
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,1,AllClear,894.798
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,2,Yellow,1518.219
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,1,AllClear,1520.767
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,2,Yellow,1524.863
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,1,AllClear,1528.047
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,2,Yellow,1562.94
+2024,7,Race,07_Race,Emilia Romagna Grand Prix,Italy,Imola,2024-05-19,1,AllClear,1565.527
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,1,AllClear,48.957
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,2,Yellow,1380.042
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,1,AllClear,1408.942
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,2,Yellow,2041.046
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,1,AllClear,2095.313
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,2,Yellow,3330.229
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,5,Red,3362.453
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,1,AllClear,5258.765
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,2,Yellow,5301.354
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,1,AllClear,5326.158
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,2,Yellow,5417.702
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,1,AllClear,5481.633
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,4,SCDeployed,5756.551
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,1,AllClear,5865.833
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,2,Yellow,9926.441
+2024,8,Race,08_Race,Monaco Grand Prix,Monaco,Monaco,2024-05-26,1,AllClear,9931.016
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,1,AllClear,0.0
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,2,Yellow,270.268
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,1,AllClear,272.269
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,2,Yellow,799.675
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,1,AllClear,820.888
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,2,Yellow,2435.477
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,4,SCDeployed,2480.356
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,1,AllClear,2999.274
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,2,Yellow,3005.548
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,1,AllClear,3014.904
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,2,Yellow,4051.649
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,1,AllClear,4055.151
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,2,Yellow,4718.469
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,1,AllClear,4721.982
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,2,Yellow,4985.534
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,1,AllClear,4992.173
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,2,Yellow,5063.842
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,4,SCDeployed,5093.375
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,1,AllClear,5640.072
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,2,Yellow,6280.368
+2024,9,Race,09_Race,Canadian Grand Prix,Canada,Montréal,2024-06-09,1,AllClear,6304.574
+2024,10,Race,10_Race,Spanish Grand Prix,Spain,Barcelona,2024-06-23,2,Yellow,0.0
+2024,10,Race,10_Race,Spanish Grand Prix,Spain,Barcelona,2024-06-23,1,AllClear,600.895
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,1,AllClear,581.493
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,2,Yellow,7827.621
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,1,AllClear,7831.114
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,6,VSCDeployed,7972.483
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,7,VSCEnding,8018.25
+2024,11,Race,11_Race,Austrian Grand Prix,Austria,Spielberg,2024-06-30,1,AllClear,8030.429
+2024,12,Race,12_Race,British Grand Prix,United Kingdom,Silverstone,2024-07-07,1,AllClear,387.196
+2024,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2024-07-21,1,AllClear,391.179
+2024,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2024-07-21,2,Yellow,8550.594
+2024,13,Race,13_Race,Hungarian Grand Prix,Hungary,Budapest,2024-07-21,1,AllClear,8554.774
+2024,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2024-07-28,2,Yellow,0.0
+2024,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2024-07-28,1,AllClear,225.413
+2024,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2024-07-28,2,Yellow,4938.736
+2024,14,Race,14_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2024-07-28,1,AllClear,4940.2
+2024,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2024-08-25,1,AllClear,0.0
+2024,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2024-08-25,2,Yellow,881.553
+2024,15,Race,15_Race,Dutch Grand Prix,Netherlands,Zandvoort,2024-08-25,1,AllClear,1448.672
+2024,16,Race,16_Race,Italian Grand Prix,Italy,Monza,2024-09-01,1,AllClear,792.826
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,2,Yellow,819.841
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,1,AllClear,819.841
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,2,Yellow,819.841
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,1,AllClear,819.841
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,2,Yellow,819.841
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,1,AllClear,819.841
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,2,Yellow,819.841
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,1,AllClear,819.841
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,2,Yellow,1147.406
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,1,AllClear,1153.571
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,2,Yellow,1627.476
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,1,AllClear,1631.287
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,2,Yellow,1635.331
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,1,AllClear,1639.546
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,2,Yellow,3254.046
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,1,AllClear,3256.527
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,2,Yellow,7269.639
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,1,AllClear,7274.191
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,2,Yellow,8725.496
+2024,17,Race,17_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2024-09-15,6,VSCDeployed,8802.569
+2024,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2024-09-22,2,Yellow,0.0
+2024,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2024-09-22,1,AllClear,3.251
+2024,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2024-09-22,2,Yellow,9.253
+2024,18,Race,18_Race,Singapore Grand Prix,Singapore,Marina Bay,2024-09-22,1,AllClear,25.453
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,2,Yellow,0.0
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,1,AllClear,538.393
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,2,Yellow,3447.032
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,1,AllClear,3458.513
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,2,Yellow,3635.112
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,4,SCDeployed,3688.409
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,1,AllClear,4060.524
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,2,Yellow,4502.847
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,1,AllClear,4507.47
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,2,Yellow,7649.886
+2024,19,Race,19_Race,United States Grand Prix,United States,Austin,2024-10-20,1,AllClear,7658.51
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,2,Yellow,0.0
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,1,AllClear,22.917
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,2,Yellow,1411.553
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,1,AllClear,2367.571
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,2,Yellow,3380.86
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,4,SCDeployed,3418.362
+2024,20,Race,20_Race,Mexico City Grand Prix,Mexico,Mexico City,2024-10-27,1,AllClear,4109.689
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,0.0
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,3178.758
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,3512.359
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,4390.258
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,4399.484
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,4645.352
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,4648.803
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,5257.971
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,5268.625
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,6465.888
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,6469.81
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,6578.987
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,6,VSCDeployed,6618.848
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,7,VSCEnding,6707.994
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,6721.71
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,4,SCDeployed,6890.2
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,5,Red,7159.333
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,8592.325
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,8780.605
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,8798.296
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,9040.572
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,9058.358
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,9175.981
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,9184.122
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,9308.379
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,4,SCDeployed,9312.045
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,9686.301
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,9794.9
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,9816.771
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,2,Yellow,10467.095
+2024,21,Race,21_Race,São Paulo Grand Prix,Brazil,São Paulo,2024-11-03,1,AllClear,10472.696
+2024,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2024-11-23,2,Yellow,0.0
+2024,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2024-11-23,1,AllClear,283.802
+2024,22,Race,22_Race,Las Vegas Grand Prix,United States,Las Vegas,2024-11-23,2,Yellow,8532.269
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,337.763
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,2,Yellow,3307.112
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,4,SCDeployed,3349.928
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,3807.53
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,2,Yellow,3852.481
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,3859.563
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,2,Yellow,5974.892
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,5981.487
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,2,Yellow,5982.909
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,5985.014
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,2,Yellow,5986.486
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,5989.144
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,2,Yellow,5990.486
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,5993.42
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,2,Yellow,5994.499
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,5994.956
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,4,SCDeployed,6468.919
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,7104.733
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,2,Yellow,7156.11
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,7160.165
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,2,Yellow,7166.82
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,6,VSCDeployed,7181.027
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,4,SCDeployed,7200.846
+2024,23,Race,23_Race,Qatar Grand Prix,Qatar,Lusail,2024-12-01,1,AllClear,7484.681
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,1,AllClear,0.0
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,2,Yellow,3458.172
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,1,AllClear,3463.506
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,2,Yellow,3508.274
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,6,VSCDeployed,3546.54
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,7,VSCEnding,3653.361
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,1,AllClear,3663.708
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,2,Yellow,6154.999
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,1,AllClear,6158.5
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,2,Yellow,6159.958
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,1,AllClear,6166.076
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,2,Yellow,8528.652
+2024,24,Race,24_Race,Abu Dhabi Grand Prix,United Arab Emirates,Yas Island,2024-12-08,1,AllClear,8554.092

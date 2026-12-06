@@ -1,0 +1,67 @@
+{
+  "lap_times": {
+    "description": "One driver lap observation with timing, tyre, and track context.",
+    "required": ["season", "round", "lap_number"],
+    "optional": ["driver_id", "driver_number", "driver_code", "lap_time_seconds", "tyre_compound", "tyre_age_laps", "pit_in_time_seconds", "pit_out_time_seconds", "session_type", "event_name", "circuit_name"]
+  },
+  "race_results": {
+    "description": "A driver result for a race or other explicitly identified session.",
+    "required": ["season", "round", "driver_number"],
+    "optional": ["driver_id", "driver_name", "constructor_id", "constructor_name", "finish_position", "starting_grid_position", "status", "points", "session_type", "event_name", "circuit_name"]
+  },
+  "driver_info": {
+    "description": "Driver identity and display information, ideally keyed by a stable source identifier.",
+    "required": ["driver_id"],
+    "optional": ["driver_number", "driver_code", "driver_name", "country_code", "headshot_url", "season"]
+  },
+  "constructor_info": {
+    "description": "Constructor identity and display information.",
+    "required": ["constructor_id", "constructor_name"],
+    "optional": ["team_color", "country_code", "season"]
+  },
+  "tyre_usage": {
+    "description": "Tyre compound and age observed for a driver on a lap.",
+    "required": ["season", "round", "lap_number", "tyre_compound", "tyre_age_laps"],
+    "optional": ["driver_id", "driver_number", "driver_code", "fresh_tyre", "stint"]
+  },
+  "pit_stops": {
+    "description": "A pit-stop event with a driver, lap, in/out timing, and optional duration.",
+    "required": ["season", "round", "driver_number"],
+    "optional": ["driver_id", "lap_number", "pit_in_time_seconds", "pit_out_time_seconds", "pit_duration_seconds", "session_type"]
+  },
+  "starting_grid": {
+    "description": "A driver's starting position for a specific race.",
+    "required": ["season", "round", "driver_number", "starting_grid_position"],
+    "optional": ["driver_id", "driver_name", "constructor_id", "constructor_name", "session_type"]
+  },
+  "race_events": {
+    "description": "Timestamped race-control or track events without inferred periods.",
+    "required": ["season", "round"],
+    "optional": ["event_timestamp", "category", "message", "flag", "status", "driver_number", "lap_number", "session_type"]
+  },
+  "safety_car_periods": {
+    "description": "Explicit Safety Car or Virtual Safety Car intervals and their boundaries.",
+    "required": ["season", "round", "period_type", "start_time_seconds", "end_time_seconds"],
+    "optional": ["session_type", "source_event_ids"]
+  },
+  "circuits": {
+    "description": "Circuit identity and track metadata; location labels alone are not stable circuit identifiers.",
+    "required": ["circuit_name"],
+    "optional": ["circuit_id", "country", "location", "length_km", "turn_count", "latitude", "longitude"]
+  },
+  "weather": {
+    "description": "Timestamped weather and track measurements for a session.",
+    "required": ["season", "round"],
+    "optional": ["session_type", "elapsed_seconds", "air_temperature_c", "track_temperature_c", "humidity_pct", "pressure_hpa", "rainfall", "wind_direction_deg", "wind_speed_mps"]
+  },
+  "session_status": {
+    "description": "Timestamped state changes for a race session.",
+    "required": ["season", "round", "session_type", "status"],
+    "optional": ["event_timestamp", "elapsed_seconds", "event_name", "circuit_name"]
+  },
+  "track_status": {
+    "description": "Timestamped track-status observations; source code meanings must be documented.",
+    "required": ["season", "round", "session_type", "status"],
+    "optional": ["elapsed_seconds", "message", "event_name", "circuit_name"]
+  }
+}

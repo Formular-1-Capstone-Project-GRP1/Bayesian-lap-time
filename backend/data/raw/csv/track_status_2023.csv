@@ -1,0 +1,264 @@
+year,round,session,session_folder,event,country,location,event_date,Status,Message,Time_s
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,1,AllClear,328.637
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,2,Yellow,1319.04
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,1,AllClear,1323.165
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,2,Yellow,3787.651
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,1,AllClear,3788.151
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,2,Yellow,3855.978
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,1,AllClear,3891.243
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,2,Yellow,7739.83
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,6,VSCDeployed,7758.298
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,7,VSCEnding,7853.875
+2023,1,Race,01_Race,Bahrain Grand Prix,Bahrain,Sakhir,2023-03-05,1,AllClear,7866.437
+2023,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2023-03-19,1,AllClear,0.0
+2023,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2023-03-19,2,Yellow,5372.087
+2023,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2023-03-19,4,SCDeployed,5411.102
+2023,2,Race,02_Race,Saudi Arabian Grand Prix,Saudi Arabia,Jeddah,2023-03-19,1,AllClear,5847.407
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,2,Yellow,0.0
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,1,AllClear,787.538
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,2,Yellow,1847.338
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,1,AllClear,2352.957
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,2,Yellow,3764.534
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,4,SCDeployed,3805.831
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,1,AllClear,4090.984
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,2,Yellow,4390.543
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,4,SCDeployed,4403.246
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,5,Red,4561.056
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,1,AllClear,5501.671
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,6,VSCDeployed,6454.722
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,7,VSCEnding,6577.049
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,1,AllClear,6591.267
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,2,Yellow,9389.985
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,1,AllClear,9398.329
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,4,SCDeployed,9450.688
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,5,Red,9606.264
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,1,AllClear,10208.585
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,2,Yellow,10753.048
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,5,Red,10765.329
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,1,AllClear,12134.751
+2023,3,Race,03_Race,Australian Grand Prix,Australia,Melbourne,2023-04-02,5,Red,12964.835
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,1,AllClear,0.0
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,2,Yellow,300.728
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,1,AllClear,307.931
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,2,Yellow,682.236
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,1,AllClear,725.735
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,2,Yellow,794.953
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,1,AllClear,809.625
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,2,Yellow,3844.913
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,1,AllClear,3862.382
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,2,Yellow,4800.63
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,1,AllClear,4808.13
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,2,Yellow,4822.927
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,4,SCDeployed,4882.441
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,1,AllClear,5322.308
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,2,Yellow,5683.021
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,1,AllClear,5684.208
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,2,Yellow,9084.334
+2023,4,Race,04_Race,Azerbaijan Grand Prix,Azerbaijan,Baku,2023-04-30,1,AllClear,9086.428
+2023,5,Race,05_Race,Miami Grand Prix,United States,Miami,2023-05-07,1,AllClear,0.0
+2023,5,Race,05_Race,Miami Grand Prix,United States,Miami,2023-05-07,2,Yellow,1180.236
+2023,5,Race,05_Race,Miami Grand Prix,United States,Miami,2023-05-07,1,AllClear,1183.236
+2023,5,Race,05_Race,Miami Grand Prix,United States,Miami,2023-05-07,2,Yellow,1185.33
+2023,5,Race,05_Race,Miami Grand Prix,United States,Miami,2023-05-07,1,AllClear,1188.345
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,0.0
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,398.603
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,412.259
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,1191.886
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,1326.399
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,3761.403
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,3763.872
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,4613.044
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,4670.246
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,4809.353
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,4819.681
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,8023.686
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,8030.999
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,8032.358
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,8067.67
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,8074.107
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,8146.465
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,8149.637
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,8154.371
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,8348.462
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,8364.555
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,8409.367
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,8422.585
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,8530.974
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,8568.864
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,8671.143
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,8683.94
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,2,Yellow,9420.864
+2023,6,Race,06_Race,Monaco Grand Prix,Monaco,Monaco,2023-05-28,1,AllClear,9451.864
+2023,7,Race,07_Race,Spanish Grand Prix,Spain,Barcelona,2023-06-04,1,AllClear,0.0
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,1,AllClear,0.0
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,2,Yellow,1220.945
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,1,AllClear,1315.974
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,2,Yellow,1480.94
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,1,AllClear,1489.143
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,2,Yellow,4247.938
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,6,VSCDeployed,4288.125
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,7,VSCEnding,4323.077
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,1,AllClear,4334.311
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,2,Yellow,4658.759
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,1,AllClear,4663.165
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,4,SCDeployed,4664.509
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,1,AllClear,5176.875
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,2,Yellow,6160.014
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,1,AllClear,6163.295
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,2,Yellow,6657.036
+2023,8,Race,08_Race,Canadian Grand Prix,Canada,Montréal,2023-06-18,1,AllClear,6715.597
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,1,AllClear,631.151
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,2,Yellow,3731.953
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,1,AllClear,3737.938
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,4,SCDeployed,3775.281
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,1,AllClear,4005.308
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,2,Yellow,4715.546
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,6,VSCDeployed,4791.372
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,7,VSCEnding,4918.635
+2023,9,Race,09_Race,Austrian Grand Prix,Austria,Spielberg,2023-07-02,1,AllClear,4930.62
+2023,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2023-07-09,1,AllClear,662.039
+2023,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2023-07-09,2,Yellow,6706.307
+2023,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2023-07-09,6,VSCDeployed,6712.838
+2023,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2023-07-09,4,SCDeployed,6796.633
+2023,10,Race,10_Race,British Grand Prix,Great Britain,Silverstone,2023-07-09,1,AllClear,7550.823
+2023,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2023-07-23,1,AllClear,0.0
+2023,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2023-07-23,2,Yellow,3739.824
+2023,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2023-07-23,1,AllClear,3748.793
+2023,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2023-07-23,2,Yellow,9457.432
+2023,11,Race,11_Race,Hungarian Grand Prix,Hungary,Budapest,2023-07-23,1,AllClear,9464.791
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,2,Yellow,0.0
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,1,AllClear,356.684
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,2,Yellow,1716.184
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,1,AllClear,1790.105
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,2,Yellow,3073.731
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,1,AllClear,3095.715
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,2,Yellow,3929.425
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,1,AllClear,4025.236
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,2,Yellow,4038.799
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,1,AllClear,4045.111
+2023,12,Race,12_Race,Belgian Grand Prix,Belgium,Spa-Francorchamps,2023-07-30,2,Yellow,8723.966
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,1,AllClear,0.0
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,2,Yellow,1200.958
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,1,AllClear,1203.458
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,2,Yellow,1221.176
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,1,AllClear,1232.692
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,2,Yellow,5064.561
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,4,SCDeployed,5104.107
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,1,AllClear,5718.487
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,2,Yellow,8902.821
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,1,AllClear,8910.133
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,2,Yellow,8950.289
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,6,VSCDeployed,8968.507
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,5,Red,9015.725
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,1,AllClear,11378.621
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,4,SCDeployed,11593.226
+2023,13,Race,13_Race,Dutch Grand Prix,Netherlands,Zandvoort,2023-08-27,1,AllClear,11863.893
+2023,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2023-09-03,1,AllClear,112.215
+2023,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2023-09-03,2,Yellow,3758.176
+2023,14,Race,14_Race,Italian Grand Prix,Italy,Monza,2023-09-03,1,AllClear,4320.217
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,1,AllClear,0.0
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,2,Yellow,3860.881
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,1,AllClear,3866.069
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,2,Yellow,3877.49
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,1,AllClear,3895.006
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,2,Yellow,5643.392
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,1,AllClear,5663.252
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,4,SCDeployed,5740.282
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,1,AllClear,6109.293
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,2,Yellow,8170.019
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,6,VSCDeployed,8225.534
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,7,VSCEnding,8429.032
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,1,AllClear,8443.673
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,2,Yellow,8626.874
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,1,AllClear,8642.795
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,2,Yellow,9221.851
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,1,AllClear,9224.273
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,2,Yellow,9785.72
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,1,AllClear,9806.282
+2023,15,Race,15_Race,Singapore Grand Prix,Singapore,Marina Bay,2023-09-17,2,Yellow,10117.888
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,1,AllClear,47.74
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,2,Yellow,3810.609
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,1,AllClear,3816.406
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,4,SCDeployed,3856.546
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,1,AllClear,4375.099
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,2,Yellow,5174.398
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,1,AllClear,5193.71
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,6,VSCDeployed,5312.895
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,7,VSCEnding,5374.785
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,1,AllClear,5389.738
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,2,Yellow,9427.447
+2023,16,Race,16_Race,Japanese Grand Prix,Japan,Suzuka,2023-09-24,1,AllClear,9452.635
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,1,AllClear,693.566
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,2,Yellow,3768.255
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,4,SCDeployed,3822.88
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,1,AllClear,4283.546
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,2,Yellow,6875.955
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,1,AllClear,6878.877
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,2,Yellow,7589.759
+2023,17,Race,17_Race,Qatar Grand Prix,Qatar,Lusail,2023-10-08,1,AllClear,7592.791
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,1,AllClear,0.0
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,2,Yellow,1749.831
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,1,AllClear,1752.018
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,2,Yellow,1762.393
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,1,AllClear,1765.128
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,2,Yellow,9527.911
+2023,18,Race,18_Race,United States Grand Prix,United States,Austin,2023-10-22,1,AllClear,9529.551
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,2,Yellow,0.0
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,1,AllClear,473.47
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,2,Yellow,1265.41
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,1,AllClear,2124.238
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,2,Yellow,3756.381
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,1,AllClear,3767.162
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,6,VSCDeployed,4084.985
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,7,VSCEnding,4161.515
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,1,AllClear,4174.046
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,2,Yellow,4382.902
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,1,AllClear,4383.933
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,2,Yellow,6483.943
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,4,SCDeployed,6503.927
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,5,Red,6653.065
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,1,AllClear,7602.923
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,4,SCDeployed,7939.214
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,1,AllClear,8028.634
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,2,Yellow,9233.613
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,1,AllClear,9248.394
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,2,Yellow,10736.009
+2023,19,Race,19_Race,Mexico City Grand Prix,Mexico,Mexico City,2023-10-29,1,AllClear,10747.259
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,1,AllClear,0.0
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,2,Yellow,3600.637
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,1,AllClear,3613.856
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,2,Yellow,3614.2
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,1,AllClear,3646.199
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,2,Yellow,3660.34
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,1,AllClear,3675.23
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,2,Yellow,3752.198
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,4,SCDeployed,3770.182
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,5,Red,3935.568
+2023,20,Race,20_Race,São Paulo Grand Prix,Brazil,São Paulo,2023-11-05,1,AllClear,5211.553
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,0.0
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,2,Yellow,855.761
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,860.652
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,2,Yellow,869.183
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,878.12
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,6,VSCDeployed,946.666
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,7,VSCEnding,1063.867
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,1075.538
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,2,Yellow,1155.771
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,4,SCDeployed,1164.896
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,1675.262
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,2,Yellow,2455.53
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,2456.67
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,2,Yellow,3052.519
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,3054.691
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,4,SCDeployed,3682.07
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,4034.721
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,2,Yellow,5192.481
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,5194.184
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,2,Yellow,5832.986
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,5840.361
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,2,Yellow,5979.077
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,1,AllClear,5988.061
+2023,21,Race,21_Race,Las Vegas Grand Prix,United States,Las Vegas,2023-11-18,2,Yellow,6280.681
+2023,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2023-11-26,1,AllClear,797.86
+2023,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2023-11-26,2,Yellow,1354.031
+2023,22,Race,22_Race,Abu Dhabi Grand Prix,Abu Dhabi,Yas Island,2023-11-26,1,AllClear,1356.594
