@@ -1,0 +1,9 @@
+# Render Blueprint: one free web service built from the Dockerfile in this repo.
+services:
+  - type: web
+    name: f1-race-intelligence
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
