@@ -125,6 +125,13 @@ def test_saved_model_artifacts_load_and_match_the_model_cards() -> None:
     assert all(model["available"] for model in catalog.json()["data"])
     assert all("input_schema" in model for model in catalog.json()["data"])
     assert all(model["input_features"] for model in catalog.json()["data"])
+    models = {model["model_id"]: model for model in catalog.json()["data"]}
+    assert "Mercedes" in models["lap_time"]["input_schema"]["Team"]["enum"]
+    assert "Monaco" in models["lap_time"]["input_schema"]["circuit"]["enum"]
+    assert set(models["tyre_degradation"]["input_schema"]["Compound"]["enum"]) == {
+        "HARD", "MEDIUM", "SOFT",
+    }
+    assert len(models["pit_lane_elapsed"]["input_schema"]["TrackStatus"]["enum"]) > 1
     assert artifact_dir.is_dir()
     assert len(list(artifact_dir.glob("*.joblib"))) == 6
 
@@ -141,6 +148,21 @@ def test_analytics_summary_uses_registered_integrated_data() -> None:
     assert body["lap_row_count"] > 0
     assert body["median_lap_time_seconds"] is not None
     assert isinstance(body["compounds"], list)
+
+
+def test_races_report_recorded_lap_counts() -> None:
+    project_root = Path(__file__).resolve().parents[2]
+    client = TestClient(create_app(project_root / "backend" / "data"))
+
+    response = client.get("/api/races", params={"season": 2021})
+    assert response.status_code == 200
+    races = {race["circuit_name"]: race for race in response.json()["data"]}
+    assert races["Sakhir"]["lap_count"] == 56
+    assert races["Monte Carlo"]["lap_count"] == 78
+    assert all(
+        isinstance(race["lap_count"], int) and race["lap_count"] > 0
+        for race in response.json()["data"]
+    )
 
 
 def test_strategy_compare_is_explicitly_assumption_based() -> None:
@@ -230,3 +252,31 @@ def test_all_saved_model_prediction_contracts() -> None:
         },
     )
     assert invalid_compound.status_code == 422
+
+
+def test_model_category_options_match_prediction_validation() -> None:
+    project_root = Path(__file__).resolve().parents[2]
+    client = TestClient(create_app(project_root / "backend" / "data"))
+    catalog = client.get("/api/models").json()
+    models = {model["model_id"]: model for model in catalog["data"]}
+    track_statuses = models["pit_lane_elapsed"]["input_schema"]["TrackStatus"]["enum"]
+    assert set(track_statuses).issubset({1, 2, 4, 5, 6, 7, 8})
+
+    features = {
+        "LapNumber": 20,
+        "TyreLife": 15,
+        "Position": 5,
+        "Compound": "MEDIUM",
+        "Team": "Mercedes",
+    }
+    valid = client.post(
+        "/api/models/pit_lane_elapsed/predict",
+        json={"features": {**features, "TrackStatus": track_statuses[-1]}},
+    )
+    assert valid.status_code == 200
+
+    invalid = client.post(
+        "/api/models/pit_lane_elapsed/predict",
+        json={"features": {**features, "TrackStatus": max(track_statuses) + 1}},
+    )
+    assert invalid.status_code == 422

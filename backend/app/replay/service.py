@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
 
@@ -626,6 +627,28 @@ class ReplayService:
             if not finished_times.empty:
                 finished_elapsed = float(finished_times.min())
 
+        # Track-status rows have a session time but no lap. The leader's lap-end
+        # session times let each race-phase status be placed on the lap it happened.
+        leader_lap_ends: list[float] = []
+        laps = self.race_frame("laps", season, round_number)
+        lap_col = _column(laps, "lap_number", "LapNumber")
+        lap_elapsed_col = _column(laps, "elapsed_seconds", "Time_s")
+        if lap_col is not None and lap_elapsed_col is not None:
+            lap_times = pd.DataFrame({
+                "lap": pd.to_numeric(laps[lap_col], errors="coerce"),
+                "end": pd.to_numeric(laps[lap_elapsed_col], errors="coerce"),
+            }).dropna()
+            if not lap_times.empty:
+                leader_lap_ends = (
+                    lap_times.groupby("lap")["end"].min().sort_index().cummax().tolist()
+                )
+
+        def lap_at(elapsed: float) -> int | None:
+            if not leader_lap_ends:
+                return None
+            completed = int(np.searchsorted(leader_lap_ends, elapsed, side="left"))
+            return min(completed + 1, len(leader_lap_ends))
+
         for dataset_type in ("race_control", "track_status"):
             frame = self.race_frame(dataset_type, season, round_number)
             for record in _records(frame):
@@ -654,6 +677,15 @@ class ReplayService:
                         record["event_phase"] = "race"
                     else:
                         record["event_phase"] = "unknown"
+                    if (
+                        record["event_phase"] == "race"
+                        and record.get("lap_number") is None
+                        and not pd.isna(elapsed)
+                    ):
+                        derived_lap = lap_at(float(elapsed))
+                        if derived_lap is not None:
+                            record["lap_number"] = derived_lap
+                            record["lap_number_source"] = "derived_from_leader_lap_times"
                 records.append(record)
         records.sort(
             key=lambda item: (

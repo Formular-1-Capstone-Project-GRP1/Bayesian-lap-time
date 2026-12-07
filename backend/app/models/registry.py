@@ -394,17 +394,32 @@ class ModelRegistry:
     def available_count(self) -> int:
         return len(self._predictors)
 
+    def _input_schema(
+        self, model_id: str, card: ModelCard
+    ) -> dict[str, dict[str, object]]:
+        schema = (
+            {name: dict(fields) for name, fields in card.input_schema.items()}
+            if card.input_schema
+            else input_schema_for(model_id, card.input_features)
+        )
+        predictor = self._predictors.get(model_id)
+        for name, categories in getattr(predictor, "input_categories", {}).items():
+            if name in schema:
+                allowed_values = schema[name].get("enum")
+                schema[name]["enum"] = (
+                    [value for value in categories if value in allowed_values]
+                    if allowed_values is not None
+                    else list(categories)
+                )
+        return schema
+
     def list_models(self) -> list[dict[str, object]]:
         models = []
         for model_id, card in self._cards.items():
             model = asdict(card)
             model["input_features"] = list(card.input_features)
             model["blockers"] = list(card.blockers)
-            model["input_schema"] = (
-                card.input_schema
-                if card.input_schema
-                else input_schema_for(model_id, card.input_features)
-            )
+            model["input_schema"] = self._input_schema(model_id, card)
             model["available"] = model_id in self._predictors
             if model["available"]:
                 model["integration_status"] = "loaded"
@@ -431,8 +446,9 @@ class ModelRegistry:
         selected_features = {
             name: features[name] for name in predictor.feature_names
         }
+        schema_by_feature = self._input_schema(model_id, card)
         for name, value in selected_features.items():
-            schema = input_schema_for(model_id, card.input_features).get(name, {})
+            schema = schema_by_feature.get(name, {})
             kind = schema.get("type")
             if kind == "integer":
                 if isinstance(value, bool) or not isinstance(value, (int, float)):
@@ -502,6 +518,9 @@ class SklearnArtifactPredictor:
             )
         self._pipeline = pipeline
         self.feature_names = tuple(card.input_features)
+        self.input_categories = _pipeline_input_categories(
+            pipeline, self.feature_names
+        )
 
     def predict(self, features: Mapping[str, FeatureValue]) -> Mapping[str, PredictionValue]:
         frame = pd.DataFrame([{name: features[name] for name in self.feature_names}])
@@ -530,6 +549,11 @@ class LapTimeArtifactPredictor:
         self._model_feature_names = tuple(payload.get("feature_names", ()))
         categorical_names = tuple(payload.get("categorical_names", ("Driver", "Team", "circuit", "Compound")))
         self._categorical_names = categorical_names
+        self.input_categories = {
+            name: tuple(_category_value(value) for value in values)
+            for name, values in categories.items()
+            if name in categorical_names
+        }
 
     def predict(self, features: Mapping[str, FeatureValue]) -> Mapping[str, PredictionValue]:
         frame = pd.DataFrame([{name: features[name] for name in self._model_feature_names}])
@@ -565,6 +589,41 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _category_value(value: object) -> FeatureValue:
+    if hasattr(value, "item"):
+        value = value.item()
+    if isinstance(value, (str, int, float, bool)) or value is None:
+        return value
+    return str(value)
+
+
+def _pipeline_input_categories(
+    pipeline: object, feature_names: tuple[str, ...]
+) -> dict[str, tuple[FeatureValue, ...]]:
+    named_steps = getattr(pipeline, "named_steps", {})
+    preprocessor = named_steps.get("preprocessor")
+    categories: dict[str, tuple[FeatureValue, ...]] = {}
+    for _, transformer, columns in getattr(preprocessor, "transformers_", ()):
+        if transformer == "drop":
+            continue
+        steps = getattr(transformer, "named_steps", {})
+        encoders = [
+            step for step in steps.values() if hasattr(step, "categories_")
+        ]
+        if not encoders and hasattr(transformer, "categories_"):
+            encoders = [transformer]
+        if not encoders:
+            continue
+        for feature, values in zip(columns, encoders[-1].categories_):
+            if feature in feature_names:
+                categories[feature] = tuple(
+                    _category_value(value)
+                    for value in values
+                    if _category_value(value) is not None
+                )
+    return categories
 
 
 def load_registered_predictors(
