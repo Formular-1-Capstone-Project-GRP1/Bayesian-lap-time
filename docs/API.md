@@ -64,6 +64,10 @@ Prediction request:
 
 Required features vary by model. Submit all fields listed by
 `/api/models/{model_id}` card `input_features`.
+The model-card `input_schema` exposes fitted categorical choices as `enum`
+values. These choices come from each registered artifact's learned categories;
+the frontend further limits driver, team and circuit choices to matching
+recorded season data where applicable.
 
 The six model IDs are:
 
