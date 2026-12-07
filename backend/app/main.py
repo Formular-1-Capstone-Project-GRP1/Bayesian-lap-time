@@ -246,6 +246,21 @@ def create_app(
             for row in _records(filtered[columns].drop_duplicates()):
                 key = (row.get("season"), row.get("round"), row.get("event_name"))
                 records.setdefault(key, row)
+        lap_counts: dict[tuple[int, int], int] = {}
+        laps_frame = load_table("laps")
+        if laps_frame is not None and {"season", "round", "lap_number"} <= set(laps_frame.columns):
+            filtered_laps = _filter_frame(laps_frame, season, None, None)
+            numbers = filtered_laps[["season", "round"]].assign(
+                lap_number=pd.to_numeric(filtered_laps["lap_number"], errors="coerce")
+            ).dropna()
+            for (lap_season, lap_round), value in numbers.groupby(["season", "round"])["lap_number"].max().items():
+                lap_counts[(int(lap_season), int(lap_round))] = int(value)
+        for row in records.values():
+            try:
+                key = (int(row.get("season")), int(row.get("round")))
+            except (TypeError, ValueError):
+                key = None
+            row["lap_count"] = lap_counts.get(key) if key else None
         ordered = sorted(
             records.values(),
             key=lambda row: (

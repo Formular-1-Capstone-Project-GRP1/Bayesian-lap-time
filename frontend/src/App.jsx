@@ -5,9 +5,12 @@ import {
 } from "./replayControls.js";
 import {
   AnalyticsDashboard,
+  EmptyState,
   PredictionCentre,
+  Skeleton,
   StrategyLab,
 } from "./moduleViews.jsx";
+import Simulator from "./simulatorView.jsx";
 import "./styles.css";
 
 const API = "/api/replay";
@@ -30,6 +33,14 @@ const tireColors = {
   "FULL WET": "#4b9bed",
   W: "#4b9bed",
 };
+
+// Printed on tyre bars so compounds can be told apart without relying on colour.
+function compoundLetter(compound) {
+  const value = String(compound || "").toUpperCase();
+  if (value === "FULL WET") return "W";
+  if (value === "UNKNOWN" || value === "NAN" || !value) return "?";
+  return value.charAt(0);
+}
 
 async function getJson(url) {
   const response = await fetch(url, {
@@ -114,9 +125,8 @@ function formatTime(value) {
   if (time === null || time <= 0) return "—";
   const minutes = Math.floor(time / 60);
   const seconds = time - minutes * 60;
-  return minutes
-    ? `${minutes}:${seconds.toFixed(3).padStart(6, "0")}`
-    : `${seconds.toFixed(3)}s`;
+  // Always min:s so it matches the "LAP TIME (min:s)" column heading.
+  return `${minutes}:${seconds.toFixed(3).padStart(6, "0")}`;
 }
 
 function formatGap(value) {
@@ -300,6 +310,72 @@ function buildVisibleEvents(data, lap, maxLap) {
   };
 }
 
+// Each page has its own address (#/analytics, #/replay, ...) so a refresh or a
+// shared link opens the same page.
+const MODULE_PATHS = {
+  analytics: "analytics",
+  replay: "replay",
+  strategy: "strategy",
+  prediction: "predictions",
+  simulator: "simulator",
+};
+
+function moduleFromHash() {
+  const path = window.location.hash.replace(/^#\/?/, "").toLowerCase();
+  const match = Object.entries(MODULE_PATHS).find(([, value]) => value === path);
+  return match ? match[0] : "analytics";
+}
+
+// One lap axis for every replay chart, so lap N sits at the same horizontal position
+// in the lap-time, gap, tyre and pit charts. Each lap owns an equal slot.
+const CHART_WIDTH = 900;
+const AXIS_LEFT = 76;
+const AXIS_RIGHT = 58; // room for driver tags at the end of each line
+
+function lapAxis(maxLap) {
+  const laps = Math.max(1, maxLap);
+  const slot = (CHART_WIDTH - AXIS_LEFT - AXIS_RIGHT) / laps;
+  const tens = [];
+  for (let value = 10; value < laps - 3; value += 10) tens.push(value);
+  return {
+    left: AXIS_LEFT,
+    right: CHART_WIDTH - AXIS_RIGHT,
+    center: (lapNumber) => AXIS_LEFT + (lapNumber - 0.5) * slot,
+    start: (lapNumber) => AXIS_LEFT + (lapNumber - 1) * slot,
+    end: (lapNumber) => AXIS_LEFT + lapNumber * slot,
+    lapAt: (position) => Math.max(1, Math.min(laps, Math.floor((position - AXIS_LEFT) / slot) + 1)),
+    ticks: [...new Set([1, ...tens, laps])],
+  };
+}
+
+function LapTicks({ axis, y }) {
+  return axis.ticks.map((tick) => (
+    <text key={`lap-${tick}`} className="chart-axis" x={axis.center(tick)} y={y} textAnchor="middle">
+      {tick}
+    </text>
+  ));
+}
+
+function formatLapTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const rest = seconds - minutes * 60;
+  return `${minutes}:${rest.toFixed(3).padStart(6, "0")}`;
+}
+
+// Broadcast-style marker for the replay's current lap.
+function LapFlag({ x, top, bottom, lap }) {
+  return (
+    <g className="lap-flag" aria-hidden="true">
+      <line className="lap-flag-glow" x1={x} x2={x} y1={top} y2={bottom} />
+      <line className="lap-flag-line" x1={x} x2={x} y1={top} y2={bottom} />
+      <g transform={`translate(${x}, ${top - 4})`}>
+        <path className="lap-flag-tag" d="M-30,-20 H34 L28,0 H-36 Z" />
+        <text className="lap-flag-text" x="-1" y="-5" textAnchor="middle">LAP {lap}</text>
+      </g>
+    </g>
+  );
+}
+
 function LineChart({
   histories,
   lap,
@@ -310,12 +386,14 @@ function LineChart({
   field,
   label,
   format,
+  unit = "",
   invert = false,
 }) {
   const [hoverLap, setHoverLap] = useState(null);
-  const width = 900;
+  const width = CHART_WIDTH;
   const height = 208;
-  const margin = { top: 10, right: 12, bottom: 23, left: 40 };
+  const axis = lapAxis(maxLap);
+  const margin = { top: 30, right: AXIS_RIGHT, bottom: 26, left: AXIS_LEFT };
   const series = histories.map((driver, index) => {
     const points = driver.laps
       .filter((item) => Number(item.lap_number ?? item.LapNumber) <= lap)
@@ -361,10 +439,8 @@ function LineChart({
     min -= 1;
     max += 1;
   }
-  const plotWidth = width - margin.left - margin.right;
   const plotHeight = height - margin.top - margin.bottom;
-  const x = (lapNumber) =>
-    margin.left + ((lapNumber - 1) / Math.max(1, maxLap - 1)) * plotWidth;
+  const x = axis.center;
   const lapFromPointer = (event) => {
     const svg = event.currentTarget;
     const matrix = svg.getScreenCTM();
@@ -373,13 +449,7 @@ function LineChart({
     point.x = event.clientX;
     point.y = event.clientY;
     const svgPoint = point.matrixTransform(matrix.inverse());
-    return Math.max(
-      1,
-      Math.min(
-        maxLap,
-        Math.round(1 + ((svgPoint.x - margin.left) / plotWidth) * (maxLap - 1)),
-      ),
-    );
+    return axis.lapAt(svgPoint.x);
   };
   const updateHoverLap = (event) => {
     const nextLap = lapFromPointer(event);
@@ -408,13 +478,12 @@ function LineChart({
     return (
       <g key={`grid-${index}`}>
         <line className="chart-gridline" x1={margin.left} x2={width - margin.right} y1={yy} y2={yy} />
-        <text className="chart-axis" x={margin.left - 7} y={yy + 3} textAnchor="end">
+        <text className="chart-axis" x={margin.left - 8} y={yy + 5} textAnchor="end">
           {format(value)}
         </text>
       </g>
     );
   });
-  const markers = [...new Set([1, Math.max(1, Math.round(maxLap / 2)), maxLap])];
   const hoverValues = hoverLap === null
     ? []
     : series
@@ -427,7 +496,34 @@ function LineChart({
         && item.point
         && (!selectedDriver
           || String(item.driver.driver_number) === selectedDriver),
-      );
+      )
+      .sort((a, b) => a.point.value - b.point.value);
+  // Lower is better for every replay line chart: position, lap time and gap.
+  const lastPoints = series.map((item) => {
+    const valid = item.points.filter((point) => point.value !== null);
+    return { ...item, point: valid[valid.length - 1] };
+  }).filter((item) => item.point);
+  const latestLap = Math.max(0, ...lastPoints.map((item) => item.point.lap));
+  const ranked = lastPoints
+    .filter((item) => item.point.lap === latestLap)
+    .sort((a, b) => a.point.value - b.point.value);
+  const tagged = selectedDriver
+    ? ranked.filter((item) => String(item.driver.driver_number) === selectedDriver)
+    : ranked.slice(0, 3);
+  const endTags = tagged
+    .map((item) => ({ ...item, x: x(item.point.lap), y: y(item.point.value) }))
+    .sort((a, b) => a.y - b.y);
+  endTags.forEach((tag, index) => {
+    const previous = endTags[index - 1];
+    tag.labelY = previous ? Math.max(tag.y, previous.labelY + 22) : Math.max(tag.y, margin.top + 10);
+  });
+  const fastest = field === "lap_time_seconds"
+    ? series
+      .flatMap((item) => item.points
+        .filter((point) => point.value !== null)
+        .map((point) => ({ driver: item.driver, point })))
+      .reduce((best, candidate) => (!best || candidate.point.value < best.point.value ? candidate : best), null)
+    : null;
   const tooltipX = hoverLap === null
     ? 0
     : Math.max(100, Math.min(width - 100, x(hoverLap)));
@@ -454,21 +550,8 @@ function LineChart({
         }}
       >
         {grid}
-        {markers.map((marker) => (
-          <text key={`lap-${marker}`} className="chart-axis" x={x(marker)} y={height - 5} textAnchor="middle">
-            {marker}
-          </text>
-        ))}
-        {lap > 0 && (
-          <line
-            x1={x(lap)}
-            x2={x(lap)}
-            y1={margin.top}
-            y2={height - margin.bottom}
-            stroke="#e10600"
-            strokeDasharray="3 4"
-          />
-        )}
+        <LapTicks axis={axis} y={height - 6} />
+        {lap > 0 && <LapFlag x={x(lap)} top={margin.top} bottom={height - margin.bottom} lap={lap} />}
         {hoverLap !== null && (
           <line
             x1={x(hoverLap)}
@@ -506,11 +589,12 @@ function LineChart({
               {contiguousSegments.map((points, index) => (
                 <path
                   key={`segment-${index}`}
-                  className="chart-line"
+                  className={`chart-line${String(item.driver.driver_number) === selectedDriver ? " is-selected" : ""}`}
                   d={points.map((point, pointIndex) =>
                     `${pointIndex ? "L" : "M"}${x(point.lap).toFixed(1)},${y(point.value).toFixed(1)}`,
                   ).join(" ")}
                   stroke={item.color}
+                  style={{ color: item.color }}
                 >
                   <title>{item.driver.driver_code} {label}</title>
                 </path>
@@ -532,6 +616,30 @@ function LineChart({
             </g>
           );
         })}
+        {fastest && (
+          <g className="fastest-lap-marker">
+            <circle cx={x(fastest.point.lap)} cy={y(fastest.point.value)} r="9" className="fastest-lap-halo" />
+            <circle cx={x(fastest.point.lap)} cy={y(fastest.point.value)} r="5" className="fastest-lap-dot" />
+            <g transform={`translate(${width - margin.right - 300}, ${margin.top + 4})`}>
+              <rect width="300" height="24" rx="2" className="fastest-lap-chip" />
+              <rect width="5" height="24" className="fastest-lap-chip-edge" />
+              <text className="fastest-lap-label" x="14" y="17">
+                FASTEST LAP · {fastest.driver.driver_code} · {formatLapTime(fastest.point.value)} (min:s)
+              </text>
+            </g>
+          </g>
+        )}
+        {endTags.map((tag) => (
+          <g key={`tag-${tag.driver.driver_number}`} className="line-end">
+            <circle cx={tag.x} cy={tag.y} r="4.5" fill={tag.color} className="line-end-dot" />
+            <line x1={tag.x + 5} x2={tag.x + 12} y1={tag.y} y2={tag.labelY} stroke={tag.color} strokeWidth="1.5" />
+            <g transform={`translate(${tag.x + 12}, ${tag.labelY - 10})`}>
+              <rect width="44" height="20" rx="2" className="line-end-chip" />
+              <rect width="4" height="20" fill={tag.color} />
+              <text x="25" y="15" textAnchor="middle" className="line-end-text">{tag.driver.driver_code}</text>
+            </g>
+          </g>
+        ))}
       </svg>
       {hoverLap !== null && (
         <div
@@ -539,15 +647,24 @@ function LineChart({
           style={{ left: `${(tooltipX / width) * 100}%`, top: 8 }}
           aria-hidden="true"
         >
-          <strong>Lap {hoverLap}</strong>
-          {hoverValues.slice(0, 6).map((item) => (
-            <span className="chart-tooltip-row" key={String(item.driver.driver_number)}>
-              <i className="legend-swatch" style={{ background: item.color }} />
-              {item.driver.driver_code} · {format(item.point.value)}
+          <strong>LAP {hoverLap}{unit && <span className="tooltip-unit">({unit})</span>}</strong>
+          {hoverValues.slice(0, 8).map((item, rank) => (
+            <span
+              className={`chart-tooltip-row${rank === 0 && field === "lap_time_seconds" ? " is-fastest" : ""}`}
+              key={String(item.driver.driver_number)}
+            >
+              <b className="tooltip-rank">{rank + 1}</b>
+              <i className="tooltip-stripe" style={{ background: item.color }} />
+              <span className="tooltip-code">{item.driver.driver_code}</span>
+              <span className="tooltip-value">
+                {field === "lap_time_seconds"
+                  ? rank > 0 ? `+${(item.point.value - hoverValues[0].point.value).toFixed(3)}` : item.point.value.toFixed(3)
+                  : format(item.point.value)}
+              </span>
             </span>
           ))}
-          {hoverValues.length > 6 && (
-            <span className="chart-tooltip-row">+{hoverValues.length - 6} more</span>
+          {hoverValues.length > 8 && (
+            <span className="chart-tooltip-row chart-tooltip-more">+{hoverValues.length - 8} more</span>
           )}
           {!hoverValues.length && <span className="chart-tooltip-row">No recorded value</span>}
         </div>
@@ -578,12 +695,13 @@ function TyreChart({ histories, lap, maxLap, selectedDriver, onLapChange }) {
   const visible = selectedDriver
     ? histories.filter((item) => String(item.driver_number) === selectedDriver)
     : histories;
-  const rowHeight = 19;
+  const rowHeight = 17;
+  const barHeight = 13;
   const top = 7;
-  const left = 43;
-  const width = 900;
-  const totalHeight = Math.max(78, visible.length * rowHeight + 10);
-  const x = (number) => left + ((number - 1) / Math.max(1, maxLap)) * (width - left - 12);
+  const width = CHART_WIDTH;
+  const axis = lapAxis(maxLap);
+  const left = axis.left;
+  const totalHeight = Math.max(78, visible.length * rowHeight + 14);
   const compounds = [...new Set(visible.flatMap((driver) =>
     driver.laps.map((item) =>
       String(item.tyre_compound ?? item.Compound ?? "UNKNOWN").toUpperCase(),
@@ -595,10 +713,10 @@ function TyreChart({ histories, lap, maxLap, selectedDriver, onLapChange }) {
   return (
     <>
       <svg
-        viewBox={`0 0 ${width} ${totalHeight + 5}`}
+        viewBox={`0 0 ${width} ${totalHeight + 10}`}
         role="img"
         aria-label="Tyre compound by driver and lap"
-        style={{ height: Math.max(126, totalHeight + 8) }}
+        className="chart-fit"
       >
         {visible.map((driver, index) => {
           const groups = [];
@@ -621,58 +739,76 @@ function TyreChart({ histories, lap, maxLap, selectedDriver, onLapChange }) {
             <g key={String(driver.driver_number)}>
               <text
                 className="timeline-driver"
-                x={left - 7}
-                y={y + 8}
+                x={left - 8}
+                y={y + barHeight - 2}
                 textAnchor="end"
                 fill={driverColor(driver, index)}
               >
                 {driver.driver_code}
               </text>
-              {groups.map((group) => (
-                <rect
-                  key={`${group.start}-${group.compound}`}
-                  className="tire-bar"
-                  x={x(group.start)}
-                  y={y}
-                  width={Math.max(2, x(group.end + 1) - x(group.start))}
-                  height="10"
-                  fill={tireColors[group.compound] || "#858a92"}
-                  opacity=".88"
-                  role="button"
-                  tabIndex="0"
-                  aria-label={`${driver.driver_code}, ${group.compound}, laps ${group.start} through ${group.end}; jump replay to lap ${group.start}`}
-                  onClick={() => onLapChange(group.start)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      onLapChange(group.start);
-                    }
-                  }}
-                >
-                  <title>
-                    {driver.driver_code} · {group.compound} · Laps {group.start}–{group.end}
-                  </title>
-                </rect>
-              ))}
+              {groups.map((group) => {
+                const barX = axis.start(group.start);
+                // 2-unit gap between stints so each tyre change reads as a break.
+                const barWidth = Math.max(2, axis.end(group.end) - barX - 2);
+                const stintLaps = group.end - group.start + 1;
+                return (
+                  <g
+                    key={`${group.start}-${group.compound}`}
+                    className="tire-bar"
+                    role="button"
+                    tabIndex="0"
+                    aria-label={`${driver.driver_code}, ${group.compound}, laps ${group.start} through ${group.end}; jump replay to lap ${group.start}`}
+                    onClick={() => onLapChange(group.start)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" || event.key === " ") {
+                        event.preventDefault();
+                        onLapChange(group.start);
+                      }
+                    }}
+                  >
+                    <title>
+                      {driver.driver_code} · {group.compound} · Laps {group.start}–{group.end}
+                    </title>
+                    <rect
+                      x={barX}
+                      y={y}
+                      width={barWidth}
+                      height={barHeight}
+                      fill={tireColors[group.compound] || "#858a92"}
+                      opacity=".9"
+                    />
+                    {barWidth >= 16 && (
+                      <text
+                        className="tire-letter"
+                        x={barX + barWidth / 2}
+                        y={y + barHeight - 3}
+                        textAnchor="middle"
+                      >
+                        {barWidth >= 70 ? `${compoundLetter(group.compound)} · ${stintLaps} LAPS` : compoundLetter(group.compound)}
+                      </text>
+                    )}
+                  </g>
+                );
+              })}
             </g>
           );
         })}
-        <line className="chart-gridline" x1={left} x2={width - 12} y1={totalHeight - 7} y2={totalHeight - 7} />
+        <line className="chart-gridline" x1={left} x2={axis.right} y1={totalHeight - 9} y2={totalHeight - 9} />
         <line
-          x1={x(Math.max(lap, 1))}
-          x2={x(Math.max(lap, 1))}
+          x1={axis.center(Math.max(lap, 1))}
+          x2={axis.center(Math.max(lap, 1))}
           y1="0"
-          y2={totalHeight - 4}
-          stroke="#e10600"
-          strokeDasharray="3 4"
+          y2={totalHeight - 6}
+          className="lap-cursor"
         />
-        <text className="chart-axis" x={left} y={totalHeight} textAnchor="middle">1</text>
-        <text className="chart-axis" x={width - 12} y={totalHeight} textAnchor="middle">{maxLap}</text>
+        <LapTicks axis={axis} y={totalHeight + 6} />
       </svg>
       <div className="legend">
         {compounds.map((compound) => (
           <span className="legend-item" key={compound}>
-            <i className="legend-swatch" style={{ background: tireColors[compound] || "#858a92" }} />
+            <i className="legend-swatch legend-swatch-letter" style={{ background: tireColors[compound] || "#858a92" }}>
+              {compoundLetter(compound)}
+            </i>
             {compound}
           </span>
         ))}
@@ -685,21 +821,22 @@ function PitChart({ histories, pits, lap, maxLap, selectedDriver, onLapChange })
   const visible = selectedDriver
     ? histories.filter((item) => String(item.driver_number) === selectedDriver)
     : histories;
-  const width = 900;
-  const left = 42;
+  const width = CHART_WIDTH;
+  const axis = lapAxis(maxLap);
+  const left = axis.left;
   const top = 6;
-  const rowHeight = 19;
+  const rowHeight = 17;
   const height = Math.max(80, visible.length * rowHeight + 18);
-  const x = (number) => left + ((number - 1) / Math.max(1, maxLap)) * (width - left - 11);
+  const x = axis.center;
   if (!visible.length || !pits.length) {
     return <div className="chart-empty">Pit-in/out lap markers are not available.</div>;
   }
   return (
     <svg
-      viewBox={`0 0 ${width} ${height + 9}`}
+      viewBox={`0 0 ${width} ${height + 14}`}
       role="img"
       aria-label="Pit stop markers by driver and lap"
-      style={{ height: Math.max(126, height + 12) }}
+      className="chart-fit"
     >
       {visible.map((driver, index) => {
         const y = top + index * rowHeight + 4;
@@ -709,7 +846,7 @@ function PitChart({ histories, pits, lap, maxLap, selectedDriver, onLapChange })
         );
         return (
           <g key={String(driver.driver_number)}>
-            <text className="timeline-driver" x={left - 7} y={y + 3} textAnchor="end">
+            <text className="timeline-driver" x={left - 8} y={y + 5} textAnchor="end">
               {driver.driver_code}
             </text>
             {markers.map((pit, markerIndex) => {
@@ -744,32 +881,71 @@ function PitChart({ histories, pits, lap, maxLap, selectedDriver, onLapChange })
           </g>
         );
       })}
-      <line className="chart-gridline" x1={left} x2={width - 11} y1={height - 5} y2={height - 5} />
+      <line className="chart-gridline" x1={left} x2={axis.right} y1={height - 5} y2={height - 5} />
       <line
         x1={x(Math.max(lap, 1))}
         x2={x(Math.max(lap, 1))}
         y1="0"
         y2={height - 5}
-        stroke="#e10600"
-        strokeDasharray="3 4"
+        className="lap-cursor"
       />
-      <text className="chart-axis" x={left} y={height + 5} textAnchor="middle">1</text>
-      <text className="chart-axis" x={width - 11} y={height + 5} textAnchor="middle">{maxLap}</text>
+      <LapTicks axis={axis} y={height + 10} />
     </svg>
   );
+}
+
+// Stadium-shaped schematic loop: two straights joined by two half circles.
+const TRACK = { cx: 330, cy: 160, half: 175, r: 92 };
+const TRACK_LENGTH = 4 * TRACK.half + 2 * Math.PI * TRACK.r;
+
+// Point and outward normal at fraction t (0 = start/finish at top centre, clockwise).
+function trackPoint(t) {
+  const { cx, cy, half, r } = TRACK;
+  let d = (((t % 1) + 1) % 1) * TRACK_LENGTH;
+  if (d <= half) return { x: cx + d, y: cy - r, nx: 0, ny: -1 };
+  d -= half;
+  const arc = Math.PI * r;
+  if (d <= arc) {
+    const a = -Math.PI / 2 + d / r;
+    return { x: cx + half + r * Math.cos(a), y: cy + r * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a) };
+  }
+  d -= arc;
+  if (d <= 2 * half) return { x: cx + half - d, y: cy + r, nx: 0, ny: 1 };
+  d -= 2 * half;
+  if (d <= arc) {
+    const a = Math.PI / 2 + d / r;
+    return { x: cx - half + r * Math.cos(a), y: cy + r * Math.sin(a), nx: Math.cos(a), ny: Math.sin(a) };
+  }
+  d -= arc;
+  return { x: cx - half + d, y: cy - r, nx: 0, ny: -1 };
+}
+
+function stadiumPath(offset = 0) {
+  const { cx, cy, half } = TRACK;
+  const r = TRACK.r + offset;
+  return `M${cx - half},${cy - r} H${cx + half} A${r},${r} 0 0 1 ${cx + half},${cy + r} H${cx - half} A${r},${r} 0 0 1 ${cx - half},${cy - r} Z`;
+}
+
+function cornerPaths(offset) {
+  const { cx, cy, half } = TRACK;
+  const r = TRACK.r + offset;
+  return [
+    `M${cx + half},${cy - r} A${r},${r} 0 0 1 ${cx + half},${cy + r}`,
+    `M${cx - half},${cy + r} A${r},${r} 0 0 1 ${cx - half},${cy - r}`,
+  ];
 }
 
 function RaceOrderDiagram({ rows, histories, lap, maxLap, selectedDriver, onSelectDriver }) {
   const cars = rows
     .map((driver, index) => {
       const number = driverNumber(driver);
-      const position = positionFor(
-        driver, histories, lap, maxLap,
-      );
+      const position = positionFor(driver, histories, lap, maxLap);
+      const previous = lap > 0 ? positionFor(driver, histories, lap - 1, maxLap) : null;
       return {
         number: String(number),
         code: driverCode(driver),
         position,
+        change: previous !== null && position !== null ? previous - position : null,
         color: driverColor(driver, index),
       };
     })
@@ -780,71 +956,138 @@ function RaceOrderDiagram({ rows, histories, lap, maxLap, selectedDriver, onSele
     return (
       <section className="panel race-order-panel">
         <div className="panel-heading">
-          <div><p className="eyebrow">POSITION SCHEMATIC</p><h2>Where are the cars in the race?</h2></div>
+          <div><p className="eyebrow">TRACK POSITION</p><h2>Where are the cars in the race?</h2></div>
         </div>
         <div className="chart-empty">Recorded positions are not available for this lap.</div>
       </section>
     );
   }
 
+  const toggle = (car) => onSelectDriver(selectedDriver === car.number ? "" : car.number);
+  const progress = maxLap ? Math.min(1, lap / maxLap) : 0;
+  const leader = cars[0];
+  const sectorMarks = [1 / 3, 2 / 3].map((t, index) => ({ ...trackPoint(t), label: `S${index + 2}` }));
+  const finish = trackPoint(0);
+
   return (
     <section className="panel race-order-panel">
       <div className="panel-heading race-order-heading">
         <div>
-          <p className="eyebrow">POSITION SCHEMATIC · LAP {lap} OF {maxLap}</p>
+          <p className="eyebrow">TRACK POSITION · LAP {lap} OF {maxLap}</p>
           <h2>Where are the cars in the race?</h2>
           <p className="chart-explanation">
-            Each marker uses the recorded position for this lap. This schematic loop is not a map, GPS trace, or representation of distance between cars.
-            Click a driver to highlight their recorded charts.
+            Cars are spaced evenly around a schematic loop in recorded position order for this lap. It is not a map, GPS trace, or measure of distance between cars.
+            Select a driver to highlight their recorded charts.
           </p>
         </div>
         <span className="assumption-badge">POSITION ORDER · NOT GPS</span>
       </div>
-      <div className="race-order-visual">
-        <svg viewBox="0 0 600 250" role="group" aria-label={`Schematic position order for lap ${lap} of ${maxLap}`}>
-          <ellipse className="race-order-track" cx="300" cy="125" rx="232" ry="82" />
-          <ellipse className="race-order-track-line" cx="300" cy="125" rx="232" ry="82" />
-          <text className="race-order-center-label" x="300" y="118" textAnchor="middle">
-            {lap === 0 ? "STARTING GRID" : `LAP ${lap} / ${maxLap}`}
-          </text>
-          <text className="race-order-center-note" x="300" y="138" textAnchor="middle">
-            {cars.length} recorded positions
-          </text>
-          {cars.map((car, index) => {
-            const angle = -Math.PI / 2 + (index / cars.length) * Math.PI * 2;
-            const x = 300 + 232 * Math.cos(angle);
-            const y = 125 + 82 * Math.sin(angle);
-            const isSelected = selectedDriver === car.number;
-            const activate = () => onSelectDriver(isSelected ? "" : car.number);
-            return (
-              <g
-                key={car.number}
-                className={`race-car-marker${isSelected ? " is-selected" : ""}`}
-                transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`}
-                role="button"
-                tabIndex="0"
-                aria-pressed={isSelected}
-                aria-label={`${car.code}, recorded position ${car.position}, lap ${lap}`}
-                onClick={activate}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    activate();
-                  }
-                }}
+      <div className="race-order-body">
+        <ol className="position-tower" aria-label={`Recorded order on lap ${lap}`}>
+          {cars.map((car) => (
+            <li key={car.number}>
+              <button
+                type="button"
+                className={`tower-row${selectedDriver === car.number ? " is-selected" : ""}${car.position === 1 ? " is-leader" : ""}`}
+                aria-pressed={selectedDriver === car.number}
+                onClick={() => toggle(car)}
               >
-                <title>{`${car.code} · position ${car.position} · lap ${lap}; select to highlight this driver`}</title>
-                <rect x="-18" y="-11" width="36" height="22" rx="5" fill={car.color} />
-                <text x="0" y="3.5" textAnchor="middle">{car.code}</text>
-                <circle className="race-car-position-dot" cx="0" cy="-15" r="6" />
-                <text className="race-car-position" x="0" y="-12.5" textAnchor="middle">{car.position}</text>
+                <b className="tower-pos">{car.position}</b>
+                <i className="tower-stripe" style={{ background: car.color }} />
+                <span className="tower-code">{car.code}</span>
+                <span className={`tower-change${car.change > 0 ? " up" : car.change < 0 ? " down" : ""}`}>
+                  {car.change > 0 ? `▲${car.change}` : car.change < 0 ? `▼${-car.change}` : "–"}
+                </span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <div className="race-order-visual">
+          <svg viewBox="0 0 660 320" role="group" aria-label={`Schematic position order for lap ${lap} of ${maxLap}`}>
+            <defs>
+              <pattern id="chequer" width="6" height="6" patternUnits="userSpaceOnUse">
+                <rect width="6" height="6" fill="#f2f2f2" />
+                <rect width="3" height="3" fill="#0b0c0e" />
+                <rect x="3" y="3" width="3" height="3" fill="#0b0c0e" />
+              </pattern>
+              <radialGradient id="infield" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stopColor="#1b1d21" />
+                <stop offset="100%" stopColor="#0f1012" />
+              </radialGradient>
+            </defs>
+            <path className="track-runoff" d={stadiumPath(0)} />
+            <path className="track-asphalt" d={stadiumPath(0)} />
+            <path className="track-infield" d={stadiumPath(-17)} fill="url(#infield)" />
+            {cornerPaths(19).map((d) => <path key={`kw-${d}`} className="track-kerb-base" d={d} />)}
+            {cornerPaths(19).map((d) => <path key={`kr-${d}`} className="track-kerb" d={d} />)}
+            {cornerPaths(-19).map((d) => <path key={`ikw-${d}`} className="track-kerb-base" d={d} />)}
+            {cornerPaths(-19).map((d) => <path key={`ikr-${d}`} className="track-kerb" d={d} />)}
+            <path className="track-edge" d={stadiumPath(16)} />
+            <path className="track-edge" d={stadiumPath(-16)} />
+            <path className="track-racing-line" d={stadiumPath(0)} />
+            <rect x={finish.x - 4} y={finish.y - 16} width="8" height="32" fill="url(#chequer)" />
+            <text className="track-label" x={finish.x} y={finish.y + 32} textAnchor="middle">START / FINISH</text>
+            {sectorMarks.map((mark) => (
+              <g key={mark.label}>
+                <line className="track-sector" x1={mark.x - mark.nx * 16} y1={mark.y - mark.ny * 16} x2={mark.x + mark.nx * 16} y2={mark.y + mark.ny * 16} />
+                <text className="track-sector-label" x={mark.x - mark.nx * 30} y={mark.y - mark.ny * 30 + 4} textAnchor="middle">{mark.label}</text>
               </g>
-            );
-          })}
-        </svg>
+            ))}
+
+            <g className="track-centre">
+              <text className="track-centre-eyebrow" x={TRACK.cx} y={TRACK.cy - 30} textAnchor="middle">
+                {lap === 0 ? "STARTING GRID" : lap >= maxLap ? "CHEQUERED FLAG" : "LAP"}
+              </text>
+              <text className="track-centre-lap" x={TRACK.cx} y={TRACK.cy + 14} textAnchor="middle">
+                {lap}<tspan className="track-centre-total" dx="6">/ {maxLap}</tspan>
+              </text>
+              <rect className="track-progress-bg" x={TRACK.cx - 90} y={TRACK.cy + 28} width="180" height="5" />
+              <rect className="track-progress" x={TRACK.cx - 90} y={TRACK.cy + 28} width={180 * progress} height="5" />
+              <text className="track-centre-note" x={TRACK.cx} y={TRACK.cy + 52} textAnchor="middle">
+                {lap === 0 ? "POLE" : "LEADER"} · {leader.code} · {cars.length} CARS
+              </text>
+            </g>
+
+            {cars.map((car, index) => {
+              const point = trackPoint(index / cars.length);
+              const isSelected = selectedDriver === car.number;
+              const labelX = point.x + point.nx * 34;
+              const labelY = point.y + point.ny * 34;
+              return (
+                <g
+                  key={car.number}
+                  className={`race-car-marker${isSelected ? " is-selected" : ""}${car.position === 1 ? " is-leader" : ""}`}
+                  style={{ transform: `translate(${point.x.toFixed(2)}px, ${point.y.toFixed(2)}px)` }}
+                  role="button"
+                  tabIndex="0"
+                  aria-pressed={isSelected}
+                  aria-label={`${car.code}, recorded position ${car.position}, lap ${lap}`}
+                  onClick={() => toggle(car)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      toggle(car);
+                    }
+                  }}
+                >
+                  <title>{`${car.code} · position ${car.position} · lap ${lap}; select to highlight this driver`}</title>
+                  {car.position === 1 && <circle className="leader-halo" r="17" />}
+                  <circle className="race-car-body" r="11" fill={car.color} />
+                  <text className="race-car-position" y="4.5" textAnchor="middle">{car.position}</text>
+                  <g transform={`translate(${(labelX - point.x).toFixed(2)} ${(labelY - point.y).toFixed(2)})`}>
+                    <rect className="race-car-chip" x="-19" y="-9" width="38" height="18" rx="2" />
+                    <rect x="-19" y="-9" width="3" height="18" fill={car.color} />
+                    <text className="race-car-code" x="2" y="4.5" textAnchor="middle">{car.code}</text>
+                  </g>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
       </div>
       <div className="race-order-legend">
         <span><i className="race-order-dot is-leader" /> {lap === 0 ? "P1 is pole position on the starting grid" : "P1 is the recorded lap leader"}</span>
+        <span><span className="tower-change up">▲</span>/<span className="tower-change down">▼</span> places gained or lost since the previous lap</span>
         <span><i className="race-order-dot" /> Markers are arranged by recorded position only</span>
       </div>
     </section>
@@ -900,7 +1143,17 @@ function EventItems({ events, emptyMessage }) {
 }
 
 export default function App() {
-  const [activeModule, setActiveModule] = useState("replay");
+  const [activeModule, setActiveModuleState] = useState(moduleFromHash);
+  useEffect(() => {
+    const syncFromHash = () => setActiveModuleState(moduleFromHash());
+    window.addEventListener("hashchange", syncFromHash);
+    return () => window.removeEventListener("hashchange", syncFromHash);
+  }, []);
+  const setActiveModule = (id) => {
+    const hash = `#/${MODULE_PATHS[id]}`;
+    if (window.location.hash !== hash) window.location.hash = hash;
+    setActiveModuleState(id);
+  };
   const [seasons, setSeasons] = useState([]);
   const [circuits, setCircuits] = useState([]);
   const [races, setRaces] = useState([]);
@@ -1107,10 +1360,11 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <div className="kerb-stripe" aria-hidden="true" />
       <header className="topbar">
         <a className="brand" href="/" aria-label="F1 Race Intelligence home">
           <span className="brand-mark" aria-hidden="true">F1</span>
-          <span>RACE INTELLIGENCE</span>
+          <span className="brand-text">RACE <b>INTELLIGENCE</b></span>
         </a>
         <div className="topbar-right">
           <span className="live-dot" />
@@ -1121,10 +1375,11 @@ export default function App() {
       </header>
       <nav className="module-nav" aria-label="Primary modules">
         {[
-          ["replay", "01", "Race Replay"],
-          ["prediction", "02", "AI Predictions"],
+          ["analytics", "01", "Analytics"],
+          ["replay", "02", "Race Replay"],
           ["strategy", "03", "Strategy Lab"],
-          ["analytics", "04", "Analytics"],
+          ["prediction", "04", "AI Predictions"],
+          ["simulator", "05", "Simulator"],
         ].map(([id, number, label]) => (
           <button
             key={id}
@@ -1139,7 +1394,9 @@ export default function App() {
       </nav>
 
       <main>
-        {activeModule === "prediction" ? (
+        {activeModule === "simulator" ? (
+          <Simulator />
+        ) : activeModule === "prediction" ? (
           <PredictionCentre />
         ) : activeModule === "strategy" ? (
           <StrategyLab />
@@ -1153,7 +1410,7 @@ export default function App() {
             <h1>Race <span>Replay</span></h1>
             <p className="page-subtitle">Step back into the race. Follow every position, pit stop and lap from the data.</p>
           </div>
-          <div className="heading-mark" aria-hidden="true">01 / 05</div>
+          <div className="heading-mark" aria-hidden="true">02 / 05</div>
         </section>
 
         <section className="race-picker panel">
@@ -1206,7 +1463,22 @@ export default function App() {
           </div>
         </section>
 
-        {raceData && (
+        {loading ? (
+          <>
+            <Skeleton variant="chart" label="Loading the recorded race data…" />
+            <Skeleton variant="cards" label="Loading the leaderboard and events…" />
+          </>
+        ) : !raceData ? (
+          <EmptyState
+            tone={statusKind === "error" ? "error" : "info"}
+            title={statusKind === "error" ? "This race could not be loaded" : "No race loaded yet"}
+            message={statusKind === "error"
+              ? `${status} Choose another race or try again.`
+              : "Choose a season, a circuit and a Grand Prix above, then press Load race to replay it lap by lap."}
+            actionLabel={statusKind === "error" && selectedRace ? "Try again" : undefined}
+            onAction={statusKind === "error" && selectedRace ? () => void loadRace() : undefined}
+          />
+        ) : (
           <section className="replay-view">
             <div className="race-title-row">
               <div>
@@ -1227,8 +1499,8 @@ export default function App() {
             <section className="playback panel" aria-label="Replay controls">
               <div className="playback-top">
                 <div className="lap-indicator">
-                  <span className="eyebrow">RACE PROGRESS</span>
-                  <strong>{controls.lap}<small> / {controls.maxLap} LAPS</small></strong>
+                  <span className="eyebrow">LAP</span>
+                  <strong>{controls.lap}<small> / {controls.maxLap}</small></strong>
                 </div>
                 <div className="control-buttons">
                   <button className="icon-button" type="button" aria-label="Restart replay" title="Restart" onClick={() => dispatch({ type: "restart" })}>↺</button>
@@ -1247,7 +1519,7 @@ export default function App() {
                     <option value="4">4×</option>
                   </select>
                 </label>
-                <div className={`replay-state${controls.playing ? " is-playing" : ""}`}>
+                <div className={`replay-state${controls.playing ? " is-playing" : ""}${!controls.playing && controls.lap >= controls.maxLap ? " is-finished" : ""}`}>
                   <span className="state-dot" />
                   <span>{controls.playing ? "PLAYING" : controls.lap >= controls.maxLap ? "FINISHED" : "PAUSED"}</span>
                 </div>
@@ -1258,6 +1530,7 @@ export default function App() {
                 min="0"
                 max={controls.maxLap}
                 value={controls.lap}
+                style={{ "--progress": `${controls.maxLap ? (controls.lap / controls.maxLap) * 100 : 0}%` }}
                 aria-label="Race lap progress"
                 onChange={(event) => dispatch({ type: "set-lap", lap: event.target.value })}
               />
@@ -1286,8 +1559,8 @@ export default function App() {
                   <table className="leaderboard">
                     <thead>
                       <tr>
-                        <th>POS</th><th>DRIVER</th><th>TEAM</th><th>LAP</th><th>LAP TIME</th>
-                        <th>GAP LEADER</th><th>GAP AHEAD</th><th>TYRE</th><th>AGE</th><th>STOPS</th><th>STATUS</th>
+                        <th>POS</th><th>DRIVER</th><th>TEAM</th><th>LAP</th><th>LAP TIME (min:s)</th>
+                        <th>GAP LEADER (s)</th><th>GAP AHEAD (s)</th><th>TYRE</th><th>AGE</th><th>STOPS</th><th>STATUS</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -1445,18 +1718,18 @@ export default function App() {
                 <ChartCard
                   eyebrow="PACE"
                   title="How did recorded lap times change?"
-                  unit="SECONDS"
+                  unit="LAP TIME (s)"
                   description="A lower time means a quicker lap in this race. Only recorded lap times are shown."
                 >
-                  <LineChart histories={histories} lap={controls.lap} maxLap={controls.maxLap} selectedDriver={selectedDriver} onSelectDriver={setSelectedDriver} onLapChange={(nextLap) => dispatch({ type: "set-lap", lap: nextLap })} field="lap_time_seconds" label="Lap time" format={(value) => value.toFixed(1)} />
+                  <LineChart histories={histories} lap={controls.lap} maxLap={controls.maxLap} selectedDriver={selectedDriver} onSelectDriver={setSelectedDriver} onLapChange={(nextLap) => dispatch({ type: "set-lap", lap: nextLap })} field="lap_time_seconds" unit="s" label="Lap time" format={(value) => value.toFixed(1)} />
                 </ChartCard>
                 <ChartCard
                   eyebrow="RACE PACE"
                   title="How far behind the leader were they?"
-                  unit="SECONDS"
+                  unit="GAP (s)"
                   description="Gap values use recorded elapsed times; missing timing rows are left unavailable."
                 >
-                  <LineChart histories={histories} lap={controls.lap} maxLap={controls.maxLap} selectedDriver={selectedDriver} onSelectDriver={setSelectedDriver} onLapChange={(nextLap) => dispatch({ type: "set-lap", lap: nextLap })} field="gap" label="Gap to leader" format={(value) => value.toFixed(1)} />
+                  <LineChart histories={histories} lap={controls.lap} maxLap={controls.maxLap} selectedDriver={selectedDriver} onSelectDriver={setSelectedDriver} onLapChange={(nextLap) => dispatch({ type: "set-lap", lap: nextLap })} field="gap" unit="s" label="Gap to leader" format={(value) => value.toFixed(1)} />
                 </ChartCard>
                 <ChartCard
                   eyebrow="STRATEGY"
@@ -1464,8 +1737,6 @@ export default function App() {
                   unit="COMPOUND BY LAP"
                   description="Recorded compounds by lap. Click a segment to jump playback to that lap; unknown compounds remain labeled."
                   wide
-                  short
-                  height={Math.max(126, (selectedDriver ? 1 : histories.length) * 19 + 40)}
                 >
                   <TyreChart histories={histories} lap={controls.lap} maxLap={controls.maxLap} selectedDriver={selectedDriver} onLapChange={(nextLap) => dispatch({ type: "set-lap", lap: nextLap })} />
                 </ChartCard>
@@ -1474,8 +1745,7 @@ export default function App() {
                   title="When were pit markers recorded?"
                   unit="LAP"
                   description="Markers come from recorded pit-in/out events. They do not measure stationary service duration."
-                  short
-                  height={Math.max(126, (selectedDriver ? 1 : histories.length) * 19 + 40)}
+                  wide
                 >
                   <PitChart histories={histories} pits={raceData.pits} lap={controls.lap} maxLap={controls.maxLap} selectedDriver={selectedDriver} onLapChange={(nextLap) => dispatch({ type: "set-lap", lap: nextLap })} />
                 </ChartCard>
@@ -1492,6 +1762,7 @@ export default function App() {
           </>
         )}
       </main>
+      <div className="chequer-strip" aria-hidden="true" />
       <footer className="site-footer">
         <span>F1 RACE INTELLIGENCE</span>
         <span>HISTORICAL DATA · NOT A SIMULATION</span>

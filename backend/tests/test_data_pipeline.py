@@ -822,3 +822,36 @@ def test_replay_preserves_missing_tyre_age_as_unavailable() -> None:
 
     assert lap["tyre_compound"] == "INTERMEDIATE"
     assert lap["tyre_age_laps"] is None
+
+
+def test_replay_places_race_track_status_events_on_their_lap() -> None:
+    project_root = Path(__file__).resolve().parents[2]
+    client = TestClient(create_app(project_root / "backend" / "data"))
+
+    response = client.get("/api/replay/races/2021/1/events")
+    assert response.status_code == 200
+    events = response.json()["data"]
+    track_status = [item for item in events if item["source_dataset"] == "track_status"]
+
+    # Race-phase statuses get a lap derived from the leader's lap-end times.
+    by_message = {item["message"]: item for item in track_status if item["event_phase"] == "race"}
+    assert by_message["SCDeployed"]["lap_number"] == 1
+    assert by_message["VSCDeployed"]["lap_number"] == 4
+    assert by_message["VSCEnding"]["lap_number"] == 5
+    assert by_message["SCDeployed"]["lap_number_source"] == "derived_from_leader_lap_times"
+
+    # The derived laps agree with the laps race control recorded for the same events.
+    race_control_laps = {
+        item["message"]: item["lap_number"]
+        for item in events
+        if item["source_dataset"] == "race_control"
+    }
+    assert race_control_laps["SAFETY CAR DEPLOYED"] == 1
+    assert race_control_laps["VIRTUAL SAFETY CAR DEPLOYED"] == 4
+
+    # Statuses before the race start keep no lap.
+    assert all(
+        item.get("lap_number") is None
+        for item in track_status
+        if item["event_phase"] == "pre_race"
+    )
