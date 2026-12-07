@@ -12,3 +12,6 @@ coverage/
 *.db
 *.sqlite
 *.sqlite3
+
+# Needed at runtime by the API (dataset registry), so it is deployed with the code.
+!backend/data/dataset_registry.sqlite3
