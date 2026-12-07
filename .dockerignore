@@ -1,0 +1,13 @@
+.git
+**/.venv
+**/venv
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+frontend/dist
+combined
+notebooks
+docs
+scripts
+*.ipynb
+.env
