@@ -9,11 +9,19 @@ analytics.
 The application is not a physics-based race simulator. Historical values are
 preserved where recorded; missing values are not invented.
 
+**Live app: https://bayesian-lap-time.onrender.com**
+
+The live app runs on Render's free plan. It sleeps after 15 minutes without
+visitors, so the first visit after a quiet period takes about a minute to load.
+The first race replay after start-up takes up to about 40 seconds while the race
+data is read; later races load in about a second.
+
 ## System status
 
-- Historical replay is implemented and served at `http://127.0.0.1:8000/`.
-- The four application modules are Replay, AI Prediction Centre, Race Strategy
-  Lab and Analytics Dashboard.
+- Deployed at https://bayesian-lap-time.onrender.com (see [Deployment](#deployment)).
+  Locally the app is served at `http://127.0.0.1:8000/`.
+- The five application modules, in navigation order, are Analytics Dashboard,
+  Race Replay, Race Strategy Lab, AI Prediction Centre and Car Simulator.
 - Six model artifacts are loaded through the model registry.
 - Backend tests pass.
 - Frontend control tests pass.
@@ -96,6 +104,8 @@ to `http://127.0.0.1:8000`.
 backend/
   app/
     core/paths.py                 Project and data paths
+    core/hashing.py               Line-ending-insensitive dataset hashes
+    core/frame_cache.py           Shared in-memory copy of each data file
     data_ingestion/               Discovery, audit and canonicalization
     db/registry.py                Versioned SQLite dataset registry
     models/registry.py            Model cards and artifact loader
@@ -122,6 +132,7 @@ backend/
 frontend/
   src/App.jsx                     Replay and top-level module navigation
   src/moduleViews.jsx             Prediction, strategy and analytics modules
+  src/simulatorView.jsx           Car Simulator (F1 car anatomy diagram)
   src/replayControls.js           Replay state reducer
   src/replayControls.test.js      Replay reducer tests
   src/styles.css
@@ -130,6 +141,8 @@ notebooks/                        Cleaning, EDA and model experiments
 scripts/
   train_model_artifacts.py        Reproducible model artifact training
   clean_session_status.py         Optional PySpark session cleaner
+Dockerfile                        Builds the frontend and serves it with the API
+render.yaml                       Render free web service definition
 docs/
   ARCHITECTURE.md
   API.md
@@ -151,9 +164,9 @@ lap, result, pit-marker, race-control and track-status records.
 - Missing lap observations remain unavailable.
 - Pit-in/out rows are markers, not pit-stop durations.
 - Race-control events are not synthesized.
-- The interactive oval is a position-order schematic only. Driver markers use
-  recorded lap positions; they do not represent circuit geometry, GPS locations
-  or physical gaps between cars.
+- The track-position graphic is a schematic loop with a timing tower. Cars are
+  spaced evenly in recorded position order; they do not represent circuit
+  geometry, GPS locations or physical gaps between cars.
 - Race charts use question-style titles, plain-language explanations and
   hover/focus details. The lap slider and driver highlight filter update the
   replay views together.
@@ -206,6 +219,39 @@ Season and circuit filters call `GET /api/analytics/summary`.
 Chart bars are explicitly explained as relative comparisons, while recorded
 medians and sample counts remain visible. Hover/focus details expose the
 underlying values for each displayed row or season.
+
+### 5. Car Simulator
+
+An interactive anatomy diagram of a generic 2022–2025 ground-effect car (not
+any team's design), in side and top views. 24 numbered parts across
+aerodynamics, chassis and safety, power unit, tyres/brakes/suspension and
+cooling open a description with key regulation figures. Switches show an X-ray
+of the power unit, airflow and the DRS flap opening. It is an educational
+diagram; nothing is physically simulated.
+
+## Deployment
+
+The app is deployed as one Docker web service on Render:
+https://bayesian-lap-time.onrender.com
+
+- `Dockerfile` builds the React frontend, installs the backend and runs
+  `uvicorn` on the port Render provides (`$PORT`).
+- `render.yaml` describes the free web service, with a `/health` check.
+- Render redeploys automatically on every merge into `main`.
+- `backend/data/dataset_registry.sqlite3` is committed because the API needs it
+  at runtime.
+
+Free-plan limits: 512 MB of memory and 0.1 CPU. The app uses about 410–420 MB
+after browsing every page, and sleeps after 15 minutes of inactivity.
+
+To run the same container locally:
+
+```powershell
+docker build -t f1-race-intelligence .
+docker run -p 8000:7860 f1-race-intelligence
+```
+
+Then open `http://127.0.0.1:8000/`.
 
 ## Dataset coverage
 
