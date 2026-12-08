@@ -1,5 +1,4 @@
 import argparse
-import hashlib
 import json
 import os
 from collections import defaultdict
@@ -9,6 +8,7 @@ from typing import Any
 
 import pandas as pd
 
+from backend.app.core.hashing import content_sha256
 from backend.app.core.paths import (
     DATA_ROOT,
     DATASET_REGISTRY_PATH,
@@ -80,11 +80,7 @@ DATASET_GUIDANCE = {
 
 
 def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as file:
-        for chunk in iter(lambda: file.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    return content_sha256(path)
 
 
 def _base_classification(

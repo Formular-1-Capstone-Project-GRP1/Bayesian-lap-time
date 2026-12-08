@@ -278,7 +278,7 @@
       "file_format": "csv",
       "stage": "combined",
       "dataset_type": "session_status",
-      "sha256": "36d26a0c16696e1d0c1a3784efd38e43b25748229c3295fa552386a14fbbfde8",
+      "sha256": "8c9ca6369e79a7648652814e4dc16b94fba092070792f9fdd996c55df417fee1",
       "row_count": 606,
       "column_count": 10,
       "columns": [
@@ -528,7 +528,7 @@
             "files": [
               "processed/session_status/cleaned_session.csv"
             ],
-            "sha256": "36d26a0c16696e1d0c1a3784efd38e43b25748229c3295fa552386a14fbbfde8",
+            "sha256": "8c9ca6369e79a7648652814e4dc16b94fba092070792f9fdd996c55df417fee1",
             "message": "This combined source is byte-for-byte identical to an already discovered dataset; it is registered for provenance but is not copied into integrated data."
           }
         ]
@@ -544,7 +544,7 @@
       "file_format": "csv",
       "stage": "metadata",
       "dataset_type": "ingestion_log",
-      "sha256": "a847fe9ca74cb2ea80fcc9fd1ded546d9d15e0c36b93a95fcec41ad48433a291",
+      "sha256": "1187185a359545dff6f81b79dd133d52c3624189240b124e6a0fd5aa37e67de7",
       "row_count": 114,
       "column_count": 11,
       "columns": [
@@ -2339,7 +2339,7 @@
       "file_format": "csv",
       "stage": "processed",
       "dataset_type": "laps",
-      "sha256": "adecf60a070f384447d07d9bee3a7f5c2cf76d535c7b22c726f413154c820687",
+      "sha256": "07cba1b6d769e44a6ff72192b08b520f54860447c9899cdc84744b928ce975fd",
       "row_count": 125046,
       "column_count": 56,
       "columns": [
@@ -3130,7 +3130,7 @@
       "file_format": "csv",
       "stage": "processed",
       "dataset_type": "race_control",
-      "sha256": "330c9bd7bc2a8aaab694f88b8c1f1bc1c5636f1a9ee8b72b7d1d0b289982d6f8",
+      "sha256": "f8463d611fd3ffc7f5cab06ffade33dc07034876d4da2d64c4155a050614a9f6",
       "row_count": 10191,
       "column_count": 31,
       "columns": [
@@ -3639,7 +3639,7 @@
       "file_format": "csv",
       "stage": "processed",
       "dataset_type": "results",
-      "sha256": "df569dcbd008368c31882b29044090dd75b96886f095116faf30b3ca8a9f7ba7",
+      "sha256": "4a8fd82d2542119e394959e4dea384fa8c2339a9d5a3d0fcd0eadf400cb85a69",
       "row_count": 2278,
       "column_count": 46,
       "columns": [
@@ -4285,7 +4285,7 @@
       "file_format": "csv",
       "stage": "processed",
       "dataset_type": "session_status",
-      "sha256": "3c6d8596d1deea062993e82ea13f2ae3ee48e37b2a882a4bb4a9afbabdc6bc85",
+      "sha256": "4c2c6cc7be9f974ada0ee759928b6dfe99507b903e82016d9b8307d5ab0c9c11",
       "row_count": 606,
       "column_count": 17,
       "columns": [
@@ -4610,7 +4610,7 @@
       "file_format": "csv",
       "stage": "processed",
       "dataset_type": "track_status",
-      "sha256": "eec0332df5d98874e0ba0bac9a82b6ead0082e63ae0a2cfd398796fe9248ab89",
+      "sha256": "efca2630b98aa0cd7fb1d4b66f63f56f779323c2bcbded0c6923b418d4538d42",
       "row_count": 1338,
       "column_count": 19,
       "columns": [
@@ -4951,7 +4951,7 @@
       "file_format": "csv",
       "stage": "processed",
       "dataset_type": "weather",
-      "sha256": "559a1437990c0b6a35f6c2524d6326e0982a23d4246d02f0d592e98b658b90da",
+      "sha256": "eb163e34eef354ddd1a922023225204eea77d83b8888057053efc5c0be7e4be1",
       "row_count": 18432,
       "column_count": 29,
       "columns": [
@@ -5386,7 +5386,7 @@
       "file_format": "csv",
       "stage": "processed",
       "dataset_type": "race_control",
-      "sha256": "f653169118aee69e1f605d353fe998f752bcc8368e683b90e5c0c5cf4c57e2d1",
+      "sha256": "9e44866c420029fa52a68047614fd6a7e5d37921876c1b81a3fcec1c62afaa8a",
       "row_count": 10187,
       "column_count": 17,
       "columns": [
@@ -5737,7 +5737,7 @@
       "file_format": "csv",
       "stage": "processed",
       "dataset_type": "session_status",
-      "sha256": "36d26a0c16696e1d0c1a3784efd38e43b25748229c3295fa552386a14fbbfde8",
+      "sha256": "8c9ca6369e79a7648652814e4dc16b94fba092070792f9fdd996c55df417fee1",
       "row_count": 606,
       "column_count": 10,
       "columns": [
@@ -5992,7 +5992,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "laps",
-      "sha256": "cd4e1b72fdd5eaf12a97c4db482cbe3af56c8ef4e9c0f6d7464086579e028aa2",
+      "sha256": "b5721b8b573ba010b92539075adf378439ffce241dfc85c1785f46005ef0a5ac",
       "row_count": 23756,
       "column_count": 39,
       "columns": [
@@ -6571,7 +6571,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "laps",
-      "sha256": "d66383ad70966adcb0a39d381ddd355b96615d2ecbd70d7b90bdd267ea3dcc9f",
+      "sha256": "f6da8fa1c57d8ea16630f19ab6b23ef5880ac5e27c2b647d118399c340ee1381",
       "row_count": 23577,
       "column_count": 39,
       "columns": [
@@ -7157,7 +7157,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "laps",
-      "sha256": "c726093253968076b49cf4b4548e5c8dc8fed9210e966618a0f34879189f4aff",
+      "sha256": "144b3c985e1cfc35dcabc72fa9c49525ec6d9b00692d7da6130a2a615c6e7db0",
       "row_count": 24420,
       "column_count": 39,
       "columns": [
@@ -7741,7 +7741,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "laps",
-      "sha256": "28730a7fc2cb471d45226d7dae4b8fc1273acefa95dd7389bb5d04f51a4ae325",
+      "sha256": "ff0602acb4949354d83ed7bc61285a7c28c1f813275368049ec2231576ebab90",
       "row_count": 26604,
       "column_count": 39,
       "columns": [
@@ -8337,7 +8337,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "laps",
-      "sha256": "cdffa89d72420b1886cddd0828934786e57dd88ed0ebf815ed5c7d335d88c028",
+      "sha256": "ee579a676afd95919c9145194f3a4c15a59778842881816e612ceb18e5753b37",
       "row_count": 26689,
       "column_count": 39,
       "columns": [
@@ -8929,7 +8929,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "race_control",
-      "sha256": "134b7d5ed429907433507b190845283ca0b99e35c729eb95a2de628a8bc210a8",
+      "sha256": "779134c02ab8188531dc9797dc57ee73029444640cffa91b48408e6b08ee9099",
       "row_count": 2035,
       "column_count": 17,
       "columns": [
@@ -9268,7 +9268,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "race_control",
-      "sha256": "7eb6820f4579f79c281f2bf6f37f8a7d8f46342ffcea1f2a9d39c1b4cfa5c0df",
+      "sha256": "fbf0a12b63ea0fd6060aa0326bb6dfa78fed11832a29476a627135916ff2611c",
       "row_count": 1998,
       "column_count": 17,
       "columns": [
@@ -9600,7 +9600,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "race_control",
-      "sha256": "513e06c9e7516c0c18d5aaf4adf107b1f6fce10e4a1f88ff093e189ac44596c5",
+      "sha256": "f8f6256e99c26149a46462ebc95d0b075fd72179c857ee876dc864c086ffd967",
       "row_count": 1849,
       "column_count": 17,
       "columns": [
@@ -9938,7 +9938,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "race_control",
-      "sha256": "db7dbb075ccc46fc2e78fa6e4c058eda65cb510d09571916e65c53322feb5e75",
+      "sha256": "9728f4508486da6ce71ab568759a39741fb6fa4471bbe791c61a80d35d013c68",
       "row_count": 2131,
       "column_count": 17,
       "columns": [
@@ -10290,7 +10290,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "race_control",
-      "sha256": "ce7ec55a06a867f97950f9e90c26f8db52e84c3a88210c74db323de9cb4a84f5",
+      "sha256": "d7dbb61660d349e8ddaa98b3cfed9f7d40213d864ce7c9c4dcf8d779fbd3a254",
       "row_count": 2178,
       "column_count": 17,
       "columns": [
@@ -10628,7 +10628,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "results",
-      "sha256": "06ee3f99da5c0cc37b9050cceee29c6378bfc4635c0b3158f6217d50350435ee",
+      "sha256": "002bc2b7f758e959ce95f42d83d64e325a4ed51b30cee5114ea7c9ff04d38ec9",
       "row_count": 440,
       "column_count": 30,
       "columns": [
@@ -11096,7 +11096,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "results",
-      "sha256": "ad6bc37ab4c4887f8fe45ce2f37bebfe62f62f70f98f45fd8e59ba63a98dd05e",
+      "sha256": "64a4609fcdcf2b7a0cdb9417c67f7dcd873e2ff3ea24e762ccb1ecf0cf8e055d",
       "row_count": 440,
       "column_count": 30,
       "columns": [
@@ -11565,7 +11565,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "results",
-      "sha256": "1541cb95936a084b72ab5bbefdad6689c7f3bdbcc215899750b380bb21e4ff3a",
+      "sha256": "05946741fa5587397536e9f37e8ac73b3d7e4db5564f0d2e4bd75046c1bc4b1b",
       "row_count": 440,
       "column_count": 30,
       "columns": [
@@ -12034,7 +12034,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "results",
-      "sha256": "69d56d7ea4076fa05c39fee013ce8ab5fc2d2395b8eb7fe2ba53e29232a1c784",
+      "sha256": "442cbb56f16c61becb36efcd12a0d1c3b5f67bf6fce9e8ad4a1b2c82b3b1bae4",
       "row_count": 479,
       "column_count": 30,
       "columns": [
@@ -12499,7 +12499,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "results",
-      "sha256": "01b143afaa9a2465b487c6011503aa24115904a1a193fdb76271a3fccb1f12fe",
+      "sha256": "95283f96cec102c1a7c48955a19c6ee24ed6fe559b271208f477f4a4d25e548a",
       "row_count": 479,
       "column_count": 30,
       "columns": [
@@ -12966,7 +12966,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "session_status",
-      "sha256": "5a46be134fba8fc80f4aa03994ea1801e4ef8c97f0cc88e56279f4cce04fca35",
+      "sha256": "3ad0ed6a1b4708c5ee09a193c9c1506ca0ab6729de5e826d8b7710b153a7e70c",
       "row_count": 122,
       "column_count": 10,
       "columns": [
@@ -13209,7 +13209,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "session_status",
-      "sha256": "71cac40aa9242cbfcd1cc0f82f21132fb8f6c1ddf0d2a410ee1a429eccdae465",
+      "sha256": "88c026ca08960e64e14729eaaf1a019958255ef73b25a865794960002508816f",
       "row_count": 116,
       "column_count": 10,
       "columns": [
@@ -13453,7 +13453,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "session_status",
-      "sha256": "d1801359f7485c9f10fb058544067c7909f42f7f211af045aba8ab3b20632ad2",
+      "sha256": "27efd3be0354285e82d2d65776b7d2895ce130f8f6e7ac1fda5ef382e146b05d",
       "row_count": 122,
       "column_count": 10,
       "columns": [
@@ -13697,7 +13697,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "session_status",
-      "sha256": "54a1f899ad47fa7f0d21b52d33cdb87dff7db001aa1d8d051a746b7eda713ec7",
+      "sha256": "141dcd6708c13278ec3bbbb3e0bef91834a3adee812f81da855923744163aa6e",
       "row_count": 126,
       "column_count": 10,
       "columns": [
@@ -13947,7 +13947,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "session_status",
-      "sha256": "4630dc3ab3f726e3d93f44e873ee0f49a3042e2ad73ce5afa91a3ff843d6d787",
+      "sha256": "c15c4d69ed2239d96dadf0f36c91638cb4e0821d7c08c845d6ac3ae62aac86ef",
       "row_count": 120,
       "column_count": 10,
       "columns": [
@@ -14197,7 +14197,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "track_status",
-      "sha256": "c0f426b2373a35ba8a46fc13044488d0a63e4cb39ac0ab12d8ead2a7192d772b",
+      "sha256": "86702983babedaea0e208b3c59a5813c638668a265f3c6b8c2738aa20cbc32ef",
       "row_count": 246,
       "column_count": 11,
       "columns": [
@@ -14440,7 +14440,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "track_status",
-      "sha256": "06b01d96992a77416acd39b0abdc5df97908608b6155c9c5676d316a66a5783f",
+      "sha256": "e79e1a594e0e4e55c5a6ccb68afcedd81abdfda268f5cadde3df9bae652099de",
       "row_count": 306,
       "column_count": 11,
       "columns": [
@@ -14684,7 +14684,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "track_status",
-      "sha256": "a285cb0fe307a2531b0c1d1d039191e7ff6e9d51699e52c98d9c5ba30f2dac8a",
+      "sha256": "b5aad584b2007e08dc1a786944e9bca5f9f0f6916c86e9129568f5aa484fccdf",
       "row_count": 263,
       "column_count": 11,
       "columns": [
@@ -14928,7 +14928,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "track_status",
-      "sha256": "0879f888f96291ab44c569918e197c28d4927e336023502498477fb6426c54ef",
+      "sha256": "cc7683c4a6096c1308a9a31de38ffbf7b4a73cfa17bad306dd2b389e6eb8041a",
       "row_count": 220,
       "column_count": 11,
       "columns": [
@@ -15184,7 +15184,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "track_status",
-      "sha256": "af379bba26637f5d6ebe7b465dd1bfb5b123294c76d5036a96eac994b696fe93",
+      "sha256": "c502e6b00dadacfc4d6ccbd6ea72854cad2b12c4845ae5473a4b300603e7bbef",
       "row_count": 303,
       "column_count": 11,
       "columns": [
@@ -15434,7 +15434,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "weather",
-      "sha256": "d0c20cd5e79aa4f7750731f6a7b6b8eca1f6826c10453cbda29798f1db2c5b47",
+      "sha256": "55d7d18db787ec5404aa92a5e921922d70661a8b09cefa4e419cc8ed95ca5241",
       "row_count": 3536,
       "column_count": 16,
       "columns": [
@@ -15727,7 +15727,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "weather",
-      "sha256": "6cf75c7f427a0727ea891bb979bcf0e6ab46a2c883b14854b296bdaf4f345401",
+      "sha256": "3b3e5f2ef3d2e791c498606ee67a8a58245eb85e9015dc0ef4064288f9850350",
       "row_count": 3806,
       "column_count": 16,
       "columns": [
@@ -16021,7 +16021,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "weather",
-      "sha256": "ec934d8d3988f066baf64c569b35a44c893405a0e17464355529840408ad4f60",
+      "sha256": "b88f1720886a585e31a89f008be62ecb62bf595591e48d9aadaf74686b36c747",
       "row_count": 3619,
       "column_count": 16,
       "columns": [
@@ -16315,7 +16315,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "weather",
-      "sha256": "7c5ef34f4abcca7443eaefe73660b0719b9e828b6f3d315a04f471ea13ad75fc",
+      "sha256": "e92ca9d537df3da2ca823fb05f30e07526b420e733fbb33494ff160ffe23e2e9",
       "row_count": 3690,
       "column_count": 16,
       "columns": [
@@ -16615,7 +16615,7 @@
       "file_format": "csv",
       "stage": "raw",
       "dataset_type": "weather",
-      "sha256": "77d1fea809684175c04fe000fb4e7fa23393428f74eb51450939904d798b6996",
+      "sha256": "ba4a9ea5f165fbad8caf7ca2bd0b92759d20226f3dcdb8803f51dcf5c167fede",
       "row_count": 3781,
       "column_count": 16,
       "columns": [
@@ -16915,7 +16915,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "laps",
-      "sha256": "682f06cd609f72a1c7c8b1d3a66357bdcf68cd4abe22b62d93a6cabd0559a553",
+      "sha256": "9ace917e1a7620a794aa2841ddbe83a37f4d1a221993a0f3341baae5daaabfdf",
       "row_count": 23756,
       "column_count": 39,
       "columns": [
@@ -17494,7 +17494,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "laps",
-      "sha256": "d3122244e14f4a04d92c90fb3c0677f6ae800b781888cb0ad477011fd11f3d59",
+      "sha256": "98e5b4d0b66b878617de518177ecfab8f6db3a1dcd302d4de16868f5e627f42e",
       "row_count": 23577,
       "column_count": 39,
       "columns": [
@@ -18088,7 +18088,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "laps",
-      "sha256": "e177902f4f7b95fcfaf2c6998a0367259455ae1b001256b25c2a66608f31564b",
+      "sha256": "7f91c3d872ee9ba95e244282e418c2ca4bf287dd72b403cd483ee8ed3590d2da",
       "row_count": 24420,
       "column_count": 39,
       "columns": [
@@ -18680,7 +18680,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "laps",
-      "sha256": "b46d4053bdb73fdb4badb4a697a91279e4c35d05fe89435a661316899b62a1d8",
+      "sha256": "dcd26ad4c772cf475fa952566785f3bf17f297eec7801982eb97e560e9b6792f",
       "row_count": 26604,
       "column_count": 39,
       "columns": [
@@ -19276,7 +19276,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "laps",
-      "sha256": "51ea1afbc9c7e5c78e12c70703cd1bde3d774ec76bcec6934adcc4e67bdfac3c",
+      "sha256": "baf8315bfed338174bca344f71ab66ae3893a71840d5e6aff2942149fa308489",
       "row_count": 26689,
       "column_count": 39,
       "columns": [
@@ -19878,7 +19878,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "race_control",
-      "sha256": "d2188832d52c820046f657439f5ff8a19f9324b9679fb40c0d4391130e928ef2",
+      "sha256": "cbfaec0f1ed660ee140e99d8b1a1af549b542d0c138ead61aa1c4759057920d9",
       "row_count": 2035,
       "column_count": 17,
       "columns": [
@@ -20217,7 +20217,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "race_control",
-      "sha256": "6c6520ed2a24387d762ffc299b988c549ba9d073ed2dffe9f1b33a149398183c",
+      "sha256": "5821b2f2f8c024e5ce0a6bbb3f9abbef4afed2d4fd8dae57d86fd31b583087ff",
       "row_count": 1998,
       "column_count": 17,
       "columns": [
@@ -20887,7 +20887,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "race_control",
-      "sha256": "c6da6c51c552145b38a3f3e0d268f6ab613644cd124a0508bbf3ab7d3e865a65",
+      "sha256": "b089d11ebc40ec2ba486f3ab0b1faa1c0d3510196e0ce3d94582a568c4692dae",
       "row_count": 2131,
       "column_count": 17,
       "columns": [
@@ -26650,7 +26650,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "weather",
-      "sha256": "8f2361bc4ba8e4f01b6cb3424a91f1689f421a38b6812e0abf85a0e763eff2f1",
+      "sha256": "96e8ae34c21f312b2f86e9e6277b76389292fa1752974302f29b4f8f57155288",
       "row_count": 3806,
       "column_count": 16,
       "columns": [
@@ -26944,7 +26944,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "weather",
-      "sha256": "316b8cc2627bc5577c63c569ad3241f3d9ca41f7899f150cc385ec8e1f9eaa85",
+      "sha256": "2708ebe1d44066e98365753e50bbbaa381a0275838c1367f1d8c3e28cb06de24",
       "row_count": 3619,
       "column_count": 16,
       "columns": [
@@ -27238,7 +27238,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "weather",
-      "sha256": "d7967b5f7ebf9bc950b9c18cd1abfe79729dfd83cd051fc074dd41ae72fdf23b",
+      "sha256": "c2e33c332b73bab39e8aba3baf3a6661322d37a27133e1eb6bc9f9927f3efa27",
       "row_count": 3690,
       "column_count": 16,
       "columns": [
@@ -27538,7 +27538,7 @@
       "file_format": "parquet",
       "stage": "raw",
       "dataset_type": "weather",
-      "sha256": "78563d87d8f42ad6cf6c3eadc15d6fe14d72458fc374a1207f04577ce9679e70",
+      "sha256": "639d0cf371651dd62638f6a4febc43389746d05c6660455f85e52be2fd29dcf8",
       "row_count": 3781,
       "column_count": 16,
       "columns": [
