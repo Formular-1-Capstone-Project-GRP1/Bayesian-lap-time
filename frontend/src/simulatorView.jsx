@@ -102,7 +102,7 @@ const PARTS = [
     id: "drs", name: "DRS flap", system: "aero",
     top: null, side: [100, 70],
     summary: "Opens on straights to cut drag and help overtaking.",
-    detail: "The Drag Reduction System opens the upper flap to reduce drag. In races it may be used in DRS zones when a driver is less than 1 second behind the car ahead at the detection point. Use the DRS switch above to see it open.",
+    detail: "Normally the upper flap sits at a steep angle, turning the air upwards for downforce at the cost of drag. Opening DRS pivots the flap flat, parallel to the mainplane, so the air passes through with less drag and the car gains top speed. In races it may be used in DRS zones when a driver is less than 1 second behind the car ahead at the detection point. Switch DRS and Airflow on above to compare.",
     facts: [["Maximum slot gap (mm)", "85"], ["Gap to car ahead (s)", "< 1.0 at detection"]],
   },
   {
@@ -276,6 +276,31 @@ function TopView({ active, xray, airflow }) {
   );
 }
 
+// Rear-wing streamlines, flowing front (right) to back (left).
+// Closed: the steep flap turns the air sharply upwards and leaves a turbulent wake.
+// Open: the flap lies flat, the slot opens and the air passes almost straight through.
+const REAR_WING_FLOW = {
+  closed: {
+    slot: "C180,100 150,96 132,92 C112,80 84,60 30,40",
+    extra: [
+      "M240,128 C180,130 150,128 132,122 C108,128 80,116 40,94",
+      "M240,76 C180,74 150,70 136,66 C112,54 90,44 60,36",
+    ],
+    wake: [
+      "M60,120 c-14,-4 -20,-18 -8,-24 c12,-6 20,8 8,14",
+      "M34,92 c-12,-2 -16,-14 -6,-18 c10,-4 16,6 6,11",
+    ],
+  },
+  open: {
+    slot: "C180,100 150,98 132,98 C110,96 80,94 20,90",
+    extra: [
+      "M240,128 C180,130 150,126 132,120 C110,118 80,114 20,108",
+      "M240,76 C180,76 150,76 132,78 C110,78 80,78 20,76",
+    ],
+    wake: [],
+  },
+};
+
 function SideView({ active, xray, airflow, drs }) {
   const is = (id) => (active === id ? " is-active" : "");
   const wheel = (cx) => (
@@ -289,10 +314,16 @@ function SideView({ active, xray, airflow, drs }) {
     <g>
       <line className="ground" x1="0" y1="262" x2="1000" y2="262" />
       {airflow && (
-        <g className="airflow">
-          <path d="M995,212 C880,190 760,150 640,140 C560,100 470,60 300,90 C200,100 120,60 10,40" />
+        <g className={`airflow${drs ? " drs-open" : ""}`}>
+          {/* Over the roof, then through the rear wing. */}
+          <path d={`M995,212 C880,190 760,150 640,140 C560,100 470,60 300,90 S255,100 240,100 ${REAR_WING_FLOW[drs ? "open" : "closed"].slot}`} />
+          {REAR_WING_FLOW[drs ? "open" : "closed"].extra.map((d) => <path key={d} d={d} />)}
+          {!drs && REAR_WING_FLOW.closed.wake.map((d) => <path key={d} className="wake" d={d} />)}
           <path d="M995,232 C900,214 760,186 600,172 C450,160 300,190 160,200 C100,190 60,170 10,160" />
           <path className="under" d="M995,255 C800,256 500,257 250,256 C180,250 120,235 10,215" />
+          <text className={`airflow-note${drs ? " is-open" : ""}`} x="168" y="50">
+            {drs ? "FLAP FLAT · AIR PASSES STRAIGHT THROUGH · LESS DRAG, HIGHER TOP SPEED" : "FLAP STEEP · AIR TURNED UPWARDS · MORE DOWNFORCE AND DRAG"}
+          </text>
         </g>
       )}
       <g className={`part part-floor${is("floor")}`}>
@@ -376,8 +407,9 @@ function SideView({ active, xray, airflow, drs }) {
         <path className="pillar" d="M120,120 L150,200" />
       </g>
       <g className={`part part-drs${is("drs")}`}>
-        <g className="drs-flap" style={{ transform: drs ? "rotate(-17deg)" : "rotate(0deg)" }}>
-          <path d="M68,104 L130,92 L130,100 L68,112 Z" />
+        {/* Drawn open (parallel to the mainplane); closed tilts its rear edge up about the leading edge. */}
+        <g className="drs-flap" style={{ transform: drs ? "rotate(0deg)" : "rotate(30deg)" }}>
+          <path d="M70,103 L128,93 L128,99 L70,109 Z" />
         </g>
         {drs && <text className="drs-label" x="96" y="56" textAnchor="middle">DRS OPEN</text>}
       </g>
