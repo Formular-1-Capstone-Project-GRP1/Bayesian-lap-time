@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from backend.app.core.frame_cache import load_dataset_shared, release_free_memory
 from backend.app.core.paths import DATA_ROOT, REGISTRY_DB_PATH
 from backend.app.data_ingestion.ingestion import (
     DatasetLoadError,
@@ -118,7 +119,7 @@ def create_app(
         )
         if integrated_path.is_file():
             try:
-                frame = load_dataset(integrated_path)
+                frame = load_dataset_shared(integrated_path)
             except DatasetLoadError as exc:
                 raise HTTPException(
                     status_code=503,
@@ -168,6 +169,15 @@ def create_app(
         description="Read-only API for audited and available Formula 1 datasets.",
         version="0.1.0",
     )
+
+    @app.middleware("http")
+    async def trim_memory_after_api_requests(request, call_next):
+        response = await call_next(request)
+        # Data endpoints build large temporary frames; return that memory to the
+        # OS so the process stays within small hosting plans.
+        if request.url.path.startswith("/api/"):
+            release_free_memory()
+        return response
 
     app.include_router(create_replay_router(data_root, registry_db))
     if model_registry is None:
