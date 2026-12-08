@@ -6,8 +6,9 @@ import numpy as np
 import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
 
+from backend.app.core.frame_cache import load_dataset_shared
 from backend.app.core.hashing import content_sha256
-from backend.app.data_ingestion.ingestion import DatasetLoadError, load_dataset
+from backend.app.data_ingestion.ingestion import DatasetLoadError
 from backend.app.db.registry import list_current_datasets
 
 
@@ -83,7 +84,7 @@ class ReplayService:
             self._frames[dataset_type] = None
             return None
         try:
-            frame = load_dataset(path)
+            frame = load_dataset_shared(path)
         except DatasetLoadError as exc:
             self._unavailable[dataset_type] = f"registered file could not be loaded: {exc}"
             self._frames[dataset_type] = None
