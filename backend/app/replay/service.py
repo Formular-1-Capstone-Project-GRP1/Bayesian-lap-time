@@ -1,4 +1,3 @@
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -7,6 +6,7 @@ import numpy as np
 import pandas as pd
 from fastapi import APIRouter, HTTPException, Query
 
+from backend.app.core.hashing import content_sha256
 from backend.app.data_ingestion.ingestion import DatasetLoadError, load_dataset
 from backend.app.db.registry import list_current_datasets
 
@@ -75,11 +75,7 @@ class ReplayService:
             self._unavailable[dataset_type] = "registered integrated file is missing"
             self._frames[dataset_type] = None
             return None
-        hasher = hashlib.sha256()
-        with path.open("rb") as file:
-            for chunk in iter(lambda: file.read(1024 * 1024), b""):
-                hasher.update(chunk)
-        digest = hasher.hexdigest()
+        digest = content_sha256(path)
         if digest != entry.get("sha256"):
             self._unavailable[dataset_type] = (
                 "integrated file does not match its registered content hash"
