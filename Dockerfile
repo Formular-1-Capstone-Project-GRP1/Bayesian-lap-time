@@ -20,6 +20,8 @@ RUN pip install --no-cache-dir -r backend/requirements.txt
 COPY --chown=user backend/ backend/
 COPY --from=frontend --chown=user /web/dist frontend/dist
 USER user
-ENV PORT=7860 PYTHONUNBUFFERED=1
+# MALLOC_ARENA_MAX limits glibc per-thread memory pools; FastAPI runs requests on
+# many threads, and without it memory fragments well past the 512 MB free plan.
+ENV PORT=7860 PYTHONUNBUFFERED=1 MALLOC_ARENA_MAX=2
 EXPOSE 7860
 CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT}"]
