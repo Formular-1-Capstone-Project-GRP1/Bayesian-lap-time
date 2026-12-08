@@ -872,11 +872,16 @@ h2, h3 { font-family: var(--display); }
 .sim-car .part.is-active path:not(.detail-line):not(.inlet), .sim-car .part.is-active rect, .sim-car .part.is-active ellipse, .sim-car .part.is-active circle { fill: color-mix(in srgb, var(--active) 45%, #16181b); stroke: var(--active); stroke-width: 2; }
 .sim-car .part.is-active .arm, .sim-car .part.is-active .halo, .sim-car .part.is-active .pillar { fill: none; stroke: var(--active); }
 .sim-car .part.is-active { filter: drop-shadow(0 0 8px color-mix(in srgb, var(--active) 70%, transparent)); }
-.drs-flap { transform-box: fill-box; transform-origin: 0% 70%; transition: transform .45s cubic-bezier(.3,.7,.3,1); }
+.drs-flap { transform-box: fill-box; transform-origin: 100% 50%; transition: transform .45s cubic-bezier(.3,.7,.3,1); }
 .drs-label { fill: #43d39e; font: italic 900 14px var(--display); letter-spacing: .12em; }
 .view-note { fill: #8d929a; font: 600 13px var(--display); letter-spacing: .08em; }
 .airflow path { fill: none; stroke: rgba(76,195,255,.55); stroke-width: 1.6; stroke-dasharray: 10 14; animation: airflow-move 1.4s linear infinite; }
 .airflow path.under { stroke: rgba(76,195,255,.9); }
+/* With DRS open the air is less slowed by the wing, so the streaks move faster. */
+.airflow.drs-open path { animation-duration: .9s; }
+.airflow path.wake { stroke: rgba(255,138,92,.75); stroke-dasharray: 4 6; animation-duration: .8s; }
+.airflow-note { fill: #8fd6ff; font: italic 800 12px var(--display); letter-spacing: .1em; }
+.airflow-note.is-open { fill: #43d39e; }
 @keyframes airflow-move { to { stroke-dashoffset: -48; } }
 
 .hotspot { cursor: pointer; }
