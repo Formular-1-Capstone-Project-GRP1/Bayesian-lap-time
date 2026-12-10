@@ -26,21 +26,18 @@ and interpretation findings below.
 
 ### Lap-time pace
 
-- The notebook calculates `ref_s` from dry lap times across the entire race.
-  Using that race-specific reference for a held-out race lets test-race
-  observations influence its target scaling and the corresponding
-  true-reference comparison. The notebook also contains a prior-season
-  reference comparison, but this does not remove the race-reference dependency
-  from the training target or the race-group cross-validation path.
-- `rain_risk_pct` is the maximum rain-risk announcement over the whole race.
-  Later announcements can therefore affect earlier-lap features.
-- The final scenario code uses a variable named `CQR_ADJ`; the earlier
-  calibration cell computes `cqr_adjustment`. The saved notebook output shows
-  the prediction cell raising `NameError`, so that interface is not currently
-  executable as written.
-- No score is accepted from the notebook until features and target are
-  rebuilt without future information and the validation is rerun against that
-  corrected protocol.
+- **Resolved:** the reference lap was the median dry lap of the whole race, so
+  laps after the predicted one influenced its target. It is now the field's
+  median clean lap over the 3 green-flag laps before the predicted lap.
+- **Resolved:** `rain_risk_pct` was the maximum announcement over the whole
+  race. It now counts only announcements made up to the predicted lap, and
+  weather is taken from the latest reading before the middle of the lap.
+- With these fixes the 2025 test MAE is 0.692 s against 0.759 s for a baseline
+  that predicts the field's recent pace for every driver, and the P10-P90
+  range contains the real lap 81% of the time.
+- A previous-season reference at the same circuit was tested and did not beat
+  its baseline, because season-to-season car pace changes dominate the error.
+  The model is therefore a next-lap model for use during a race.
 
 ### Tyre-degradation experiment
 
@@ -82,9 +79,9 @@ and interpretation findings below.
 1. Submit immutable, versioned artifacts with source, algorithm, dependency
    lock, training-data hash, feature order/types, preprocessing, target
    definition, and prediction horizon.
-2. Resolve the lap-time target/reference leakage and the undefined calibration
-   variable; distinguish the tyre model's absolute-time target from
-   degradation.
+2. ~~Resolve the lap-time target/reference leakage~~ (done). Distinguish the
+   tyre model's absolute-time target from degradation; it currently does not
+   beat a circuit-average baseline.
 3. Confirm race-control event-to-lap timing and pit-lane target semantics.
 4. Re-run chronological, race-grouped validation on a clean environment and
    independently reproduce all reported metrics before approving any model.

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const MODEL_EXPLANATIONS = {
-  lap_time: "Estimates lap pace as a ratio to the supplied reference lap; the API also returns a lap-time estimate and prediction interval.",
+  lap_time: "Predicts the next lap time from the field's pace over the last 3 green-flag laps, the tyres and the race situation, with a P10–P90 range.",
   tyre_degradation: "Estimates lap time (s) from tyre age, compound and driver/team context. It does not predict a tyre-wear percentage.",
   safety_car: "Estimates the Safety Car deployment outcome for a race lap from the supplied lap and previous-lap conditions.",
   vsc: "Estimates the Virtual Safety Car deployment outcome for a race lap from the supplied lap and previous-lap conditions.",
@@ -25,6 +25,94 @@ const FEATURE_UNITS = {
 };
 const OUTPUT_UNITS = { predicted_lap_time_s: "s", p10_lap_time_s: "s", p90_lap_time_s: "s" };
 const withUnit = (label, unit) => (unit ? `${label} (${unit})` : label);
+
+// Headline test metrics per model, compared with the model's simple baseline.
+// "better" says which direction is an improvement.
+const EVALUATION_METRICS = {
+  lap_time: [
+    { key: "test_mae_seconds", label: "Average error", unit: "s", better: "lower", digits: 3 },
+    { key: "test_rmse_seconds", label: "RMSE", unit: "s", better: "lower", digits: 3 },
+  ],
+  tyre_degradation: [
+    { key: "test_mae_seconds", label: "Average error", unit: "s", better: "lower", digits: 3 },
+    { key: "test_rmse_seconds", label: "RMSE", unit: "s", better: "lower", digits: 3 },
+  ],
+  safety_car: [
+    { key: "test_log_loss", label: "Log loss", better: "lower", digits: 4 },
+    { key: "test_brier_score", label: "Brier score", better: "lower", digits: 5 },
+  ],
+  vsc: [
+    { key: "test_log_loss", label: "Log loss", better: "lower", digits: 4 },
+    { key: "test_brier_score", label: "Brier score", better: "lower", digits: 5 },
+  ],
+  pit_lane_elapsed: [
+    { key: "test_mae_seconds", label: "Average error", unit: "s", better: "lower", digits: 2 },
+    { key: "test_rmse_seconds", label: "RMSE", unit: "s", better: "lower", digits: 2 },
+  ],
+  retirement_risk: [
+    { key: "test_pr_auc", label: "PR AUC", better: "higher", digits: 3 },
+    { key: "test_roc_auc", label: "ROC AUC", better: "higher", digits: 3 },
+  ],
+};
+
+function ModelEvaluation({ modelId, evaluation }) {
+  const metrics = EVALUATION_METRICS[modelId] || [];
+  const baseline = evaluation?.baseline;
+  if (!evaluation || !baseline || !metrics.length) return null;
+  const rows = metrics
+    .filter((metric) => Number.isFinite(evaluation[metric.key]) && Number.isFinite(baseline[metric.key]))
+    .map((metric) => {
+      const model = evaluation[metric.key];
+      const base = baseline[metric.key];
+      const gain = metric.better === "lower" ? (base - model) / base : (model - base) / base;
+      return { ...metric, model, base, gain };
+    });
+  if (!rows.length) return null;
+  const headline = rows[0];
+  const beats = headline.gain > 0.005;
+  return (
+    <div className="model-evaluation">
+      <div className="model-evaluation-head">
+        <div>
+          <p className="eyebrow">TESTED ON THE 2025 SEASON</p>
+          <h3>How good is this model?</h3>
+        </div>
+        <span className={`evaluation-verdict${beats ? " is-good" : " is-bad"}`}>
+          <span aria-hidden="true">{beats ? "✓" : "✕"}</span>
+          {beats
+            ? `${(headline.gain * 100).toFixed(0)}% better than baseline`
+            : "Does not beat its baseline"}
+        </span>
+      </div>
+      <p className="chart-explanation">
+        Baseline: {baseline.name}. A model is only useful if it beats this on races it never saw.
+      </p>
+      <table className="evaluation-table">
+        <thead>
+          <tr><th scope="col">METRIC</th><th scope="col">MODEL</th><th scope="col">BASELINE</th><th scope="col">CHANGE</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.key}>
+              <th scope="row">{withUnit(row.label, row.unit)}<small>{row.better === "lower" ? "lower is better" : "higher is better"}</small></th>
+              <td>{row.model.toFixed(row.digits)}</td>
+              <td>{row.base.toFixed(row.digits)}</td>
+              <td className={row.gain > 0.005 ? "is-better" : row.gain < -0.005 ? "is-worse" : ""}>
+                {row.gain > 0 ? "+" : ""}{(row.gain * 100).toFixed(1)}%
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="evaluation-meta">
+        {Number.isFinite(evaluation.test_rows) && `${evaluation.test_rows.toLocaleString()} test rows`}
+        {Number.isFinite(evaluation.train_rows) && ` · ${evaluation.train_rows.toLocaleString()} training rows`}
+        {Number.isFinite(evaluation.test_interval_coverage) && ` · P10–P90 range held the real lap ${(evaluation.test_interval_coverage * 100).toFixed(0)}% of the time (target 80%)`}
+        {Number.isFinite(evaluation.test_positive_rate) && ` · positive cases ${(evaluation.test_positive_rate * 100).toFixed(1)}% of test rows`}
+      </p>
+    </div>
+  );
+}
 
 const MODEL_POSITIVE_OUTCOMES = {
   safety_car: "a Safety Car deployment",
@@ -409,6 +497,28 @@ function PredictionCentre() {
       return next;
     });
   }, [derivedLapFeatures.join("|"), raceLapCount, values.LapNumber]); // eslint-disable-line react-hooks/exhaustive-deps
+  // reference_lap_s: fill in the field's recorded pace for this lap of the chosen race.
+  const [referenceInfo, setReferenceInfo] = useState(null);
+  const needsReference = Boolean(selected?.input_features.includes("reference_lap_s"));
+  useEffect(() => {
+    if (!needsReference || !selectedCircuit || !values.year || !values.LapNumber) {
+      setReferenceInfo(null);
+      return undefined;
+    }
+    let active = true;
+    const query = new URLSearchParams({ season: values.year, circuit: selectedCircuit, lap: values.LapNumber });
+    apiJson(`/api/models/lap_time/reference?${query}`)
+      .then((body) => {
+        if (!active) return;
+        setReferenceInfo({ found: true, source: body.source });
+        setValues((current) => ({ ...current, reference_lap_s: String(body.reference_lap_s) }));
+      })
+      .catch(() => {
+        if (active) setReferenceInfo({ found: false });
+      });
+    return () => { active = false; };
+  }, [needsReference, selectedCircuit, values.year, values.LapNumber]);
+
   const availableSeasons = useMemo(
     () => [...new Set(driverRecords
       .map((record) => Number(record.season))
@@ -678,6 +788,7 @@ function PredictionCentre() {
                   <strong>{MODEL_EXPLANATIONS[selected.model_id] || `This model predicts ${selected.prediction_target}.`}</strong>
                 </div>
               </div>
+              <ModelEvaluation modelId={selected.model_id} evaluation={selected.evaluation} />
               <form onSubmit={runPrediction} className="prediction-form">
                 {driverFeature && driverRecordsError && (
                   <div className="module-error" role="alert">
@@ -749,6 +860,12 @@ function PredictionCentre() {
                               ? "Sets which circuits are available and their race distance."
                               : isTeamSelector
                                 ? "Choose a recorded team supported by this model; it narrows the driver list."
+                        : feature === "reference_lap_s"
+                          ? referenceInfo?.found
+                            ? `Filled in: ${referenceInfo.source} You can overwrite it.`
+                            : referenceInfo
+                              ? "No recorded field pace for this lap. Enter the field's typical lap time over the last 3 green-flag laps."
+                              : "The field's median lap over the last 3 green-flag laps. Choose a year, circuit and lap to fill it in."
                         : "";
                     const fieldHintId = fieldHint ? `${selected.model_id}-${feature}-hint` : undefined;
                     return (
@@ -1015,16 +1132,101 @@ function StrategyStrip({ stints, laps }) {
   );
 }
 
+const PLAN_COLOURS = ["var(--red)", "#f2f2f2"];
+
+// Predicted green-flag lap time of each plan across the race, with a hover readout.
+function PlanLapChart({ plans, laps }) {
+  const [hoverLap, setHoverLap] = useState(null);
+  const width = 1200;
+  const height = 300;
+  const pad = { top: 26, right: 16, bottom: 30, left: 56 };
+  const values = plans.flatMap((plan) => plan.lap_times_seconds).filter(Number.isFinite);
+  if (!values.length) return null;
+  // Lap 1 includes the standing start; leave it out of the scale so stints stay readable.
+  const scaleValues = plans.flatMap((plan) => plan.lap_times_seconds.slice(1)).filter(Number.isFinite);
+  const min = Math.floor(Math.min(...scaleValues) * 2) / 2;
+  const max = Math.ceil(Math.max(...scaleValues) * 2) / 2;
+  const x = (lap) => pad.left + ((lap - 1) / Math.max(1, laps - 1)) * (width - pad.left - pad.right);
+  const y = (value) => pad.top + (1 - (Math.min(max, Math.max(min, value)) - min) / Math.max(0.1, max - min)) * (height - pad.top - pad.bottom);
+  const ticks = Array.from({ length: 5 }, (_, index) => min + ((max - min) * index) / 4);
+  const lapTicks = [1, ...Array.from({ length: Math.floor(laps / 10) }, (_, index) => (index + 1) * 10).filter((lap) => lap < laps - 3), laps];
+  function onMove(event) {
+    const box = event.currentTarget.getBoundingClientRect();
+    const ratio = (event.clientX - box.left) / box.width;
+    const svgX = ratio * width;
+    const lap = Math.round(1 + ((svgX - pad.left) / (width - pad.left - pad.right)) * (laps - 1));
+    setHoverLap(lap >= 1 && lap <= laps ? lap : null);
+  }
+  return (
+    <div className="plan-chart">
+      <div className="plan-chart-legend">
+        {plans.map((plan, index) => (
+          <span key={plan.name}><i style={{ background: PLAN_COLOURS[index % PLAN_COLOURS.length] }} />{plan.name}</span>
+        ))}
+      </div>
+      <div className="plan-chart-frame">
+        <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Predicted lap time of each plan by lap" onMouseMove={onMove} onMouseLeave={() => setHoverLap(null)}>
+          {ticks.map((tick) => (
+            <g key={tick}>
+              <line className="plan-grid" x1={pad.left} x2={width - pad.right} y1={y(tick)} y2={y(tick)} />
+              <text className="plan-axis" x={pad.left - 8} y={y(tick) + 4} textAnchor="end">{tick.toFixed(1)}</text>
+            </g>
+          ))}
+          {lapTicks.map((lap) => (
+            <text key={lap} className="plan-axis" x={x(lap)} y={height - 10} textAnchor="middle">{lap}</text>
+          ))}
+          <text className="plan-axis plan-axis-title" x={pad.left - 8} y={12} textAnchor="end">(s)</text>
+          {plans.map((plan, index) => (
+            <g key={plan.name}>
+              {plan.pit_stop_laps.map((lap) => (
+                <line key={lap} className="plan-pit" x1={x(lap + 0.5)} x2={x(lap + 0.5)} y1={pad.top} y2={height - pad.bottom} style={{ stroke: PLAN_COLOURS[index % PLAN_COLOURS.length] }} />
+              ))}
+              <polyline
+                className="plan-line"
+                style={{ stroke: PLAN_COLOURS[index % PLAN_COLOURS.length] }}
+                points={plan.lap_times_seconds.map((value, lap) => `${x(lap + 1)},${y(value)}`).join(" ")}
+              />
+            </g>
+          ))}
+          {hoverLap && (
+            <g>
+              <line className="plan-cursor" x1={x(hoverLap)} x2={x(hoverLap)} y1={pad.top} y2={height - pad.bottom} />
+              {plans.map((plan, index) => (
+                <circle key={plan.name} cx={x(hoverLap)} cy={y(plan.lap_times_seconds[hoverLap - 1])} r="4.5" className="plan-dot" style={{ fill: PLAN_COLOURS[index % PLAN_COLOURS.length] }} />
+              ))}
+            </g>
+          )}
+        </svg>
+        {hoverLap && (
+          <div className="plan-tooltip" style={{ left: `${(x(hoverLap) / width) * 100}%` }}>
+            <strong>LAP {hoverLap}</strong>
+            {plans.map((plan, index) => (
+              <span key={plan.name}>
+                <i style={{ background: PLAN_COLOURS[index % PLAN_COLOURS.length] }} />
+                {plan.name}<b>{plan.lap_times_seconds[hoverLap - 1].toFixed(3)} (s)</b>
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function StrategyLab() {
-  const [season, setSeason] = useState("2021");
-  const [round, setRound] = useState("13");
+  const [season, setSeason] = useState("2024");
+  const [round, setRound] = useState("1");
+  const [driver, setDriver] = useState("");
   const [pitLoss, setPitLoss] = useState("22");
-  const [scenarioA, setScenarioA] = useState({ name: "Medium → Hard", compounds: "MEDIUM,HARD", pits: "25" });
-  const [scenarioB, setScenarioB] = useState({ name: "Soft → Hard", compounds: "SOFT,HARD", pits: "18" });
+  const [react, setReact] = useState(true);
+  const [scenarioA, setScenarioA] = useState({ name: "One-stop", compounds: "MEDIUM,HARD", pits: "20" });
+  const [scenarioB, setScenarioB] = useState({ name: "Two-stop", compounds: "SOFT,HARD,MEDIUM", pits: "15,38" });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState(null);
   const [seasonRaces, setSeasonRaces] = useState([]);
+  const [context, setContext] = useState(null);
+  const [contextError, setContextError] = useState("");
 
   useEffect(() => {
     if (!/^\d{4}$/.test(season)) { setSeasonRaces([]); return undefined; }
@@ -1034,51 +1236,63 @@ function StrategyLab() {
       .catch(() => { if (active) setSeasonRaces([]); });
     return () => { active = false; };
   }, [season]);
-  const race = seasonRaces.find((item) => String(item.round) === String(round));
-  const raceLaps = race?.lap_count || 0;
 
-  async function compare(event) {
+  useEffect(() => {
+    let active = true;
+    setContext(null);
+    setContextError("");
+    setDriver("");
+    if (!/^\d{4}$/.test(season) || !round) return undefined;
+    apiJson(`/api/strategy/context?season=${season}&round=${round}`)
+      .then((body) => {
+        if (!active) return;
+        setContext(body);
+        setDriver(body.drivers?.[0]?.driver || "");
+      })
+      .catch((requestError) => { if (active) setContextError(requestError.message); });
+    return () => { active = false; };
+  }, [season, round]);
+
+  const raceLaps = context?.total_laps || 0;
+
+  async function simulateRace(event) {
     event.preventDefault();
-    setLoading(true);
     setError("");
     setResult(null);
-    if (!season || !round || !pitLoss
-      || !Number.isFinite(Number(season))
-      || !Number.isFinite(Number(round))
-      || !Number.isFinite(Number(pitLoss))
-      || Number(pitLoss) < 0
-      || Number(pitLoss) > 120) {
-      setError("Season, round and pit-loss values must be valid.");
-      setLoading(false);
+    if (!context) {
+      setError("Choose a recorded race first.");
       return;
     }
-    const parseScenario = (scenario) => ({
+    if (!Number.isFinite(Number(pitLoss)) || Number(pitLoss) < 0 || Number(pitLoss) > 120) {
+      setError("Pit loss must be between 0 and 120 seconds.");
+      return;
+    }
+    const plans = [scenarioA, scenarioB].map((scenario) => ({
       name: scenario.name.trim(),
-      compounds: scenario.compounds
-        .split(",")
-        .map((item) => item.trim().toUpperCase())
-        .filter(Boolean),
-      pit_stop_laps: scenario.pits
-        .split(",")
-        .map((item) => item.trim())
-        .filter(Boolean)
-        .map((item) => Number(item)),
-    });
-    const scenarios = [parseScenario(scenarioA), parseScenario(scenarioB)];
-    if (scenarios.some((item) => !item.name || item.compounds.length !== item.pit_stop_laps.length + 1
-      || item.pit_stop_laps.some((lap) => !Number.isInteger(lap)))) {
-      setError("Each strategy needs valid lap integers and one compound per stint.");
-      setLoading(false);
+      stints: stintsFromInputs(scenario.compounds, scenario.pits, raceLaps),
+      compounds: scenario.compounds.split(",").map((item) => item.trim().toUpperCase()).filter(Boolean),
+      pit_stop_laps: scenario.pits.split(",").map((item) => item.trim()).filter(Boolean).map(Number),
+    }));
+    if (plans.some((plan) => !plan.name || !plan.stints)) {
+      setError(`Each plan needs a name, one compound per stint and pit laps in order between 1 and ${raceLaps - 1}.`);
       return;
     }
+    if (plans[0].name === plans[1].name) {
+      setError("Give the two plans different names.");
+      return;
+    }
+    setLoading(true);
     try {
-      const body = await apiJson("/api/strategy/compare", {
+      const body = await apiJson("/api/strategy/simulate", {
         method: "POST",
         body: JSON.stringify({
           season: Number(season),
           round: Number(round),
+          driver: driver || null,
           pit_loss_seconds: Number(pitLoss),
-          scenarios,
+          react_to_neutralisations: react,
+          simulations: 500,
+          scenarios: plans.map(({ name, compounds, pit_stop_laps: pits }) => ({ name, compounds, pit_stop_laps: pits })),
         }),
       });
       setResult(body);
@@ -1089,44 +1303,72 @@ function StrategyLab() {
     }
   }
 
-  const fastest = result?.data?.[0];
+  // Keep each plan's colour tied to plan A / B, not to its rank in the results.
+  const planOrder = result ? [scenarioA.name.trim(), scenarioB.name.trim()] : [];
+  const plansInInputOrder = result
+    ? planOrder.map((name) => result.data.find((plan) => plan.name === name)).filter(Boolean)
+    : [];
+  const leader = result?.data?.[0];
+  const colourFor = (name) => PLAN_COLOURS[Math.max(0, planOrder.indexOf(name)) % PLAN_COLOURS.length];
 
   return (
     <>
       <ModuleHeading
-        eyebrow="ASSUMPTION-BASED COMPARISON"
+        eyebrow="MODEL-BASED RACE SIMULATION"
         title={<>Race Strategy <span>Lab</span></>}
-        subtitle="How could different tyre and pit-stop plans compare under the same historical assumptions?"
+        subtitle="Which tyre plan wins more often once Safety Cars are thrown in?"
         index="03"
       />
-      <form className="panel strategy-form" onSubmit={compare}>
+      <form className="panel strategy-form" onSubmit={simulateRace}>
         <div className="panel-heading">
           <div>
             <p className="eyebrow">SELECTED RACE</p>
             <h2>Configure two race plans</h2>
             <p className="chart-explanation">
-              Choose a season, round, compounds and pit laps. The estimate uses recorded stint medians plus your pit-loss assumption.
+              The lap-time model predicts every lap of each plan for the chosen driver. The Safety Car and VSC models then add random neutralisations across 500 simulated races.
             </p>
           </div>
-          <span className="assumption-badge">NOT A PHYSICS SIMULATION</span>
+          <span className="assumption-badge">WHAT-IF FOR A PAST RACE</span>
         </div>
-        <div className="strategy-controls">
-          <label><span>SEASON</span><input type="number" min="2021" max="2030" value={season} onChange={(e) => setSeason(e.target.value)} /></label>
-          <label><span>ROUND</span><input type="number" min="1" max="99" value={round} onChange={(e) => setRound(e.target.value)} /></label>
+        <div className="strategy-controls strategy-controls-wide">
+          <label><span>SEASON</span><input type="number" min="2021" max="2030" value={season} onChange={(e) => { setSeason(e.target.value); setRound("1"); }} /></label>
+          <label>
+            <span>RACE</span>
+            <select value={round} onChange={(e) => setRound(e.target.value)} disabled={!seasonRaces.length}>
+              {!seasonRaces.length && <option value={round}>Round {round}</option>}
+              {seasonRaces.map((race) => (
+                <option key={race.round} value={String(race.round)}>R{String(race.round).padStart(2, "0")} · {race.event_name}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span>DRIVER</span>
+            <select value={driver} onChange={(e) => setDriver(e.target.value)} disabled={!context}>
+              {(context?.drivers || []).map((item) => (
+                <option key={item.driver} value={item.driver}>
+                  {item.driver} · {item.team}{item.final_position ? ` · finished P${item.final_position}` : ""}
+                </option>
+              ))}
+            </select>
+          </label>
           <label><span>PIT LOSS / STOP (s)</span><input type="number" min="0" max="120" step="0.1" value={pitLoss} onChange={(e) => setPitLoss(e.target.value)} /></label>
         </div>
-        <div className={`strategy-race-banner${race ? "" : " is-missing"}`}>
-          {race ? (
+        <label className="strategy-check">
+          <input type="checkbox" checked={react} onChange={(e) => setReact(e.target.checked)} />
+          <span>Pit under a Safety Car or VSC when a stop is due within 8 laps</span>
+        </label>
+        <div className={`strategy-race-banner${context ? "" : " is-missing"}`}>
+          {context ? (
             <>
-              <span className="banner-round">R{String(race.round).padStart(2, "0")}</span>
+              <span className="banner-round">R{String(context.round).padStart(2, "0")}</span>
               <div>
-                <strong>{race.event_name}</strong>
-                <small>{race.circuit_name} · {race.season}</small>
+                <strong>{context.event_name}</strong>
+                <small>{context.circuit} · {context.season}</small>
               </div>
-              <span className="banner-laps"><b>{race.lap_count}</b> LAPS</span>
+              <span className="banner-laps"><b>{context.total_laps}</b> LAPS</span>
             </>
           ) : (
-            <small>No recorded race found for season {season || "—"}, round {round || "—"}.</small>
+            <small>{contextError || "Loading race…"}</small>
           )}
         </div>
         <div className="scenario-grid">
@@ -1150,94 +1392,96 @@ function StrategyLab() {
             );
           })}
         </div>
-        <button className="button button-primary compare-button" type="submit" disabled={loading}>
-          {loading ? "Calculating…" : "Compare strategies"} <span aria-hidden="true">↗</span>
+        <button className="button button-primary compare-button" type="submit" disabled={loading || !context}>
+          {loading ? "Simulating 500 races…" : "Simulate the race"} <span aria-hidden="true">↗</span>
         </button>
       </form>
       {error && <div className="module-error" role="alert">{error}</div>}
-      {loading && <Skeleton variant="chart" label="Calculating the strategy comparison…" />}
+      {loading && <Skeleton variant="chart" label="Predicting every lap and simulating 500 races…" />}
       {!loading && !result && !error && (
         <EmptyState
-          title="No comparison yet"
-          message="Set the race, the pit loss and two plans above, then press Compare strategies to see their estimated total times."
+          title="No simulation yet"
+          message="Pick a race, a driver and two plans above, then press Simulate the race to see which plan wins more often."
         />
       )}
-      {!loading && result && (
+      {!loading && result && leader && (
         <section className="strategy-results">
           <div className="strategy-comparison-heading">
-            <p className="eyebrow">MODELLED SCENARIOS</p>
-            <h2>Which plan has the lower estimated total time?</h2>
-            <p className="chart-explanation">
-              Each strip shows the plan across the race distance, with pit stops marked. Times are estimates from recorded stint medians plus your pit-loss assumption, not a prediction of the race result.
-            </p>
-          </div>
-          <div className="assumption-notice">
-            <strong>Simplified historical assumption</strong>
-            <p>{result.assumptions}</p>
-            <p>{result.data_warning}</p>
+            <p className="eyebrow">{result.simulations} SIMULATED RACES · {result.driver} · {result.team}</p>
+            <h2>Which plan wins more often?</h2>
           </div>
           <div className="strategy-verdict">
             <span className="verdict-flag" aria-hidden="true" />
             <div>
-              <p className="eyebrow">FASTEST MODELLED PLAN</p>
-              <strong>{fastest.name}</strong>
+              <p className="eyebrow">MOST LIKELY TO WIN</p>
+              <strong>{leader.name}</strong>
             </div>
             <div className="verdict-time">
-              <span>EST. RACE TIME (h:min:s)</span>
-              <b>{formatRaceTime(fastest.estimated_total_time_seconds)}</b>
+              <span>WIN PROBABILITY</span>
+              <b>{(leader.win_probability * 100).toFixed(0)}%</b>
             </div>
-            {result.data[1] && (
-              <div className="verdict-delta">
-                <span>MARGIN (s)</span>
-                <b>{result.data[1].difference_from_fastest_seconds.toFixed(1)}</b>
+            <div className="verdict-delta">
+              <span>MEDIAN RACE TIME (h:min:s)</span>
+              <b>{formatRaceTime(leader.median_total_seconds)}</b>
+            </div>
+          </div>
+          <div className="win-split" role="img" aria-label={plansInInputOrder.map((plan) => `${plan.name} wins ${(plan.win_probability * 100).toFixed(0)}% of simulated races`).join(", ")}>
+            {plansInInputOrder.map((plan) => (
+              <div key={plan.name} className="win-split-part" style={{ width: `${Math.max(plan.win_probability * 100, 0)}%`, "--plan": colourFor(plan.name) }} title={`${plan.name}: ${(plan.win_probability * 100).toFixed(1)}% of simulated races`}>
+                {plan.win_probability >= 0.12 && <span>{plan.name} · {(plan.win_probability * 100).toFixed(0)}%</span>}
               </div>
-            )}
+            ))}
+          </div>
+          <p className="chart-explanation sim-neutral-note">
+            Safety Car in {(result.neutralisations.races_with_safety_car_share * 100).toFixed(0)}% of simulated races, VSC in {(result.neutralisations.races_with_vsc_share * 100).toFixed(0)}%.
+            Both plans faced the same Safety Cars in each simulated race.
+          </p>
+          <div className="panel plan-chart-panel">
+            <p className="eyebrow">MODEL PREDICTION · GREEN-FLAG LAPS</p>
+            <h3>Predicted lap time of each plan</h3>
+            <p className="chart-explanation">Vertical lines mark each plan's pit stops. Hover to compare the two plans lap by lap.</p>
+            <PlanLapChart plans={plansInInputOrder} laps={result.race_laps} />
           </div>
           <div className="strategy-result-grid">
-            {result.data.map((scenario, rank) => {
-              const isFastest = scenario.difference_from_fastest_seconds === 0;
-              return (
-                <article className={`panel strategy-result${isFastest ? " is-fastest" : ""}`} key={scenario.name}>
-                  <div className="strategy-result-heading">
-                    <div className="strategy-result-title">
-                      <b className="strategy-rank">P{rank + 1}</b>
-                      <div><p className="eyebrow">{scenario.pit_stop_count}-STOP STRATEGY</p><h2>{scenario.name}</h2></div>
+            {result.data.map((plan, rank) => (
+              <article className={`panel strategy-result${rank === 0 ? " is-fastest" : ""}`} key={plan.name} style={{ "--plan": colourFor(plan.name) }}>
+                <div className="strategy-result-heading">
+                  <div className="strategy-result-title">
+                    <b className="strategy-rank">P{rank + 1}</b>
+                    <div><p className="eyebrow">{plan.pit_stop_count}-STOP STRATEGY</p><h2>{plan.name}</h2></div>
+                  </div>
+                  <span className={rank === 0 ? "best-badge" : "difference-badge"}>
+                    WINS {(plan.win_probability * 100).toFixed(0)}%
+                  </span>
+                </div>
+                <div className="strategy-time" tabIndex="0" title={`${plan.name}: median ${plan.median_total_seconds.toFixed(1)} seconds`}>
+                  {formatRaceTime(plan.median_total_seconds)}
+                  <small>(h:min:s) median · range {formatRaceTime(plan.p10_total_seconds)}–{formatRaceTime(plan.p90_total_seconds)} (P10–P90)</small>
+                </div>
+                <StrategyStrip stints={plan.stints} laps={plan.race_laps} />
+                <dl className="strategy-stats">
+                  <div><dt>PIT LAPS</dt><dd>{plan.pit_stop_laps.join(", ") || "—"}</dd></div>
+                  <div><dt>MEDIAN GAP TO BEST (s)</dt><dd>{plan.median_gap_to_best_seconds.toFixed(1)}</dd></div>
+                  <div><dt>NO SAFETY CAR (h:min:s)</dt><dd>{formatRaceTime(plan.no_neutralisation_total_seconds)}</dd></div>
+                  <div><dt>STOP MOVED UNDER SC/VSC</dt><dd>{(plan.stop_moved_share * 100).toFixed(0)}%</dd></div>
+                </dl>
+                <div className="stint-list">
+                  {plan.stints.map((stint) => (
+                    <div key={`${stint.compound}-${stint.start_lap}`} title={`${stint.compound}, laps ${stint.start_lap}–${stint.end_lap}: predicted ${stint.first_lap_seconds.toFixed(3)} s on the first lap and ${stint.last_lap_seconds.toFixed(3)} s on the last`}>
+                      <TyreBadge compound={stint.compound} size={22} />
+                      <strong>{stint.compound}</strong>
+                      <span>L{stint.start_lap}–{stint.end_lap} · {stint.lap_count} laps</span>
+                      <span>avg {stint.average_lap_seconds.toFixed(3)} (s)</span>
                     </div>
-                    {isFastest
-                      ? <span className="best-badge">FASTEST MODELLED</span>
-                      : <span className="difference-badge">+{scenario.difference_from_fastest_seconds.toFixed(1)} (s)</span>}
-                  </div>
-                  <div
-                    className="strategy-time"
-                    tabIndex="0"
-                    title={`${scenario.name}: ${scenario.estimated_total_time_seconds.toFixed(1)} seconds estimated total time`}
-                  >
-                    {formatRaceTime(scenario.estimated_total_time_seconds)}
-                    <small>(h:min:s) · {scenario.estimated_total_time_seconds.toFixed(1)} (s)</small>
-                  </div>
-                  <StrategyStrip stints={scenario.stints} laps={scenario.race_laps} />
-                  <dl className="strategy-stats">
-                    <div><dt>PIT STOPS</dt><dd>{scenario.pit_stop_count}</dd></div>
-                    <div><dt>PIT LAPS</dt><dd>{scenario.pit_stop_laps.join(", ") || "—"}</dd></div>
-                    <div><dt>STINT TIME (s)</dt><dd>{scenario.historical_stint_time_seconds.toFixed(1)}</dd></div>
-                    <div><dt>PIT LOSS (s)</dt><dd>{scenario.pit_time_assumption_seconds.toFixed(1)}</dd></div>
-                  </dl>
-                  <div className="stint-list">
-                    {scenario.stints.map((stint, index) => (
-                      <div
-                        key={index}
-                        title={`${stint.compound} compound, laps ${stint.start_lap} to ${stint.end_lap}; ${stint.median_lap_time_seconds.toFixed(3)} seconds recorded median per lap`}
-                      >
-                        <TyreBadge compound={stint.compound} size={22} />
-                        <strong>{stint.compound}</strong>
-                        <span>L{stint.start_lap}–{stint.end_lap} · {stint.lap_count} laps</span>
-                        <span>median {stint.median_lap_time_seconds.toFixed(3)} (s)</span>
-                      </div>
-                    ))}
-                  </div>
-                </article>
-              );
-            })}
+                  ))}
+                </div>
+                {plan.warnings.map((warning) => <p className="strategy-warning" key={warning}>⚠ {warning}</p>)}
+              </article>
+            ))}
+          </div>
+          <div className="assumption-notice">
+            <strong>How this simulation works</strong>
+            <ul>{result.assumptions.map((item) => <li key={item}>{item}</li>)}</ul>
           </div>
         </section>
       )}

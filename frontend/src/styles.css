@@ -1095,3 +1095,56 @@ h2, h3 { font-family: var(--display); }
   .sim-car-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sim-badge { margin-left: 0; }
 }
+
+/* --- Model evaluation (AI Prediction Centre) ------------------------------ */
+.model-evaluation { margin: 0 16px 16px; padding: 14px 16px; border: 1px solid #303338; border-radius: 5px; background: #1b1d20; }
+.model-evaluation-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.model-evaluation-head h3 { margin: 4px 0 0; font-size: var(--fs-md); }
+.evaluation-verdict { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border: 1px solid; border-radius: 3px; font: 800 var(--fs-xs) var(--display); letter-spacing: .08em; text-transform: uppercase; }
+.evaluation-verdict.is-good { color: var(--green); border-color: rgba(100,220,163,.4); background: rgba(100,220,163,.08); }
+.evaluation-verdict.is-bad { color: #ff8a5c; border-color: rgba(255,138,92,.4); background: rgba(255,138,92,.08); }
+.evaluation-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: var(--fs-sm); }
+.evaluation-table th, .evaluation-table td { padding: 8px 10px; border-bottom: 1px solid #2a2d31; text-align: right; }
+.evaluation-table thead th { color: var(--muted); font: var(--fs-xs) var(--mono); letter-spacing: .08em; }
+.evaluation-table th[scope="row"], .evaluation-table thead th:first-child { text-align: left; color: #d7d9dc; font-weight: 600; }
+.evaluation-table th[scope="row"] small { display: block; color: #7d828a; font: var(--fs-xs) var(--mono); font-weight: 400; }
+.evaluation-table td { color: #e7e8e9; font-family: var(--mono); }
+.evaluation-table td.is-better { color: var(--green); }
+.evaluation-table td.is-worse { color: #ff8a5c; }
+.evaluation-meta { margin: 10px 0 0; color: #858a92; font-size: var(--fs-xs); line-height: 1.5; }
+
+/* --- Model-based Strategy Lab ------------------------------------------------ */
+.strategy-controls.strategy-controls-wide { grid-template-columns: 110px minmax(200px, 1.4fr) minmax(200px, 1.2fr) 170px; }
+.strategy-controls select { width: 100%; height: 38px; border: 1px solid #3a3d42; border-radius: 4px; background: #202226; color: #e7e8e9; padding: 0 10px; font-size: var(--fs-sm); }
+.strategy-check { display: flex; align-items: center; gap: 9px; padding: 12px 16px 0; color: #b7bbc1; font-size: var(--fs-sm); cursor: pointer; }
+.strategy-check input { width: 16px; height: 16px; accent-color: var(--red); }
+.win-split { display: flex; gap: 2px; height: 34px; margin: 4px 0 8px; border-radius: 4px; overflow: hidden; background: #303338; }
+.win-split-part { display: flex; align-items: center; min-width: 0; padding: 0 12px; background: var(--plan); transition: width .5s cubic-bezier(.3,.7,.3,1); }
+.win-split-part span { overflow: hidden; color: #0b0c0e; font: italic 900 var(--fs-sm) var(--display); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.win-split-part:first-child span { color: #fff; }
+.sim-neutral-note { margin-bottom: 14px; }
+.plan-chart-panel { margin-bottom: 12px; padding: 16px; }
+.plan-chart-panel h3 { margin: 4px 0 0; font-size: var(--fs-md); }
+.plan-chart { margin-top: 10px; }
+.plan-chart-legend { display: flex; flex-wrap: wrap; gap: 16px; color: #c9ccd0; font-size: var(--fs-sm); }
+.plan-chart-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.plan-chart-legend i, .plan-tooltip i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.plan-chart-frame { position: relative; margin-top: 8px; }
+.plan-chart-frame svg { display: block; width: 100%; height: auto; overflow: visible; }
+.plan-grid { stroke: #2b2e33; stroke-width: 1; }
+.plan-axis { fill: #7d828a; font: 12px var(--mono); }
+.plan-line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.plan-pit { stroke-width: 1; stroke-dasharray: 3 4; opacity: .55; }
+.plan-cursor { stroke: #8d929a; stroke-width: 1; stroke-dasharray: 2 3; }
+.plan-dot { stroke: #141518; stroke-width: 2; }
+.plan-tooltip { position: absolute; top: 0; transform: translateX(-50%); min-width: 190px; padding: 8px 10px; border: 1px solid #3a3d42; border-radius: 4px; background: rgba(16,17,20,.96); pointer-events: none; font-size: var(--fs-xs); }
+.plan-tooltip strong { display: block; margin-bottom: 4px; color: #f1f2f3; font: 800 var(--fs-xs) var(--display); letter-spacing: .1em; }
+.plan-tooltip span { display: flex; align-items: center; gap: 7px; color: #b7bbc1; line-height: 1.7; }
+.plan-tooltip b { margin-left: auto; padding-left: 10px; color: #f1f2f3; font: var(--fs-xs) var(--mono); }
+.strategy-result { border-top: 3px solid var(--plan, #303338); }
+.strategy-warning { margin: 10px 0 0; color: #ddb875; font-size: var(--fs-sm); }
+.assumption-notice ul { margin: 7px 0 0; padding-left: 17px; }
+.assumption-notice li { margin: 4px 0; }
+@media (max-width: 1120px) {
+  .strategy-controls.strategy-controls-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
