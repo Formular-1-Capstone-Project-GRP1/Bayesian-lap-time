@@ -1,11 +1,16 @@
 fastapi>=0.115,<1
 httpx>=0.27,<1
-joblib>=1.4,<2
 openpyxl>=3.1,<4
 pandas>=2.2,<4
 pyarrow>=17,<30
 pytest>=8,<10
-lightgbm>=4.5,<5
-scikit-learn>=1.5,<2
 uvicorn>=0.30,<1
 xlrd>=2,<3
+# The saved model files (backend/models/artifacts/*.joblib) can only be loaded
+# by the library versions they were trained with. scikit-learn 1.10 cannot read
+# 1.9 trees, for example. Keep these pinned and update them together with a
+# retrain (scripts/train_model_artifacts.py records the versions it used).
+scikit-learn==1.9.1
+lightgbm==4.7.0
+numpy==2.5.5
+joblib==1.6.0
