@@ -26,6 +26,7 @@ from backend.app.models.registry import (
 )
 from backend.app.models.router import create_model_router
 from backend.app.replay.service import create_replay_router
+from backend.app.strategy.simulator import Plan, StrategyInputError, simulate
 
 
 DISPLAY_NAMES = {
@@ -49,6 +50,22 @@ class StrategyRequest(BaseModel):
     round: int = Field(ge=1, le=99)
     pit_loss_seconds: float = Field(default=22.0, ge=0.0, le=120.0)
     scenarios: list[StrategyScenario] = Field(min_length=1, max_length=4)
+
+
+class SimulationPlan(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    compounds: list[str] = Field(min_length=1, max_length=4)
+    pit_stop_laps: list[int] = Field(default_factory=list, max_length=3)
+
+
+class SimulationRequest(BaseModel):
+    season: int = Field(ge=2021, le=2030)
+    round: int = Field(ge=1, le=99)
+    driver: str | None = Field(default=None, max_length=8)
+    pit_loss_seconds: float = Field(default=22.0, ge=0.0, le=120.0)
+    scenarios: list[SimulationPlan] = Field(min_length=1, max_length=4)
+    simulations: int = Field(default=500, ge=50, le=2000)
+    react_to_neutralisations: bool = True
 
 
 def _records(frame: pd.DataFrame) -> list[dict[str, Any]]:
@@ -706,6 +723,76 @@ def create_app(
             ),
             "data": comparisons,
         }
+
+    def strategy_models():
+        models = {
+            model_id: model_registry.get_predictor(model_id)
+            for model_id in ("lap_time", "safety_car", "vsc")
+        }
+        missing = [model_id for model_id, model in models.items() if model is None]
+        if missing or not hasattr(models["lap_time"], "race_for"):
+            raise HTTPException(
+                status_code=503,
+                detail=f"The strategy simulator needs these models: {', '.join(missing) or 'lap_time'}.",
+            )
+        return models
+
+    @app.get("/api/strategy/context")
+    def strategy_context(season: int, round: int) -> dict[str, Any]:
+        race = strategy_models()["lap_time"].race_for(season, round)
+        if race is None:
+            raise HTTPException(
+                status_code=404,
+                detail=f"No recorded race with model inputs for {season} round {round}.",
+            )
+        compounds = strategy_models()["lap_time"].input_categories.get("Compound", ())
+        return {
+            "available": True,
+            "season": race["year"],
+            "round": race["round"],
+            "circuit": race["circuit"],
+            "event_name": race.get("event_name"),
+            "total_laps": race["total_laps"],
+            "compounds": [c for c in ("SOFT", "MEDIUM", "HARD", "INTERMEDIATE", "WET") if c in compounds],
+            "drivers": [
+                {"driver": item["driver"], "team": item["team"], "final_position": item.get("final_position")}
+                for item in race["drivers"]
+            ],
+        }
+
+    @app.post("/api/strategy/simulate")
+    def simulate_strategy(request: SimulationRequest) -> dict[str, Any]:
+        models = strategy_models()
+        race = models["lap_time"].race_for(request.season, request.round)
+        if race is None:
+            raise HTTPException(
+                status_code=404,
+                detail=f"No recorded race with model inputs for {request.season} round {request.round}.",
+            )
+        plans = [
+            Plan(
+                name=item.name.strip(),
+                compounds=tuple(compound.strip().upper() for compound in item.compounds),
+                stops=tuple(item.pit_stop_laps),
+            )
+            for item in request.scenarios
+        ]
+        if len({plan.name for plan in plans}) != len(plans):
+            raise HTTPException(status_code=422, detail="Each plan needs a different name.")
+        try:
+            return simulate(
+                lap_model=models["lap_time"],
+                safety_car_model=models["safety_car"],
+                vsc_model=models["vsc"],
+                context=race,
+                driver_code=request.driver,
+                plans=plans,
+                pit_loss_seconds=request.pit_loss_seconds,
+                simulations=request.simulations,
+                react_to_neutralisations=request.react_to_neutralisations,
+            )
+        except StrategyInputError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     frontend_dir = Path(__file__).resolve().parents[2] / "frontend" / "dist"
     if (frontend_dir / "index.html").is_file():

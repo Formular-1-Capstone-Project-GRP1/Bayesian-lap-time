@@ -75,18 +75,15 @@ MODEL_CARDS = (
             "rain_risk_pct",
             "reference_lap_s",
         ),
-        expected_output=(
-            "Predicted lap time and P10/P90 interval in seconds; the notebook's "
-            "prediction cell currently fails before producing this output."
-        ),
+        expected_output="Predicted next-lap time and P10/P90 interval in seconds.",
         training_data=(
             "Integrated laps joined with analysis weather, track status, results, "
-            "and race-control data; training through 2023, 2024 validation, "
-            "2025 test."
+            "and race-control data; 2021-2023 training, 2024 validation, 2025 test."
         ),
         evaluation_protocol=(
-            "MAE/RMSE and pace-ratio R2; 5-fold race-group validation; "
-            "quantile interval coverage."
+            "Chronological split. MAE/RMSE in seconds, pace-ratio R2 and P10-P90 "
+            "interval coverage on the 2025 test season, compared with a baseline "
+            "that predicts the field's recent pace for every driver."
         ),
         source_file="notebooks/models/lap_time_prediction_model.ipynb",
         source_member="Not documented",
@@ -94,8 +91,9 @@ MODEL_CARDS = (
         model_version="1.0.0",
         integration_status="saved_inference_verified",
         blockers=(
-            "The user-supplied reference_lap_s must be supplied for scenario inference.",
-            "The race-specific reference construction should be replaced with a strictly pre-race or prior-season reference before production.",
+            "This is a next-lap model: reference_lap_s is the field's median clean lap over the previous 3 green-flag laps, as seen on live timing. The app fills it in for recorded races.",
+            "It cannot predict the pace level of a race before it starts; that needs laps already run.",
+            "Weather, track status and rain risk are only taken from information available before or during the predicted lap.",
         ),
     ),
     ModelCard(
@@ -394,6 +392,9 @@ class ModelRegistry:
     def available_count(self) -> int:
         return len(self._predictors)
 
+    def get_predictor(self, model_id: str) -> Predictor | None:
+        return self._predictors.get(model_id)
+
     def _input_schema(
         self, model_id: str, card: ModelCard
     ) -> dict[str, dict[str, object]]:
@@ -423,6 +424,8 @@ class ModelRegistry:
             model["available"] = model_id in self._predictors
             if model["available"]:
                 model["integration_status"] = "loaded"
+            predictor = self._predictors.get(model_id)
+            model["evaluation"] = _json_metrics(getattr(predictor, "metrics", None))
             models.append(model)
         return models
 
@@ -521,6 +524,11 @@ class SklearnArtifactPredictor:
         self.input_categories = _pipeline_input_categories(
             pipeline, self.feature_names
         )
+        self.metrics = payload.get("metrics")
+
+    def predict_proba_frame(self, frame: pd.DataFrame):
+        """Positive-class probabilities for many rows at once."""
+        return self._pipeline.predict_proba(frame[list(self.feature_names)])[:, 1]
 
     def predict(self, features: Mapping[str, FeatureValue]) -> Mapping[str, PredictionValue]:
         frame = pd.DataFrame([{name: features[name] for name in self.feature_names}])
@@ -554,14 +562,50 @@ class LapTimeArtifactPredictor:
             for name, values in categories.items()
             if name in categorical_names
         }
+        self.metrics = payload.get("metrics")
+        # {"year-round": {...}}: race distance, weather, drivers and the
+        # field-pace reference for every lap of each recorded race.
+        self.race_context = payload.get("race_context") or {}
 
-    def predict(self, features: Mapping[str, FeatureValue]) -> Mapping[str, PredictionValue]:
-        frame = pd.DataFrame([{name: features[name] for name in self._model_feature_names}])
+    def race_for(self, season: int, round_number: int) -> dict | None:
+        return self.race_context.get(f"{int(season)}-{int(round_number)}")
+
+    def reference_for(self, season: int, circuit: str, lap: int) -> dict | None:
+        """Recorded field-pace reference for a lap of the season's race at a circuit."""
+        races = [
+            race for race in self.race_context.values()
+            if race["year"] == int(season) and str(race["circuit"]).casefold() == str(circuit).casefold()
+        ]
+        if not races:
+            return None
+        race = max(races, key=lambda item: item["round"])
+        if not 1 <= int(lap) <= race["total_laps"]:
+            return None
+        return {
+            "reference_lap_s": float(race["lap_reference"][int(lap)]),
+            "season": race["year"],
+            "round": race["round"],
+            "event_name": race.get("event_name"),
+            "total_laps": race["total_laps"],
+        }
+
+    def _model_frame(self, rows: pd.DataFrame) -> pd.DataFrame:
+        frame = rows[list(self._model_feature_names)].copy()
         for name in self._categorical_names:
             frame[name] = pd.Categorical(
                 frame[name].astype(str),
                 categories=self._categories[name],
             )
+        return frame
+
+    def predict_ratio_frame(self, rows: pd.DataFrame):
+        """Median pace ratios for many rows at once (used by the strategy simulator)."""
+        return self._median.predict(self._model_frame(rows))
+
+    def predict(self, features: Mapping[str, FeatureValue]) -> Mapping[str, PredictionValue]:
+        frame = self._model_frame(
+            pd.DataFrame([{name: features[name] for name in self._model_feature_names}])
+        )
         ratio = float(self._median.predict(frame)[0])
         p10 = float(self._quantiles["0.1"].predict(frame)[0])
         p90 = float(self._quantiles["0.9"].predict(frame)[0])
@@ -589,6 +633,24 @@ def _sha256(path: Path) -> str:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def _json_metrics(metrics: object) -> dict[str, object] | None:
+    """Test scores and baseline, rounded, with only JSON-safe finite values."""
+    if not isinstance(metrics, Mapping):
+        return None
+    clean: dict[str, object] = {}
+    for name, value in metrics.items():
+        if isinstance(value, Mapping):
+            nested = _json_metrics(value)
+            if nested:
+                clean[str(name)] = nested
+        elif isinstance(value, str):
+            clean[str(name)] = value
+        elif isinstance(value, (int, float)) and not isinstance(value, bool):
+            if math.isfinite(float(value)):
+                clean[str(name)] = round(float(value), 6) if isinstance(value, float) else int(value)
+    return clean or None
 
 
 def _category_value(value: object) -> FeatureValue:

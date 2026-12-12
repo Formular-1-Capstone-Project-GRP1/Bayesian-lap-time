@@ -1,0 +1,190 @@
+// Data for the car simulator: systems, numbered parts and headline facts.
+// Generic illustration of a 2022–2025 ground-effect Formula 1 car. It is not any
+// team's car. Drawing scale: about 160 units per metre (5.6 m car ≈ 900 units).
+
+export const SYSTEMS = {
+  aero: { label: "Aerodynamics", colour: "#4cc3ff" },
+  chassis: { label: "Chassis & safety", colour: "#f2f2f2" },
+  power: { label: "Power unit", colour: "#ff6a3d" },
+  dynamics: { label: "Tyres, brakes & suspension", colour: "#ffd400" },
+  cooling: { label: "Cooling", colour: "#43d39e" },
+};
+
+// Facts use regulation values for 2022–2025 cars; "≈" marks approximate figures.
+export const PARTS = [
+  {
+    id: "front-wing", name: "Front wing", system: "aero",
+    top: [918, 62], side: [930, 222],
+    summary: "The first part of the car to meet the air.",
+    detail: "Generates downforce on the front axle and shapes the airflow around the front tyres and towards the floor. The flap angle can be changed during a pit stop to tune the car's balance.",
+    facts: [["Elements", "up to 4"], ["Pit-stop adjustment", "flap angle"]],
+  },
+  {
+    id: "nose", name: "Nose cone", system: "chassis",
+    top: [890, 200], side: [870, 200],
+    summary: "Front impact structure that also carries the front wing.",
+    detail: "A carbon-fibre crash structure bolted to the front of the survival cell. It is designed to crush progressively and absorb energy in a frontal impact, and must pass an FIA crash test.",
+    facts: [["Material", "carbon-fibre composite"], ["Homologation", "FIA frontal crash test"]],
+  },
+  {
+    id: "survival-cell", name: "Survival cell (monocoque)", system: "chassis",
+    top: [690, 200], side: [690, 188],
+    summary: "The carbon-fibre tub the driver sits in.",
+    detail: "The structural heart of the car. The front suspension mounts to it, the power unit bolts to its rear, and the fuel cell sits inside it behind the driver. Anti-intrusion panels line its sides.",
+    facts: [["Material", "carbon-fibre composite"], ["Side protection", "Zylon anti-intrusion panels"]],
+  },
+  {
+    id: "halo", name: "Halo", system: "chassis",
+    top: [612, 236], side: [600, 118],
+    summary: "Titanium hoop that protects the driver's head.",
+    detail: "Mandatory since 2018. It deflects debris and can support very large loads, for example another car landing on it. A shaped fairing over the titanium tube keeps it aerodynamically neat.",
+    facts: [["Introduced", "2018"], ["Material", "titanium"], ["Mass (kg)", "≈ 7–9"]],
+  },
+  {
+    id: "cockpit", name: "Cockpit & steering wheel", system: "chassis",
+    top: [556, 200], side: [556, 132],
+    summary: "Where the driver lies almost reclined.",
+    detail: "The seat is moulded to each driver and can be lifted out with them for medical extraction. The quick-release steering wheel carries controls for brake balance, differential, energy modes, radio, pit limiter and DRS.",
+    facts: [["Seat", "moulded, removable with the driver"], ["Steering wheel", "quick-release"]],
+  },
+  {
+    id: "airbox", name: "Airbox & roll hoop", system: "chassis",
+    top: [500, 200], side: [490, 78],
+    summary: "Engine air intake above the driver's head.",
+    detail: "The intake feeds air to the engine's compressor and often to coolers. The structure around it is the roll hoop, which protects the driver if the car overturns, and carries the onboard camera.",
+    facts: [["Functions", "engine intake, rollover protection"]],
+  },
+  {
+    id: "mirrors", name: "Mirrors", system: "chassis",
+    top: [596, 104], side: [596, 140],
+    summary: "Mandatory rear-view mirrors.",
+    detail: "Mounted on the sidepods or the halo. Their size and position are regulated so drivers can see cars behind them.",
+    facts: [["Mounting", "sidepod or halo"]],
+  },
+  {
+    id: "sidepods", name: "Sidepods & radiators", system: "cooling",
+    top: [470, 104], side: [556, 220],
+    summary: "Bodywork that houses the cooling system.",
+    detail: "Inside are the radiators and coolers for the power unit's water, oil, charge air and electrical systems. The outer shape steers air towards the rear of the car and the top of the floor.",
+    facts: [["Contains", "water, oil, charge-air and ERS coolers"]],
+  },
+  {
+    id: "floor", name: "Floor & venturi tunnels", system: "aero",
+    top: [430, 330], side: [430, 256],
+    summary: "Where most of the downforce comes from.",
+    detail: "Since 2022 the cars use ground effect: two venturi tunnels under the floor speed up the air and lower the pressure beneath the car, sucking it onto the track. It is very sensitive to ride height and can cause bouncing, known as porpoising.",
+    facts: [["Concept", "ground effect (from 2022)"], ["Sensitive to", "ride height, porpoising"]],
+  },
+  {
+    id: "plank", name: "Plank (skid block)", system: "chassis",
+    top: null, side: [640, 256],
+    summary: "Wear strip under the floor that limits ride height.",
+    detail: "A strip running along the underside of the car. If it wears too much from scraping the track, the car is disqualified, which stops teams running dangerously low.",
+    facts: [["New thickness (mm)", "10"], ["Minimum after the race (mm)", "9"]],
+  },
+  {
+    id: "diffuser", name: "Diffuser", system: "aero",
+    top: [150, 200], side: [134, 226],
+    summary: "Expanding exit at the rear of the floor.",
+    detail: "Slows the fast underbody air and returns it to normal pressure, which lets the venturi tunnels work harder and produce more downforce.",
+    facts: [["Works with", "floor tunnels and beam wing"]],
+  },
+  {
+    id: "rear-wing", name: "Rear wing", system: "aero",
+    top: [80, 300], side: [96, 132],
+    summary: "Generates rear downforce for traction and stability.",
+    detail: "A mainplane and an upper flap held between two endplates. Teams bring different wing levels: low-drag wings for fast tracks, high-downforce wings for twisty ones.",
+    facts: [["Elements", "mainplane + flap"]],
+  },
+  {
+    id: "drs", name: "DRS flap", system: "aero",
+    top: null, side: [100, 70],
+    summary: "Opens on straights to cut drag and help overtaking.",
+    detail: "Normally the upper flap sits at a steep angle, turning the air upwards for downforce at the cost of drag. Opening DRS pivots the flap flat, parallel to the mainplane, so the air passes through with less drag and the car gains top speed. In races it may be used in DRS zones when a driver is less than 1 second behind the car ahead at the detection point. Switch DRS and Airflow on above to compare.",
+    facts: [["Maximum slot gap (mm)", "85"], ["Gap to car ahead (s)", "< 1.0 at detection"]],
+  },
+  {
+    id: "beam-wing", name: "Beam wing", system: "aero",
+    top: null, side: [118, 194],
+    summary: "Small lower wing between the diffuser and rear wing.",
+    detail: "Links the airflow from the diffuser to the rear wing, helping both work more effectively.",
+    facts: [["Elements", "up to 2"]],
+  },
+  {
+    id: "tyres", name: "Tyres & wheels", system: "dynamics",
+    top: [800, 64], side: [770, 252],
+    summary: "Slick tyres on 18-inch wheels since 2022.",
+    detail: "Each weekend uses three dry compounds labelled Soft, Medium and Hard, plus Intermediate and Full Wet tyres for rain. Wheel covers reduce turbulence.",
+    facts: [["Rim diameter (mm)", "≈ 457"], ["Tyre diameter (mm)", "720"], ["Front tyre width (mm)", "≈ 305"], ["Rear tyre width (mm)", "≈ 405"]],
+  },
+  {
+    id: "brakes", name: "Brakes & brake ducts", system: "dynamics",
+    top: [800, 112], side: [800, 204],
+    summary: "Carbon brakes cooled by shaped ducts.",
+    detail: "Carbon-carbon discs and pads work at very high temperatures. The ducts feed them cooling air and also act as small aerodynamic devices. At the rear, braking is shared with the MGU-K, which recovers energy (brake-by-wire).",
+    facts: [["Disc material", "carbon-carbon"], ["Front disc diameter (mm)", "≤ 330"], ["Operating temperature (°C)", "up to ≈ 1000"]],
+  },
+  {
+    id: "suspension", name: "Suspension", system: "dynamics",
+    top: [752, 146], side: [752, 178],
+    summary: "Double wishbones with inboard springs and dampers.",
+    detail: "Carbon-fibre arms link the wheels to the car. Springs and dampers sit inside the bodywork and are worked by push-rods or pull-rods. The arms are shaped as aerofoils to manage airflow.",
+    facts: [["Layout", "double wishbone, push-rod or pull-rod"]],
+  },
+  {
+    id: "ice", name: "Internal combustion engine", system: "power", xray: true,
+    top: null, side: [378, 196],
+    summary: "1.6-litre turbocharged V6.",
+    detail: "The engine is a stressed member: it bolts to the survival cell and carries the gearbox and rear suspension. It runs on fuel with a limited flow rate, so efficiency matters as much as power.",
+    facts: [["Displacement (L)", "1.6"], ["Layout", "90° V6, single turbo"], ["Maximum engine speed (min⁻¹)", "15 000"], ["Maximum fuel flow (kg/h)", "100"]],
+  },
+  {
+    id: "turbo", name: "Turbocharger", system: "power", xray: true,
+    top: null, side: [300, 132],
+    summary: "Exhaust-driven turbine and intake compressor.",
+    detail: "Exhaust gas spins the turbine, which drives the compressor through a shaft and pushes more air into the engine. The MGU-H sits on the same shaft.",
+    facts: [["Parts", "turbine, shaft, compressor"]],
+  },
+  {
+    id: "mgu-h", name: "MGU-H", system: "power", xray: true,
+    top: null, side: [372, 124],
+    summary: "Motor generator unit (heat) on the turbo shaft.",
+    detail: "Turns spare exhaust energy into electricity and can also spin the turbo up to remove turbo lag. It was removed from the rules for 2026.",
+    facts: [["Shaft speed (min⁻¹)", "up to 125 000"], ["Removed", "2026 rules"]],
+  },
+  {
+    id: "mgu-k", name: "MGU-K", system: "power", xray: true,
+    top: null, side: [424, 230],
+    summary: "Motor generator unit (kinetic) on the crankshaft.",
+    detail: "Recovers energy under braking and gives it back as extra power on acceleration.",
+    facts: [["Maximum power (kW)", "120"], ["Maximum recovery per lap (MJ)", "2"], ["Maximum deployment per lap (MJ)", "4"]],
+  },
+  {
+    id: "energy-store", name: "Energy store (battery)", system: "power", xray: true,
+    top: null, side: [490, 236],
+    summary: "Lithium-ion battery under the fuel cell.",
+    detail: "Stores the energy recovered by the MGU-K and MGU-H for later use. It sits low in the survival cell for safety and a low centre of gravity.",
+    facts: [["Mass (kg)", "20–24"], ["Chemistry", "lithium-ion"]],
+  },
+  {
+    id: "fuel-cell", name: "Fuel cell", system: "power", xray: true,
+    top: null, side: [490, 168],
+    summary: "Flexible fuel bladder behind the driver.",
+    detail: "A puncture-resistant, Kevlar-reinforced rubber bladder inside the survival cell. Refuelling during races has been banned since 2010, so cars start with all the fuel they need.",
+    facts: [["Maximum race fuel (kg)", "110"], ["Refuelling in races", "banned since 2010"]],
+  },
+  {
+    id: "gearbox", name: "Gearbox", system: "power", xray: true,
+    top: null, side: [246, 208],
+    summary: "Seamless-shift sequential gearbox.",
+    detail: "Its casing is part of the car's structure: it carries the rear suspension and the rear crash structure. Gear changes take only milliseconds.",
+    facts: [["Forward gears", "8"], ["Type", "seamless-shift sequential"]],
+  },
+];
+
+export const CAR_FACTS = [
+  ["Minimum mass with driver, no fuel (kg)", "798"],
+  ["Maximum width (mm)", "2000"],
+  ["Maximum wheelbase (mm)", "3600"],
+  ["Combined power (kW)", "≈ 740"],
+];

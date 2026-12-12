@@ -196,13 +196,20 @@ tyre model predicts lap time in seconds, not a tyre-wear percentage.
 
 ### 3. Race Strategy Lab
 
-The strategy tool is a simplified comparison using:
+The strategy tool is a model-based what-if for a recorded race
+(`POST /api/strategy/simulate`):
 
-- Recorded median lap time by compound in the selected race.
-- Stint boundaries from user-entered pit laps.
-- A user-entered pit-loss assumption per stop.
+- The lap-time model predicts every green-flag lap of each tyre plan for the
+  chosen driver, from the lap number, compound and tyre age, scaled by the
+  field's recorded pace lap by lap in that race.
+- The Safety Car and VSC models give a deployment probability per lap; 500
+  races are simulated with random neutralisations drawn from them. Both plans
+  face the same draws in each simulated race.
+- A stop costs the user's pit-loss figure, less under a Safety Car or VSC, and
+  can optionally move forward to pit under a neutralisation.
+- The result is each plan's win probability, median race time and P10–P90 range.
 
-It is not a fuel, degradation, traffic, tyre-cliff or Safety-Car simulator.
+Traffic, overtaking, weather changes and damage are not modelled.
 
 ### 4. Analytics Dashboard
 
@@ -289,17 +296,25 @@ constructor or circuit catalog.
 
 ## Machine-learning models
 
-All artifact metrics below come from `backend/models/artifacts/training_report.json`
-and are rebuild holdout metrics, not verified notebook metrics.
+All metrics come from `backend/models/artifacts/training_report.json`. Every
+model is trained on earlier seasons and tested on 2025, and compared with a
+simple baseline it has to beat. The AI Prediction Centre shows the same table.
 
-| Model | Target | Evaluation/result |
-|---|---|---|
-| Lap-time pace | `LapTime_s / reference_lap_s` | 2025 MAE 1.00098 s; RMSE 1.64096 s; pace-ratio R² 0.56658 |
-| Tyre degradation | Absolute `LapTimeSeconds` | 2025 MAE 3.00154 s; RMSE 3.67252 s; R² 0.86777 |
-| Safety-Car deployment | `SC_Deployment` probability | 2025 log loss 0.04653; Brier score 0.00912 |
-| VSC deployment | `VSC_Deployment` probability | 2025 log loss 0.04490; Brier score 0.00926 |
-| Pit-lane elapsed time | Next pit-out time minus pit-in time | MAE 3.72298 s; RMSE 5.14892 s; R² -0.18182 |
-| Retirement risk | Binary retirement after lap 3 | PR-AUC 0.40145; ROC-AUC 0.69938 |
+| Model | Target | 2025 test result | Baseline | Beats baseline? |
+|---|---|---|---|---|
+| Lap-time pace | Next lap ÷ field pace over the last 3 green laps | MAE 0.692 s; RMSE 1.016 s; P10–P90 coverage 81% | Field pace × typical ratio: MAE 0.759 s | Yes, 9% |
+| Tyre degradation | Absolute `LapTimeSeconds` | MAE 3.002 s | Circuit average: MAE 2.119 s | No |
+| Safety-Car deployment | `SC_Deployment` probability | Log loss 0.0465; Brier 0.00912 | Training rate: log loss 0.0521; Brier 0.00907 | Log loss only |
+| VSC deployment | `VSC_Deployment` probability | Log loss 0.0449; Brier 0.00926 | Training rate: log loss 0.0521; Brier 0.00907 | Log loss only |
+| Pit-lane elapsed time | Next pit-out time minus pit-in time | MAE 3.72 s | Training average: MAE 3.88 s | Slightly |
+| Retirement risk | Binary retirement after lap 3 | PR-AUC 0.401; ROC-AUC 0.699 | Constant risk: PR-AUC 0.109; ROC-AUC 0.5 | Yes |
+
+The lap-time model was retrained without leakage. Its reference used to be the
+median lap of the whole race, which let laps after the predicted one leak in
+(that gave the earlier MAE of 1.00 s). It is now the field's median over the 3
+green-flag laps before the predicted lap, and rain risk only counts
+announcements made up to that lap. A reference from the previous season at the
+same circuit was also tested; it did not beat its baseline.
 
 Detailed features and limitations:
 
@@ -309,13 +324,17 @@ Detailed features and limitations:
 
 Important limitations:
 
-- Lap-time reference and rain-risk features may use future-race information.
+- The lap-time model predicts the next lap during a race; it cannot set a race's pace level before laps are run.
 - Tyre output is absolute lap time, not a direct degradation delta.
 - SC/VSC targets are sparse and require calibration review.
 - Pit-lane elapsed time is not stationary pit-stop duration or pit loss.
 - Retirement prediction occurs after lap 3.
 
 ## Testing
+
+GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the backend
+tests, the frontend tests and build, and a Docker image build on every pull request
+and every push to `main`.
 
 Backend:
 

@@ -44,18 +44,25 @@
         "backend/data/processed/analysis/track_status_clean.csv",
         "backend/data/processed/integrated/race_control.csv"
       ],
-      "training_date": "2026-12-06T19:00:21.933699+00:00"
+      "training_date": "2026-12-10T08:50:06.099119+00:00"
     },
     "metrics": {
-      "cqr_adjustment": 0.006082061656678617,
-      "test_mae_seconds": 1.0009781077773263,
-      "test_r2_pace_ratio": 0.5665794727553053,
-      "test_rmse_seconds": 1.6409616919809107,
-      "test_rows": 21864,
-      "train_rows": 57066,
-      "validation_rows": 22712
+      "baseline": {
+        "name": "Field's recent pace \u00d7 typical ratio (same for every driver and tyre)",
+        "test_mae_seconds": 0.7592984260496805,
+        "test_r2_pace_ratio": -0.0010675719316628474,
+        "test_rmse_seconds": 1.1335296305352363
+      },
+      "cqr_adjustment": 0.0045478190675835835,
+      "test_interval_coverage": 0.8065596040949008,
+      "test_mae_seconds": 0.6916263830954104,
+      "test_r2_pace_ratio": 0.19711050686969267,
+      "test_rmse_seconds": 1.016257255373989,
+      "test_rows": 20611,
+      "train_rows": 54604,
+      "validation_rows": 21394
     },
-    "sha256": "03c8dd46483b5431a40891bf99ae17500742361f704c607e609e7917a3654d7f"
+    "sha256": "d836f6813303dabf5fcea03a20b858999c3fb78429f5ab54e3749ac8fbfbbedd"
   },
   "pit_lane_elapsed": {
     "artifact": "backend/models/artifacts/pit_lane_elapsed.joblib",
@@ -80,16 +87,22 @@
         "backend/data/processed/integrated/laps.csv",
         "backend/data/processed/integrated/results.csv"
       ],
-      "training_date": "2026-12-06T19:00:35.866809+00:00"
+      "training_date": "2026-12-10T08:50:21.016874+00:00"
     },
     "metrics": {
+      "baseline": {
+        "name": "Average training pit-lane time",
+        "test_mae_seconds": 3.880535951267796,
+        "test_r2": -0.11796797184685737,
+        "test_rmse_seconds": 5.0079010712248255
+      },
       "test_mae_seconds": 3.7229795688879888,
       "test_r2": -0.18181598929361176,
       "test_rmse_seconds": 5.1489181820831265,
       "test_rows": 820,
       "train_rows": 3031
     },
-    "sha256": "885d82197b9e3994b13d88eb0db2040b7e6fe442d60a54af8419bd577f4639e6"
+    "sha256": "fd9ae738319c2c9433899afa980bb7babde742ba1a4ca086bcc570713b300852"
   },
   "retirement_risk": {
     "artifact": "backend/models/artifacts/retirement_risk.joblib",
@@ -114,15 +127,21 @@
         "backend/data/processed/integrated/laps.csv",
         "backend/data/processed/integrated/results.csv"
       ],
-      "training_date": "2026-12-06T19:00:37.005571+00:00"
+      "training_date": "2026-12-10T08:50:22.116295+00:00"
     },
     "metrics": {
+      "baseline": {
+        "name": "Same risk for every driver",
+        "test_pr_auc": 0.10851063829787234,
+        "test_roc_auc": 0.5
+      },
+      "test_positive_rate": 0.10851063829787234,
       "test_pr_auc": 0.40145115783312074,
       "test_roc_auc": 0.6993776030698676,
       "test_rows": 470,
       "train_rows": 1784
     },
-    "sha256": "aec7cf6433eab11a44b0792c2b1a121e1a6ed9927843973e2ec1a2c418ff8dc5"
+    "sha256": "13b62f35bb5b05c7271aa73e7c76ea0bcda2c5dbffa3c4f232769c561d1aa827"
   },
   "safety_car": {
     "artifact": "backend/models/artifacts/safety_car.joblib",
@@ -149,15 +168,21 @@
         "backend/data/processed/integrated/laps.csv",
         "backend/data/processed/integrated/results.csv"
       ],
-      "training_date": "2026-12-06T19:00:32.865691+00:00"
+      "training_date": "2026-12-10T08:50:17.993301+00:00"
     },
     "metrics": {
+      "baseline": {
+        "name": "Always predict the training rate (0.9% of laps)",
+        "test_brier_score": 0.009071135801318705,
+        "test_log_loss": 0.05208225086081783
+      },
       "test_brier_score": 0.009121542774518442,
       "test_log_loss": 0.04653255487733367,
+      "test_positive_rate": 0.009154929577464789,
       "test_rows": 1420,
       "train_rows": 5273
     },
-    "sha256": "0bf4b5a551a66a10ab048d5b10b8d5b55a85cd496deab5dd05380392e6f13a53"
+    "sha256": "8b530c0c7b0067ed7e4fe8231c196c2401d6dbc9c162dd3f153c64dbc90aaa03"
   },
   "tyre_degradation": {
     "artifact": "backend/models/artifacts/tyre_degradation.joblib",
@@ -185,16 +210,22 @@
         "backend/data/processed/integrated/laps.csv",
         "backend/data/processed/integrated/results.csv"
       ],
-      "training_date": "2026-12-06T19:00:31.031233+00:00"
+      "training_date": "2026-12-10T08:50:15.953111+00:00"
     },
     "metrics": {
+      "baseline": {
+        "name": "Average training lap time at the circuit",
+        "test_mae_seconds": 2.118839729002688,
+        "test_r2": 0.9313112675803681,
+        "test_rmse_seconds": 2.646895989996017
+      },
       "test_mae_seconds": 3.0015431295421524,
       "test_r2": 0.8677672357622694,
       "test_rmse_seconds": 3.67251571912997,
       "test_rows": 20924,
       "train_rows": 76294
     },
-    "sha256": "e4ec00b9fff5b004a72877de390055e54e79d3bb377ebcdd984a484a09b91164"
+    "sha256": "65906e4d68ba2c15f4fff90b036ca80d47d92db03cdc9bc99729aa37ea4bbc79"
   },
   "vsc": {
     "artifact": "backend/models/artifacts/vsc.joblib",
@@ -221,14 +252,20 @@
         "backend/data/processed/integrated/laps.csv",
         "backend/data/processed/integrated/results.csv"
       ],
-      "training_date": "2026-12-06T19:00:34.574799+00:00"
+      "training_date": "2026-12-10T08:50:19.706753+00:00"
     },
     "metrics": {
+      "baseline": {
+        "name": "Always predict the training rate (1.0% of laps)",
+        "test_brier_score": 0.009071616166874555,
+        "test_log_loss": 0.0521074122415925
+      },
       "test_brier_score": 0.00926384445474757,
       "test_log_loss": 0.04490190745882298,
+      "test_positive_rate": 0.009154929577464789,
       "test_rows": 1420,
       "train_rows": 5273
     },
-    "sha256": "9cb985a6fc17e3efee6971d8f5553991aec73404d69c2214db951d901cb43cbd"
+    "sha256": "9da5d4f78eaf76842304356a24f79fac7d5be0b3edcdcb53aea8af306339e443"
   }
 }

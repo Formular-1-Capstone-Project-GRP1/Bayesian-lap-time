@@ -94,7 +94,90 @@ def common_metadata(model_id: str, feature_names: list[str], target: str) -> dic
     }
 
 
-def train_lap_time() -> dict[str, object]:
+REFERENCE_WINDOW = 3
+
+
+def field_pace_reference(clean: pd.DataFrame, total_laps: pd.Series | None = None) -> pd.DataFrame:
+    """Reference pace for every lap: median of the last 3 field lap medians before it.
+
+    `clean` holds clean green-flag laps. For each lap number L of a race, the
+    reference is the median of the field's median lap time on the most recent
+    REFERENCE_WINDOW laps before L that had clean laps (laps under a Safety Car
+    have none, so they are skipped). NaN until 3 such laps exist.
+    Returns year, round, LapNumber, ref_s for laps 1..last lap of each race.
+    """
+    lap_medians = clean.groupby(KEY + ["LapNumber"])["LapTime_s"].median()
+    rows = []
+    for (year, round_number), series in lap_medians.groupby(level=[0, 1]):
+        numbers = series.index.get_level_values("LapNumber").to_numpy()
+        values = series.to_numpy()
+        last = int(total_laps.get((year, round_number), numbers.max())) if total_laps is not None else int(numbers.max())
+        for lap in range(1, last + 1):
+            before = np.searchsorted(numbers, lap, side="left")
+            ref = float(np.median(values[before - REFERENCE_WINDOW:before])) if before >= REFERENCE_WINDOW else np.nan
+            rows.append((year, round_number, lap, ref))
+    return pd.DataFrame(rows, columns=KEY + ["LapNumber", "ref_s"])
+
+
+def race_context_table(
+    laps: pd.DataFrame, clean: pd.DataFrame, weather_columns: list[str], reference: pd.DataFrame
+) -> dict[str, dict[str, object]]:
+    """Per-race inputs the strategy simulator needs, keyed "year-round".
+
+    Typical race weather, race distance, each driver's team and grid slot, and
+    the field-pace reference for every lap. Small enough to ship inside the
+    artifact, so the API does not have to load the weather tables at request time.
+    """
+    context: dict[str, dict[str, object]] = {}
+    reference_by_race = {key: group for key, group in reference.groupby(KEY)}
+    for (year, round_number), race in laps.groupby(KEY):
+        race_reference = reference_by_race.get((year, round_number))
+        if race_reference is None or race_reference["ref_s"].notna().sum() == 0:
+            continue
+        # Laps before the first 3 clean laps take the first available reference.
+        lap_reference = (
+            race_reference.sort_values("LapNumber")["ref_s"].ffill().bfill().round(3).tolist()
+        )
+        race_clean = clean[(clean["year"] == year) & (clean["round"] == round_number)]
+        source = race_clean if not race_clean.empty else race
+        weather = {
+            name: float(pd.to_numeric(source[name], errors="coerce").median())
+            for name in weather_columns
+            if name != "Rainfall" and pd.to_numeric(source[name], errors="coerce").notna().any()
+        }
+        drivers = (
+            race.sort_values("LapNumber")
+            .groupby("Driver", as_index=False)
+            .agg(Team=("Team", "last"), grid_pos=("grid_pos", "first"),
+                 team_grid_mean=("team_grid_mean", "first"), final_position=("Position", "last"))
+        )
+        drivers = drivers.sort_values("final_position", na_position="last")
+        context[f"{int(year)}-{int(round_number)}"] = {
+            "year": int(year),
+            "round": int(round_number),
+            "circuit": str(race["circuit"].iloc[0]),
+            "event_name": str(race["event"].iloc[0]),
+            "total_laps": int(race["total_laps"].max()),
+            # Index 0 is unused so that lap_reference[lap] is the reference for that lap.
+            "lap_reference": [lap_reference[0], *lap_reference],
+            "weather": weather,
+            "drivers": [
+                {
+                    "driver": str(row.Driver),
+                    "team": str(row.Team),
+                    "grid_pos": float(row.grid_pos) if pd.notna(row.grid_pos) else 10.0,
+                    "team_grid_mean": float(row.team_grid_mean) if pd.notna(row.team_grid_mean) else 10.0,
+                    "final_position": int(row.final_position) if pd.notna(row.final_position) else None,
+                }
+                for row in drivers.itertuples()
+                if pd.notna(row.Team)
+            ],
+        }
+    return context
+
+
+def build_lap_time_frame() -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
+    """All race laps with model features, plus the clean green-flag subset used for training."""
     laps = pd.read_csv(INTEGRATED / "laps.csv", low_memory=False)
     weather = pd.read_csv(ANALYSIS / "weather_clean.csv", low_memory=False)
     track = pd.read_csv(ANALYSIS / "track_status_clean.csv", low_memory=False)
@@ -118,13 +201,15 @@ def train_lap_time() -> dict[str, object]:
     weather_columns = ["AirTemp", "TrackTemp", "Humidity", "Pressure", "WindSpeed", "WindDirection", "Rainfall"]
     w = weather[weather["race_min"] >= 0][KEY + ["race_min"] + weather_columns].sort_values("race_min")
     laps = laps.dropna(subset=["lap_mid_min"]).sort_values("lap_mid_min")
+    # "backward": use the latest weather reading taken before the middle of the lap,
+    # never a later one.
     laps = pd.merge_asof(
         laps,
         w,
         left_on="lap_mid_min",
         right_on="race_min",
         by=KEY,
-        direction="nearest",
+        direction="backward",
         tolerance=5,
     ).sort_values(KEY + ["Driver", "LapNumber"]).reset_index(drop=True)
 
@@ -185,13 +270,30 @@ def train_lap_time() -> dict[str, object]:
             lambda lap: int(((lap_numbers * 0 + lap) if False else slip_laps.between(lap - 2, lap)).any())
         )
 
-    rain_risk = (
+    # Highest rain risk announced up to and including this lap. Announcements made
+    # later in the race must not leak into earlier laps.
+    rain = (
         rc[rc["Message"].fillna("").str.contains("RISK OF RAIN", na=False)]
         .assign(pct=lambda frame: frame["Message"].str.extract(r"IS (\d+)%")[0].astype(float))
-        .groupby(KEY)["pct"].max().rename("rain_risk_pct")
+        .dropna(subset=["pct", "Lap"])
+        .sort_values(KEY + ["Lap"])
     )
-    laps = laps.join(rain_risk, on=KEY)
-    laps["rain_risk_pct"] = laps["rain_risk_pct"].fillna(0)
+    laps["rain_risk_pct"] = 0.0
+    if not rain.empty:
+        rain["rain_risk_pct"] = rain.groupby(KEY)["pct"].cummax()
+        rain = rain.groupby(KEY + ["Lap"], as_index=False)["rain_risk_pct"].max()
+        rain["Lap"] = rain["Lap"].astype(float)
+        laps = laps.drop(columns="rain_risk_pct")
+        laps["_lap"] = laps["LapNumber"].astype(float)
+        laps = pd.merge_asof(
+            laps.sort_values("_lap"),
+            rain.sort_values("Lap"),
+            left_on="_lap",
+            right_on="Lap",
+            by=KEY,
+            direction="backward",
+        ).drop(columns=["_lap", "Lap"]).sort_values(KEY + ["Driver", "LapNumber"]).reset_index(drop=True)
+        laps["rain_risk_pct"] = laps["rain_risk_pct"].fillna(0.0)
 
     is_accurate = laps["IsAccurate"].fillna(False).astype(bool)
     green = laps["TrackStatus"].astype(str).eq("1")
@@ -206,18 +308,25 @@ def train_lap_time() -> dict[str, object]:
         & laps["TyreLife"].notna()
         & laps["AirTemp"].notna()
     )
-    frame = laps.loc[mask].copy()
-    ratio = frame["LapTime_s"] / frame.groupby(KEY)["LapTime_s"].transform("median")
-    frame = frame[(ratio > 0.85) & (ratio < 1.30)].copy()
+    return laps, laps.loc[mask].copy(), weather_columns
 
-    dry = frame["Compound"].isin(["SOFT", "MEDIUM", "HARD"]) & ~frame["Rainfall"].fillna(False).astype(bool)
-    refs = (
-        frame[dry].groupby(KEY)["LapTime_s"].median().rename("ref_s")
-    )
-    frame = frame.join(refs, on=KEY)
-    frame["ref_s"] = frame["ref_s"].fillna(frame.groupby("circuit")["ref_s"].transform("median"))
+
+def train_lap_time() -> dict[str, object]:
+    laps, frame, weather_columns = build_lap_time_frame()
+
+    # Reference lap: the field's median clean lap over the previous 3 green-flag
+    # laps of the same race. It only uses laps already completed, as a pit wall
+    # would see on live timing, so neither the target nor the features use any
+    # later lap. (The old reference was the median of the whole race, which
+    # leaked laps from after the predicted one.) Tested alternatives: a
+    # prior-season reference did not beat a simple baseline.
+    reference = field_pace_reference(frame, laps.groupby(KEY)["total_laps"].max())
+    reference["LapNumber"] = reference["LapNumber"].astype(frame["LapNumber"].dtype)
+    frame = frame.merge(reference, on=KEY + ["LapNumber"], how="left")
     frame = frame.dropna(subset=["ref_s"])
     frame["pace_ratio"] = frame["LapTime_s"] / frame["ref_s"]
+    # Drop extreme outlier laps (damage, spins) relative to the leak-free reference.
+    frame = frame[frame["pace_ratio"].between(0.85, 1.30)].copy()
 
     categorical = ["Driver", "Team", "circuit", "Compound"]
     numerical = [
@@ -271,15 +380,29 @@ def train_lap_time() -> dict[str, object]:
         val_true - quantiles["0.9"].predict(prepare(valid)),
     )
     adjustment = float(np.quantile(val_scores, min(1.0, 0.8 * (1 + 1 / len(val_scores)))))
-    test_pred = median.predict(prepare(test))
+    test_x = prepare(test)
+    test_pred = median.predict(test_x)
+    low = quantiles["0.1"].predict(test_x) - adjustment
+    high = quantiles["0.9"].predict(test_x) + adjustment
+    # Baseline: every lap equals the field's recent pace times the typical
+    # training ratio. The model has to beat this to show it learned anything.
+    baseline_ratio = float(train["pace_ratio"].median())
+    baseline_pred = np.full(len(test), baseline_ratio)
     metrics = {
         "test_mae_seconds": float(mean_absolute_error(test["LapTime_s"], test_pred * test["ref_s"])),
         "test_rmse_seconds": float(mean_squared_error(test["LapTime_s"], test_pred * test["ref_s"]) ** 0.5),
         "test_r2_pace_ratio": float(r2_score(test["pace_ratio"], test_pred)),
+        "test_interval_coverage": float(np.mean((test["pace_ratio"] >= low) & (test["pace_ratio"] <= high))),
         "train_rows": int(len(train)),
         "validation_rows": int(len(valid)),
         "test_rows": int(len(test)),
         "cqr_adjustment": adjustment,
+        "baseline": {
+            "name": "Field's recent pace × typical ratio (same for every driver and tyre)",
+            "test_mae_seconds": float(mean_absolute_error(test["LapTime_s"], baseline_pred * test["ref_s"])),
+            "test_rmse_seconds": float(mean_squared_error(test["LapTime_s"], baseline_pred * test["ref_s"]) ** 0.5),
+            "test_r2_pace_ratio": float(r2_score(test["pace_ratio"], baseline_pred)),
+        },
     }
     payload = {
         "type": "lap_time",
@@ -289,6 +412,7 @@ def train_lap_time() -> dict[str, object]:
         "feature_names": feature_names,
         "categorical_names": categorical,
         "cqr_adjustment": adjustment,
+        "race_context": race_context_table(laps, frame, weather_columns, reference),
         "metadata": common_metadata("lap_time", feature_names, "LapTime_s / reference_lap_s"),
         "metrics": metrics,
     }
@@ -340,12 +464,21 @@ def train_tyre() -> dict[str, object]:
     ])
     pipeline.fit(train[features], train["LapTimeSeconds"])
     predictions = pipeline.predict(test[features])
+    # Baseline: the average training lap time at the same circuit.
+    circuit_mean = train.groupby("location")["LapTimeSeconds"].mean()
+    baseline = test["location"].map(circuit_mean).fillna(train["LapTimeSeconds"].mean())
     metrics = {
         "test_mae_seconds": float(mean_absolute_error(test["LapTimeSeconds"], predictions)),
         "test_rmse_seconds": float(mean_squared_error(test["LapTimeSeconds"], predictions) ** 0.5),
         "test_r2": float(r2_score(test["LapTimeSeconds"], predictions)),
         "train_rows": int(len(train)),
         "test_rows": int(len(test)),
+        "baseline": {
+            "name": "Average training lap time at the circuit",
+            "test_mae_seconds": float(mean_absolute_error(test["LapTimeSeconds"], baseline)),
+            "test_rmse_seconds": float(mean_squared_error(test["LapTimeSeconds"], baseline) ** 0.5),
+            "test_r2": float(r2_score(test["LapTimeSeconds"], baseline)),
+        },
     }
     payload = {
         "type": "sklearn",
@@ -429,6 +562,15 @@ def train_race_event(model_id: str, target: str) -> dict[str, object]:
                 "test_rows": int(len(test)),
                 "train_rows": int(len(train)),
             }
+    # Baseline: always predict the training deployment rate.
+    base_rate = float(train[target].mean())
+    constant = np.full(len(test), base_rate)
+    best_metrics["test_positive_rate"] = float(test[target].mean())
+    best_metrics["baseline"] = {
+        "name": f"Always predict the training rate ({base_rate:.1%} of laps)",
+        "test_log_loss": float(log_loss(test[target], constant, labels=[0, 1])),
+        "test_brier_score": float(brier_score_loss(test[target], constant)),
+    }
     payload = {
         "type": "sklearn",
         "pipeline": best,
@@ -484,6 +626,14 @@ def train_pit_lane() -> dict[str, object]:
                 "train_rows": int(len(train)),
                 "test_rows": int(len(test)),
             }
+    # Baseline: always predict the average training pit-lane time.
+    constant = np.full(len(test), float(train["PitLane_Elapsed_s"].mean()))
+    best_metrics["baseline"] = {
+        "name": "Average training pit-lane time",
+        "test_mae_seconds": float(mean_absolute_error(test["PitLane_Elapsed_s"], constant)),
+        "test_rmse_seconds": float(mean_squared_error(test["PitLane_Elapsed_s"], constant) ** 0.5),
+        "test_r2": float(r2_score(test["PitLane_Elapsed_s"], constant)),
+    }
     payload = {
         "type": "sklearn",
         "pipeline": best,
@@ -571,6 +721,14 @@ def train_retirement() -> dict[str, object]:
                 "test_rows": int(len(test)),
                 "train_rows": int(len(train)),
             }
+    # Baseline: a constant risk for every driver. It cannot rank drivers, so its
+    # ROC AUC is 0.5 and its PR AUC equals the share of drivers who retired.
+    best_metrics["test_positive_rate"] = float(test["Retired"].mean())
+    best_metrics["baseline"] = {
+        "name": "Same risk for every driver",
+        "test_pr_auc": float(test["Retired"].mean()),
+        "test_roc_auc": 0.5,
+    }
     payload = {
         "type": "sklearn",
         "pipeline": best,
